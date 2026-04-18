@@ -1,0 +1,44 @@
+18:16:31 [INFO] experiment_run: ============================================================
+Running Experiment: weekly_top5
+============================================================
+18:16:31 [INFO] experiment_run:      Experiment dir: E:\CODE\trading\experiment_store\run_20260418_181631
+18:16:31 [INFO] experiment_run: ============================================================
+STEP 1: Data Loading
+============================================================
+18:16:31 [INFO] experiment_run:   >> Loading data for market  (csi300)
+18:16:32 [WARNING] experiment_run: Data loading warning: No module named 'trading_system.data'
+18:16:32 [INFO] experiment_run: ============================================================
+STEP 2: Factor Preparation
+============================================================
+18:16:32 [INFO] experiment_run:   >> Loading factors from  (latest)
+18:16:32 [INFO] experiment_run:      Factors loaded: 5 factors
+18:16:32 [INFO] experiment_run: ============================================================
+STEP 3: Model Prediction
+============================================================
+18:16:32 [INFO] experiment_run:   >> Loading model  (lgbm_regression)
+18:16:32 [INFO] experiment_run:      Model loaded: E:\CODE\trading\model_store\latest
+18:16:32 [INFO] experiment_run: ============================================================
+STEP 4: Strategy Generation
+============================================================
+18:16:32 [INFO] experiment_run:   >> Generating strategy  (weekly_top5)
+18:16:35 [INFO] experiment_run:      Signals generated: 0 signals
+18:16:35 [INFO] experiment_run: ============================================================
+STEP 5: Backtesting
+============================================================
+18:16:35 [INFO] experiment_run:   >> Running backtest  (2024-01-01 ~ 2024-03-31)
+18:17:00 [INFO] experiment_run:   --------------+------
+18:17:00 [INFO] experiment_run:   Metric        | Value
+18:17:00 [INFO] experiment_run:   --------------+------
+18:17:00 [INFO] experiment_run:   Annual Return | 0.00%
+18:17:00 [INFO] experiment_run:   Sharpe        | 0.00 
+18:17:00 [INFO] experiment_run:   Max Drawdown  | 0.00%
+18:17:00 [INFO] experiment_run:   --------------+------
+18:17:00 [INFO] experiment_run: ============================================================
+STEP 6: Report Generation
+============================================================
+18:17:00 [INFO] experiment_run:      Report saved: E:\CODE\trading\experiment_store\run_20260418_181631\report.md
+18:17:00 [INFO] experiment_run: ============================================================
+Experiment Complete
+============================================================
+18:17:00 [INFO] experiment_run:      Results: E:\CODE\trading\experiment_store\run_20260418_181631
+18:17:00 [INFO] experiment_run:      Latest: E:\CODE\trading\experiment_store\latest

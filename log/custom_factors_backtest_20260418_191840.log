@@ -1,0 +1,69 @@
+19:18:40 [INFO] custom_factors_backtest: ============================================================
+Custom Factors (AlphaPulse + QuantEdge) Backtest
+============================================================
+19:18:40 [INFO] custom_factors_backtest: ============================================================
+Step 1: Loading Local Data
+============================================================
+19:18:40 [INFO] custom_factors_backtest:      Total records: 613352
+19:18:40 [INFO] custom_factors_backtest:      Total symbols: 280
+19:18:40 [INFO] custom_factors_backtest:      Data shape: (613352, 6)
+19:18:40 [INFO] custom_factors_backtest:      Filtered shape: (262581, 6)
+19:18:40 [INFO] custom_factors_backtest: ============================================================
+Step 2: Computing Custom Factors
+============================================================
+19:18:40 [INFO] custom_factors_backtest:   >> Computing AlphaPulse factors
+19:18:41 [INFO] custom_factors_backtest:      AlphaPulse factors: 78
+19:18:41 [INFO] custom_factors_backtest:   >> Computing QuantEdge factors
+19:18:42 [INFO] custom_factors_backtest:      QuantEdge factors: 36
+19:18:42 [INFO] custom_factors_backtest:      Total custom factors: 114
+19:18:42 [INFO] custom_factors_backtest: ============================================================
+Step 3: Computing Labels
+============================================================
+19:18:42 [INFO] custom_factors_backtest:      Label samples: 261442
+19:18:42 [INFO] custom_factors_backtest: ============================================================
+Step 4: Aligning Data
+============================================================
+19:18:42 [INFO] custom_factors_backtest:      Aligned samples: 261194
+19:18:42 [INFO] custom_factors_backtest:      Aligned features: 114
+19:18:42 [INFO] custom_factors_backtest: ============================================================
+Step 5: Training LGBM Model
+============================================================
+19:18:42 [INFO] custom_factors_backtest:      Train samples: 195261
+19:18:42 [INFO] custom_factors_backtest:      Valid samples: 66982
+19:18:44 [INFO] custom_factors_backtest:      Model trained: LGBM
+19:18:44 [INFO] custom_factors_backtest:      Validation Spearman: 0.3935
+19:18:44 [INFO] custom_factors_backtest: ============================================================
+Step 6: Generating Predictions
+============================================================
+19:18:44 [INFO] custom_factors_backtest:      Predictions: 65814
+19:18:44 [INFO] custom_factors_backtest: ============================================================
+Step 7: Generating Signals
+============================================================
+19:18:44 [INFO] custom_factors_backtest:      Rebalance days: 49
+19:18:44 [INFO] custom_factors_backtest:      Total signals: 245
+19:18:44 [INFO] custom_factors_backtest: ============================================================
+Step 8: Running Backtest
+============================================================
+19:18:45 [INFO] custom_factors_backtest: ============================================================
+Performance
+============================================================
+19:18:45 [INFO] custom_factors_backtest:   ------------------+--------
+19:18:45 [INFO] custom_factors_backtest:   Metric            | Value  
+19:18:45 [INFO] custom_factors_backtest:   ------------------+--------
+19:18:45 [INFO] custom_factors_backtest:   Annual Return     | 30.83% 
+19:18:45 [INFO] custom_factors_backtest:   Annual Volatility | 39.60% 
+19:18:45 [INFO] custom_factors_backtest:   Sharpe Ratio      | 0.70   
+19:18:45 [INFO] custom_factors_backtest:   Max Drawdown      | -20.86%
+19:18:45 [INFO] custom_factors_backtest:   Win Rate          | 46.47% 
+19:18:45 [INFO] custom_factors_backtest:   Total Return      | 29.31% 
+19:18:45 [INFO] custom_factors_backtest:   Total Trades      | 26     
+19:18:45 [INFO] custom_factors_backtest:   Profit/Loss Ratio | 1.38   
+19:18:45 [INFO] custom_factors_backtest:   ------------------+--------
+19:18:45 [INFO] custom_factors_backtest: ============================================================
+Step 9: Saving Results
+============================================================
+19:18:45 [INFO] custom_factors_backtest:      Report saved: E:\CODE\trading\experiment_store\run_20260418_191840_custom\report.md
+19:18:45 [INFO] custom_factors_backtest: ============================================================
+Complete
+============================================================
+19:18:45 [INFO] custom_factors_backtest:      Results: E:\CODE\trading\experiment_store\run_20260418_191840_custom

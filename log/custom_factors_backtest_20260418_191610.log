@@ -1,0 +1,16 @@
+19:16:10 [INFO] custom_factors_backtest: ============================================================
+Custom Factors (AlphaPulse + QuantEdge) Backtest
+============================================================
+19:16:10 [INFO] custom_factors_backtest: ============================================================
+Step 1: Computing Custom Factors
+============================================================
+19:16:10 [INFO] custom_factors_backtest:   >> Data range  (2021-01-01 ~ 2024-12-31)
+19:16:12 [INFO] custom_factors_backtest:   >> Computing AlphaPulse factors
+19:16:12 [INFO] custom_factors_backtest:   >> Computing QuantEdge factors
+19:16:12 [INFO] custom_factors_backtest: ============================================================
+Step 2: Preparing Labels
+============================================================
+19:16:12 [INFO] custom_factors_backtest: ============================================================
+Step 3: Training LGBM Model
+============================================================
+19:16:12 [INFO] custom_factors_backtest:   >> Training range  (2021-01-01 ~ 2023-12-31)

@@ -1,0 +1,8 @@
+19:15:58 [INFO] custom_factors_backtest: ============================================================
+Custom Factors (AlphaPulse + QuantEdge) Backtest
+============================================================
+19:15:58 [INFO] custom_factors_backtest: ============================================================
+Step 1: Computing Custom Factors
+============================================================
+19:15:58 [INFO] custom_factors_backtest:   >> Data range  (2021-01-01 ~ 2024-12-31)
+19:15:59 [INFO] custom_factors_backtest:   >> Error  (cannot import name 'Alpha158' from 'qlib.data.dataset.handler' (C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\qlib\data\dataset\handler.py))

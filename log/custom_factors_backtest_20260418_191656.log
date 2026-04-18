@@ -1,0 +1,32 @@
+19:16:56 [INFO] custom_factors_backtest: ============================================================
+Custom Factors (AlphaPulse + QuantEdge) Backtest
+============================================================
+19:16:56 [INFO] custom_factors_backtest: ============================================================
+Step 1: Loading Data
+============================================================
+19:16:57 [INFO] custom_factors_backtest:   >> Creating dataset  (2021-01-01 ~ 2024-12-31)
+19:17:18 [INFO] custom_factors_backtest:      Features: 158
+19:17:18 [INFO] custom_factors_backtest:      Samples: 195702
+19:17:18 [INFO] custom_factors_backtest: ============================================================
+Step 2: Computing Custom Factors
+============================================================
+19:17:18 [INFO] custom_factors_backtest:   >> Loading OHLCV data  (2 instruments)
+19:17:18 [INFO] custom_factors_backtest:      Raw data shape: (0, 6)
+19:17:18 [INFO] custom_factors_backtest:   >> Computing AlphaPulse factors
+19:17:18 [INFO] custom_factors_backtest:      AlphaPulse factors: 78
+19:17:18 [INFO] custom_factors_backtest:   >> Computing QuantEdge factors
+19:17:18 [INFO] custom_factors_backtest:      QuantEdge factors: 36
+19:17:18 [INFO] custom_factors_backtest:      Total custom factors: 114
+19:17:18 [INFO] custom_factors_backtest: ============================================================
+Step 3: Preparing Training Data
+============================================================
+19:17:18 [INFO] custom_factors_backtest:      Alpha158 features: 158
+19:17:18 [INFO] custom_factors_backtest:      New custom features: 114
+19:17:18 [INFO] custom_factors_backtest:      Common dates: 0
+19:17:18 [INFO] custom_factors_backtest:      Common instruments: 0
+19:17:18 [INFO] custom_factors_backtest:      Final features: 272
+19:17:18 [INFO] custom_factors_backtest: ============================================================
+Step 4: Training LGBM Model
+============================================================
+19:17:18 [INFO] custom_factors_backtest:      Train samples: 0
+19:17:18 [INFO] custom_factors_backtest:      Valid samples: 0

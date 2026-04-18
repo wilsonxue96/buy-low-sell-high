@@ -628,6 +628,136 @@ class PredictPipeline:
 # ============================================================================
 # Convenience Functions
 # ============================================================================
+# 信号生成与回测
+# ============================================================================
+
+def generate_signals(
+    factor_names: list[str],
+    model_path: str = None,
+    start_date: str = None,
+    end_date: str = None,
+) -> pd.DataFrame:
+    """
+    使用模型生成交易信号
+
+    Args:
+        factor_names: 因子名称列表
+        model_path: 模型路径
+        start_date: 起始日期
+        end_date: 结束日期
+
+    Returns:
+        信号 DataFrame (MultiIndex: datetime, instrument, value=score)
+    """
+    try:
+        from .model_artifact import load_model_compat
+        from .qlib_setup import create_alpha158_dataset
+
+        # 加载模型
+        if model_path is None:
+            from .model_store import load_latest
+            model_data = load_latest()
+            run_dir = model_data.get("run_dir")
+            if run_dir:
+                model_path = os.path.join(run_dir, "best_model.pkl")
+
+        model, artifact = load_model_compat(model_path) if model_path else (None, None)
+
+        if model is None:
+            print("No model available for signal generation")
+            return pd.DataFrame()
+
+        # 创建数据集
+        init_qlib()
+        dataset = create_alpha158_dataset(
+            start_time=start_date or "2023-01-01",
+            end_time=end_date or "2024-12-31",
+            fit_start_time="2021-01-01",
+            fit_end_time="2023-12-31",
+            market="csi300",
+            segments={"test": (start_date or "2023-01-01", end_date or "2024-12-31")},
+        )
+
+        # 生成预测
+        predictions = model.predict(dataset, segment="test")
+        return predictions
+
+    except Exception as e:
+        print(f"Signal generation failed: {e}")
+        import traceback
+        traceback.print_exc()
+
+    return pd.DataFrame()
+
+
+def run_backtest(
+    signals: pd.DataFrame,
+    config: dict,
+) -> dict:
+    """
+    运行回测
+
+    Args:
+        signals: 信号 DataFrame
+        config: 回测配置
+
+    Returns:
+        回测结果字典
+    """
+    try:
+        from .backtest.engine import BacktestEngine, BacktestConfig
+        from .data_fetcher import get_price_data, get_csi300_codes
+        import pandas as pd
+
+        # 准备价格数据
+        backtest_start = config.get("start_date", "2023-01-01")
+        backtest_end = config.get("end_date", "2024-12-31")
+
+        # 获取数据
+        codes = get_csi300_codes()[:50]  # 限制数量
+
+        price_dfs = []
+        for code in codes:
+            df = get_price_data(code, start_date=backtest_start, end_date=backtest_end)
+            if df is not None and not df.empty:
+                df["symbol"] = code
+                price_dfs.append(df)
+
+        if not price_dfs:
+            print("No price data available for backtest")
+            return {"performance": {}, "status": "no_data"}
+
+        price_data = pd.concat(price_dfs, ignore_index=True)
+
+        # 创建回测配置
+        bt_config = BacktestConfig(
+            initial_capital=config.get("initial_capital", 10_000_000),
+            execution_price="close",
+            enable_t1=True,
+            enable_limit_up_filter=True,
+        )
+
+        # 运行回测
+        engine = BacktestEngine(bt_config)
+        results = engine.run(signals, price_data)
+
+        # 计算绩效
+        performance = engine.get_performance()
+
+        return {
+            "performance": performance,
+            "results": results,
+            "status": "success",
+        }
+
+    except Exception as e:
+        print(f"Backtest failed: {e}")
+        import traceback
+        traceback.print_exc()
+        return {"performance": {}, "status": "error", "error": str(e)}
+
+
+# ============================================================================
 
 def train(task_config: TaskConfig) -> ModelArtifact:
     return TrainPipeline(task_config).run()
@@ -640,4 +770,5 @@ def predict(model_path: str, task_config: Optional[TaskConfig] = None) -> pd.Ser
 __all__ = [
     "TrainPipeline", "PredictPipeline",
     "train", "predict",
+    "generate_signals", "run_backtest",
 ]

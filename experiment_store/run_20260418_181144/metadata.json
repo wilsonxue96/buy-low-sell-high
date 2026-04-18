@@ -1,0 +1,47 @@
+{
+  "strategy": "weekly_top5",
+  "factor_set": "latest",
+  "model": "lgbm_regression",
+  "market": "csi300",
+  "created_at": "2026-04-18T18:11:44.538383",
+  "train_start": "2021-01-01",
+  "train_end": "2024-12-31",
+  "backtest_start": "2023-01-01",
+  "backtest_end": "2024-12-31",
+  "initial_capital": 10000000,
+  "performance": {
+    "annual_return": 0,
+    "annual_vol": 0,
+    "sharpe": 0,
+    "max_drawdown": 0,
+    "win_rate": 0
+  },
+  "results": {
+    "data": {
+      "status": "warning",
+      "message": "cannot import name 'FactorStore' from 'trading_system.factor_store' (E:\\CODE\\trading\\trading_system\\factor_store.py)"
+    },
+    "factors": {
+      "status": "success",
+      "n_factors": 5,
+      "source": "latest"
+    },
+    "model": {
+      "status": "success",
+      "model_type": "lgbm_regression",
+      "run_dir": "E:\\CODE\\trading\\model_store\\latest"
+    },
+    "strategy": {
+      "status": "warning",
+      "message": "cannot import name 'FactorStore' from 'trading_system.factor_store' (E:\\CODE\\trading\\trading_system\\factor_store.py)"
+    },
+    "backtest": {
+      "status": "warning",
+      "message": "cannot import name 'FactorStore' from 'trading_system.factor_store' (E:\\CODE\\trading\\trading_system\\factor_store.py)"
+    },
+    "report": {
+      "status": "warning",
+      "message": "cannot import name 'FactorStore' from 'trading_system.factor_store' (E:\\CODE\\trading\\trading_system\\factor_store.py)"
+    }
+  }
+}

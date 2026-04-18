@@ -1,4 +1,4 @@
-# 快速开始 v4.1
+# 快速开始 v4.2
 
 ## 5分钟上手
 
@@ -14,71 +14,111 @@ conda activate trading
 python -m cli.env
 ```
 
-### 3. 下载数据（首次运行）
+### 3. 一键回测（推荐）
 
 ```bash
-python -m cli.data full --pool csi300
-```
+# 使用最佳配置（自定义因子 + LGBM + weekly_top5）
+python run_backtest.py
 
-### 4. 评估因子（可选）
-
-```bash
-python evaluate_factors.py
-```
-
-### 5. 训练模型
-
-```bash
-python -m cli.train cross-sectional
-```
-
-### 6. 查看选股信号
-
-```bash
-python -m cli.predict rank --top 20
+# 查看结果
+cat experiment_store/latest/report.md
 ```
 
 ---
 
-## 每日工作流程
+## 快速命令参考
+
+### 回测命令
 
 ```bash
-# 增量更新数据
-python -m cli.data update
+# 默认配置
+python run_backtest.py
 
-# 重新训练
-python -m cli.train cross-sectional
+# 使用 Alpha158 因子
+python run_backtest.py --factor alpha158
 
-# 查看信号
-python -m cli.predict rank
+# 使用组合因子
+python run_backtest.py --factor custom_combo
+
+# 持仓 10 只
+python run_backtest.py --top-n 10
+
+# 自定义时间范围
+python run_backtest.py --train-start 2020-01-01 --test-end 2024-06-30
+```
+
+### 因子选择
+
+| 参数 | 因子数 | 说明 |
+|------|--------|------|
+| `alpha158` | 158 | Qlib 标准因子 |
+| `custom` | 114 | AlphaPulse + QuantEdge（**默认，最佳**） |
+| `custom_combo` | 272 | Alpha158 + 自定义组合 |
+
+### 查看结果
+
+```bash
+# 列出所有实验
+ls experiment_store/run_*/
+
+# 查看最新实验
+ls experiment_store/latest/
+
+# 查看净值曲线
+cat experiment_store/latest/equity_curve.csv
+
+# 查看交易记录
+cat experiment_store/latest/trades.csv
 ```
 
 ---
 
-## 常用选项
-
-### GPU加速
+## 完整回测流程
 
 ```bash
-python -m cli.train cross-sectional --gpu
+# 1. 默认回测（一条命令）
+python run_backtest.py
+
+# 2. 使用 Alpha158 因子对比
+python run_backtest.py --factor alpha158
+
+# 3. 使用组合因子
+python run_backtest.py --factor custom_combo
+
+# 4. 持仓 10 只
+python run_backtest.py --top-n 10
 ```
 
-### 指定模型
+---
+
+## 历史命令（仍可用）
 
 ```bash
-python -m cli.train cross-sectional --models LGBM XGB CatBoost
+# 因子评估
+python -m cli.factor eval
+
+# 模型训练
+python -m cli.train cross-sectional
+
+# 实验管理
+python -m cli.experiment list
+python -m cli.experiment show --run-id run_YYYYMMDD_HHMMSS
 ```
 
-### 1日标签（不推荐，A股T+1限制）
+---
 
-```bash
-python -m cli.train cross-sectional --label-days 1
-```
+## 回测结果参考（2024全年）
+
+| 配置 | 年化收益 | Sharpe | 最大回撤 |
+|------|----------|--------|----------|
+| alpha158 | 12.28% | 0.17 | -35.08% |
+| **custom** | **30.83%** | **0.70** | **-20.86%** |
+| custom_combo | 37.47% | 0.86 | -20.95% |
 
 ---
 
 ## 更多信息
 
-- 完整CLI命令：见 [docs/cli.md](./docs/cli.md)
-- 环境配置：见 [docs/getting-started/environment.md](./docs/getting-started/environment.md)
-- 因子优化：见 [docs/factor_optimization.md](./docs/factor_optimization.md)
+- 完整文档：[docs/index.md](./docs/index.md)
+- CLI命令：[docs/cli/index.md](./docs/cli/index.md)
+- 策略需求：[task_strategy_top5.md](./task_strategy_top5.md)

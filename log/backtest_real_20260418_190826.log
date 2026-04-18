@@ -1,0 +1,37 @@
+19:08:26 [INFO] backtest_real: ============================================================
+Real Backtest: Weekly Top 5 with LGBM
+============================================================
+19:08:26 [INFO] backtest_real:   >> Loading data
+19:08:27 [INFO] backtest_real:      Total records: 613352
+19:08:27 [INFO] backtest_real:      Stocks: 280
+19:08:27 [INFO] backtest_real:   >> Preparing data  (2024-01-01 ~ 2024-12-31)
+19:08:27 [INFO] backtest_real:      Backtest records: 67201
+19:08:27 [INFO] backtest_real:   >> Loading model  (model.pkl)
+19:08:51 [INFO] backtest_real:   >> Generating signals  (LGBM-based)
+19:08:51 [INFO] backtest_real:      Signal count: 250
+19:08:51 [INFO] backtest_real:   >> Configuring backtest  (Capital=10M)
+19:08:51 [INFO] backtest_real: ============================================================
+Running Backtest
+============================================================
+19:08:52 [INFO] backtest_real: ============================================================
+Performance
+============================================================
+19:08:52 [INFO] backtest_real:   ------------------+--------
+19:08:52 [INFO] backtest_real:   Metric            | Value  
+19:08:52 [INFO] backtest_real:   ------------------+--------
+19:08:52 [INFO] backtest_real:   Annual Return     | 12.28% 
+19:08:52 [INFO] backtest_real:   Annual Volatility | 54.42% 
+19:08:52 [INFO] backtest_real:   Sharpe Ratio      | 0.17   
+19:08:52 [INFO] backtest_real:   Max Drawdown      | -35.08%
+19:08:52 [INFO] backtest_real:   Win Rate          | 46.89% 
+19:08:52 [INFO] backtest_real:   Total Return      | 11.72% 
+19:08:52 [INFO] backtest_real:   Total Trades      | 14     
+19:08:52 [INFO] backtest_real:   ------------------+--------
+19:08:52 [INFO] backtest_real: ============================================================
+Generating Report
+============================================================
+19:08:52 [INFO] backtest_real:      Report saved: E:\CODE\trading\experiment_store\run_20260418_190826\report.md
+19:08:52 [INFO] backtest_real: ============================================================
+Backtest Complete
+============================================================
+19:08:52 [INFO] backtest_real:      Results: E:\CODE\trading\experiment_store\run_20260418_190826

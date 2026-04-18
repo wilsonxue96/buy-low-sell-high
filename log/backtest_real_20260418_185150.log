@@ -1,0 +1,36 @@
+18:51:50 [INFO] backtest_real: ============================================================
+Real Backtest: Weekly Top 5 Momentum Strategy
+============================================================
+18:51:50 [INFO] backtest_real:   >> Loading data
+18:51:51 [INFO] backtest_real:      Total records: 613352
+18:51:51 [INFO] backtest_real:      Stocks: 280
+18:51:51 [INFO] backtest_real:   >> Preparing data  (2024-01-01 ~ 2024-12-31)
+18:51:51 [INFO] backtest_real:      Backtest records: 67201
+18:51:51 [INFO] backtest_real:   >> Generating signals  (momentum-based)
+18:51:51 [INFO] backtest_real:      Signal count: 230
+18:51:51 [INFO] backtest_real:   >> Configuring backtest  (Capital=10M)
+18:51:51 [INFO] backtest_real: ============================================================
+Running Backtest
+============================================================
+18:51:52 [INFO] backtest_real: ============================================================
+Performance
+============================================================
+18:51:52 [INFO] backtest_real:   ------------------+--------
+18:51:52 [INFO] backtest_real:   Metric            | Value  
+18:51:52 [INFO] backtest_real:   ------------------+--------
+18:51:52 [INFO] backtest_real:   Annual Return     | 14.89% 
+18:51:52 [INFO] backtest_real:   Annual Volatility | 25.05% 
+18:51:52 [INFO] backtest_real:   Sharpe Ratio      | 0.47   
+18:51:52 [INFO] backtest_real:   Max Drawdown      | -17.03%
+18:51:52 [INFO] backtest_real:   Win Rate          | 46.89% 
+18:51:52 [INFO] backtest_real:   Total Return      | 14.19% 
+18:51:52 [INFO] backtest_real:   Total Trades      | 17     
+18:51:52 [INFO] backtest_real:   ------------------+--------
+18:51:52 [INFO] backtest_real: ============================================================
+Generating Report
+============================================================
+18:51:52 [INFO] backtest_real:      Report saved: E:\CODE\trading\experiment_store\run_20260418_185150\report.md
+18:51:52 [INFO] backtest_real: ============================================================
+Backtest Complete
+============================================================
+18:51:52 [INFO] backtest_real:      Results: E:\CODE\trading\experiment_store\run_20260418_185150

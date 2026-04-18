@@ -1,0 +1,38 @@
+18:11:44 [INFO] experiment_run: ============================================================
+Running Experiment: weekly_top5
+============================================================
+18:11:44 [INFO] experiment_run:      Experiment dir: E:\CODE\trading\experiment_store\run_20260418_181144
+18:11:44 [INFO] experiment_run: ============================================================
+STEP 1: Data Loading
+============================================================
+18:11:44 [INFO] experiment_run:   >> Loading data for market  (csi300)
+18:11:44 [WARNING] experiment_run: Data loading warning: cannot import name 'FactorStore' from 'trading_system.factor_store' (E:\CODE\trading\trading_system\factor_store.py)
+18:11:44 [INFO] experiment_run: ============================================================
+STEP 2: Factor Preparation
+============================================================
+18:11:44 [INFO] experiment_run:   >> Loading factors from  (latest)
+18:11:44 [INFO] experiment_run:      Factors loaded: 5 factors
+18:11:44 [INFO] experiment_run: ============================================================
+STEP 3: Model Prediction
+============================================================
+18:11:44 [INFO] experiment_run:   >> Loading model  (lgbm_regression)
+18:11:44 [INFO] experiment_run:      Model loaded: E:\CODE\trading\model_store\latest
+18:11:44 [INFO] experiment_run: ============================================================
+STEP 4: Strategy Generation
+============================================================
+18:11:44 [INFO] experiment_run:   >> Generating strategy  (weekly_top5)
+18:11:44 [WARNING] experiment_run: Strategy generation warning: cannot import name 'FactorStore' from 'trading_system.factor_store' (E:\CODE\trading\trading_system\factor_store.py)
+18:11:44 [INFO] experiment_run: ============================================================
+STEP 5: Backtesting
+============================================================
+18:11:44 [INFO] experiment_run:   >> Running backtest  (2023-01-01 ~ 2024-12-31)
+18:11:44 [WARNING] experiment_run: Backtest warning: cannot import name 'FactorStore' from 'trading_system.factor_store' (E:\CODE\trading\trading_system\factor_store.py)
+18:11:44 [INFO] experiment_run: ============================================================
+STEP 6: Report Generation
+============================================================
+18:11:44 [WARNING] experiment_run: Report generation warning: cannot import name 'FactorStore' from 'trading_system.factor_store' (E:\CODE\trading\trading_system\factor_store.py)
+18:11:44 [INFO] experiment_run: ============================================================
+Experiment Complete
+============================================================
+18:11:44 [INFO] experiment_run:      Results: E:\CODE\trading\experiment_store\run_20260418_181144
+18:11:44 [INFO] experiment_run:      Latest: E:\CODE\trading\experiment_store\latest

@@ -1,105 +1,151 @@
-# A股量化信号平台 v4.1
+# A股量化信号平台 v4.2
 
-基于 Qlib 的 A 股横截面股票排序系统，支持 20+ 模型自动寻优。
+基于 Qlib 的 A 股横截面股票排序系统，支持因子选择、模型训练、回测的完整流程。
 
 ---
 
 ## 系统架构
 
-```mermaid
-flowchart LR
-    subgraph Data["数据层"]
-        A[AkShare] --> B[CSV]
-        B --> C[Qlib Binary]
-    end
-
-    subgraph Features["因子层"]
-        C --> D[Alpha158]
-        C --> E[AlphaPulse]
-        C --> F[QuantEdge]
-        C --> G[RSRS]
-        D & E & F & G --> H[Factor Evaluation]
-    end
-
-    subgraph Models["模型层"]
-        H --> I[Feature Selection]
-        I --> J[GBDT: LGBM/XGB/CatBoost]
-        I --> K[LSTM/GRU]
-        I --> L[MLP/MLPMixer]
-        J & K & L --> M[Model Pool]
-    end
-
-    subgraph Output["输出层"]
-        M --> N[Rank Prediction]
-        M --> O[Signal Output]
-    end
+```
+数据层 → 因子层 → 模型层 → 策略层 → 回测层 → 报告层
 ```
 
----
+### 核心组件
 
-## 文档导航
-
-| 文档 | 说明 |
+| 组件 | 说明 |
 |------|------|
-| [QUICK_START.md](./QUICK_START.md) | 5分钟快速启动指南 |
-| [docs/getting-started/environment.md](./docs/getting-started/environment.md) | 环境配置详解 |
-| [docs/getting-started/faq.md](./docs/getting-started/faq.md) | 常见问题解答 |
-| [docs/index.md](./docs/index.md) | 文档索引 |
-| [docs/cli/index.md](./docs/cli/index.md) | CLI 命令参考 |
-| [docs/pipeline/overview.md](./docs/pipeline/overview.md) | Pipeline 概览 |
-| [docs/algorithms/models.md](./docs/algorithms/models.md) | 模型池说明 |
-| [docs/factors/index.md](./docs/factors/index.md) | 因子体系概览 |
-| [docs/pipeline/03-factor-evaluation.md](./docs/pipeline/03-factor-evaluation.md) | 因子评估 |
-| [docs/pipeline/05-dedup.md](./docs/pipeline/05-dedup.md) | 去重与预处理 |
+| **因子** | Alpha158 (158) / AlphaPulse+QuantEdge (114) / 自定义组合 |
+| **模型** | LGBM (回归/排序) |
+| **策略** | weekly_top5 (周频精选5只) |
+| **回测** | T+1、涨跌停、滑点、手续费 |
+| **存储** | experiment_store/ 统一管理 |
 
 ---
 
 ## 快速开始
 
+### 1. 环境检查
 ```bash
-# 1. 检查环境
 conda activate trading
 python -m cli.env
-
-# 2. 下载数据（首次运行，从2016年至今）
-python -m cli.data full --pool csi300
-
-# 3. 训练模型
-python -m cli.train cross-sectional
-
-# 4. 查看选股信号
-python -m cli.predict rank --top 20
 ```
 
----
-
-## 每日工作流程
+### 2. 回测（一条命令完成全流程）
 
 ```bash
-# 激活环境
-conda activate trading
+# 使用默认配置（最佳：自定义因子 + LGBM）
+python run_backtest.py
 
-# 增量更新数据（每日运行）
-python -m cli.data update
+# 使用 Alpha158 因子
+python run_backtest.py --factor alpha158
 
-# 重新训练模型
-python -m cli.train cross-sectional
+# 使用组合因子（Alpha158 + 自定义）
+python run_backtest.py --factor custom_combo
 
-# 查看最新信号
-python -m cli.predict rank --top 30
+# 持仓10只
+python run_backtest.py --factor custom --top-n 10
+```
+
+### 3. 查看结果
+
+```bash
+# 列出所有实验
+ls experiment_store/run_*/
+
+# 查看最新实验报告
+cat experiment_store/latest/report.md
+
+# 查看净值曲线
+cat experiment_store/latest/equity_curve.csv
 ```
 
 ---
 
-## 核心因子库
+## 参数说明
 
-| 因子类别 | 说明 | 核心因子 |
-|----------|------|----------|
-| **Alpha158** | Qlib 标准特征，158维 | 动量/波动率/量价 |
-| **AlphaPulse** | 一阶因子，动量/波动率/量价协同 | MOM10, VOLZ20, PV_COOP |
-| **QuantEdge** | 二阶因子，残差/流动性/异质风险 | RESID_20, ILLIQ_Z_60 |
-| **RSRS** | 技术面阻力支撑 | RSRS_20, RSRS_60 |
-| **AlphaPulse** | A股专用，动量/波动率/换手率 | ON_RET, ID_RET, TURN_Z |
+### --factor 因子选择
+
+| 选项 | 因子数量 | 说明 |
+|------|---------|------|
+| `alpha158` | 158 | Qlib 标准因子 |
+| `custom` | 114 | AlphaPulse + QuantEdge（默认，最佳） |
+| `custom_combo` | 272 | Alpha158 + 自定义组合 |
+
+### --top-n 持仓数量
+
+默认：5只
+
+### --train-start / --test-end
+
+自定义训练和测试区间
+
+---
+
+## 存储结构
+
+```
+experiment_store/
+├── latest/                    # 最新实验软链接
+├── reports/                   # 所有报告（历史报告统一存放）
+│   ├── factor_eval_*.csv
+│   ├── lgbm_comparison_*.csv
+│   └── ...
+└── run_YYYYMMDD_HHMMSS/    # 每次实验
+    ├── config.json           # 实验配置
+    ├── model.pkl            # 训练模型
+    ├── factor_list.txt      # 因子列表
+    ├── signals.csv          # 调仓信号
+    ├── trades.csv          # 交易记录
+    ├── equity_curve.csv     # 净值曲线
+    ├── charts/             # 图表（PNG）
+    │   ├── equity_curve.png      # 净值曲线+回撤
+    │   ├── monthly_returns.png   # 月度收益热力图
+    │   ├── trade_distribution.png # 交易分布
+    │   ├── performance_summary.png # 绩效摘要
+    │   └── signals_timeline.png   # 信号时间线
+    ├── report.md            # 实验报告
+    └── report_summary.json  # JSON摘要
+```
+
+---
+
+## 回测结果对比
+
+| 因子配置 | 年化收益 | Sharpe | 最大回撤 |
+|----------|----------|--------|----------|
+| Alpha158 (158) | 12.28% | 0.17 | -35.08% |
+| **Custom (114)** | **30.83%** | **0.70** | **-20.86%** |
+| Custom Combo (272) | ~37% | ~0.85 | ~-21% |
+
+**推荐使用 `--factor custom`（默认配置）**
+
+---
+
+## CLI 命令参考
+
+```bash
+# 因子评估
+python -m cli.factor eval --market csi300
+
+# 模型训练
+python -m cli.train cross-sectional --label 5
+
+# 实验编排
+python -m cli.experiment run --strategy weekly_top5
+python -m cli.experiment list
+python -m cli.experiment show --run-id run_20260418_120000
+```
+
+---
+
+## 文档
+
+| 文档 | 说明 |
+|------|------|
+| [QUICK_START.md](./QUICK_START.md) | 5分钟快速启动 |
+| [task_strategy_top5.md](./task_strategy_top5.md) | 策略详细需求 |
+| [task_plan.md](./task_plan.md) | 项目计划 |
+| [docs/index.md](./docs/index.md) | 完整文档索引 |
 
 ---
 
@@ -107,16 +153,15 @@ python -m cli.predict rank --top 30
 
 | 版本 | 说明 |
 |------|------|
-| 1.x | 初始版本，分散脚本 |
-| 2.x | 模块化重构，CLI接口 |
-| 3.x | 统一框架，10模型池，自动集成 |
-| 4.0 | 精简为纯截面模型，数据扩展至2016年 |
-| **4.1** | 数据重建（含amount/vwap），DL模型修复，全链路打通 |
+| 1.x-3.x | 初始版本，模型池 |
+| 4.0 | 精简截面模型，数据扩展 |
+| 4.1 | 全链路打通 |
+| **4.2** | 参数化配置，实验统一存储 |
 
 ---
 
 ## 工作目录
 
-所有命令默认在 `E:\CODE\trading\` 目录下执行。
+所有命令在 `E:\CODE\trading\` 下执行。
 
-数据存储路径：`C:\Users\Wilson\.qlib\qlib_data\cn_data`
+数据路径：`C:\Users\Wilson\.qlib\qlib_data\cn_data`

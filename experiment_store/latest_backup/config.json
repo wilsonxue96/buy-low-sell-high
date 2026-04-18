@@ -1,0 +1,12 @@
+{
+  "command": "run",
+  "strategy": "weekly_top5",
+  "factor_set": "latest",
+  "model": "lgbm_regression",
+  "market": "csi300",
+  "train_start": "2021-01-01",
+  "train_end": "2024-12-31",
+  "backtest_start": "2024-01-01",
+  "backtest_end": "2024-03-31",
+  "initial_capital": 10000000
+}

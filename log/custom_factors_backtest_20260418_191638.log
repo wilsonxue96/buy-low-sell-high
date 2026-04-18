@@ -1,0 +1,7 @@
+19:16:38 [INFO] custom_factors_backtest: ============================================================
+Custom Factors (AlphaPulse + QuantEdge) Backtest
+============================================================
+19:16:38 [INFO] custom_factors_backtest: ============================================================
+Step 1: Loading Data
+============================================================
+19:16:39 [INFO] custom_factors_backtest:   >> Creating dataset  (2021-01-01 ~ 2024-12-31)

@@ -15,7 +15,8 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 # Standard directories
 LOG_DIR = PROJECT_ROOT / "log"
-REPORT_DIR = PROJECT_ROOT / "reports"
+EXPERIMENT_STORE = PROJECT_ROOT / "experiment_store"  # 统一实验存储（包含 reports）
+REPORT_DIR = EXPERIMENT_STORE / "reports"  # 向后兼容：reports 作为 experiment_store 的子目录
 FACTOR_STORE = PROJECT_ROOT / "factor_store"
 MODEL_STORE = PROJECT_ROOT / "model_store"
 
@@ -28,7 +29,11 @@ def ensure_dirs(*dirs):
 
 def ensure_standard_dirs():
     """Create standard log/report/store directories."""
-    ensure_dirs(LOG_DIR, REPORT_DIR, FACTOR_STORE, MODEL_STORE)
+    ensure_dirs(LOG_DIR, EXPERIMENT_STORE, REPORT_DIR, FACTOR_STORE, MODEL_STORE)
+
+
+__all__ = ["LOG_DIR", "REPORT_DIR", "EXPERIMENT_STORE", "FACTOR_STORE", "MODEL_STORE",
+           "PROJECT_ROOT", "setup_logger", "log_section", "log_step", "log_result", "log_table"]
 
 
 # ============================================================================

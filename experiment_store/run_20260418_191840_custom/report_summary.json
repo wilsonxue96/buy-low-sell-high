@@ -1,0 +1,26 @@
+{
+  "experiment_dir": "E:\\CODE\\trading\\experiment_store\\run_20260418_191840_custom",
+  "generated_at": "2026-04-18T19:18:45.241227",
+  "config": {
+    "strategy": "weekly_top5_custom_factors",
+    "factor_set": "AlphaPulse + QuantEdge (114 factors)",
+    "model": "LGBM_regression",
+    "backtest_start": "2024-01-01",
+    "backtest_end": "2024-12-31",
+    "initial_capital": 10000000,
+    "rebalance_freq": "weekly_tuesday",
+    "n_features": 114
+  },
+  "report_path": "E:\\CODE\\trading\\experiment_store\\run_20260418_191840_custom\\report.md",
+  "performance": {
+    "annual_return": 0.308342012881057,
+    "annual_vol": 0.3959810855219008,
+    "sharpe": 0.7029174449436235,
+    "max_drawdown": -0.2086302745125874,
+    "win_rate": 0.46473029045643155,
+    "total_return": 0.29308272761662235,
+    "total_trades": 26,
+    "profit_loss_ratio": 1.3819450050453057,
+    "final_equity": 12914041.2139
+  }
+}

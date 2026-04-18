@@ -1,0 +1,59 @@
+19:28:45 [INFO] backtest: ============================================================
+Backtest: custom + lgbm + weekly_top5
+============================================================
+19:28:45 [INFO] backtest:      Run ID: run_20260418_192845
+19:28:45 [INFO] backtest:      Factor: custom
+19:28:45 [INFO] backtest:      Model: lgbm
+19:28:45 [INFO] backtest:      Strategy: weekly_top5
+19:28:45 [INFO] backtest:      Top N: 5
+19:28:45 [INFO] backtest: ============================================================
+Step 1: Loading Data
+============================================================
+19:28:46 [INFO] backtest:      Records: 613352
+19:28:46 [INFO] backtest:      Symbols: 280
+19:28:46 [INFO] backtest: ============================================================
+Step 2: Loading Factors
+============================================================
+19:28:47 [INFO] backtest:      Features: 114
+19:28:47 [INFO] backtest: ============================================================
+Step 3: Computing Labels
+============================================================
+19:28:47 [INFO] backtest:      Labels: 261442
+19:28:47 [INFO] backtest: ============================================================
+Step 4: Aligning Data
+============================================================
+19:28:47 [INFO] backtest:      Aligned: 261194
+19:28:47 [INFO] backtest: ============================================================
+Step 5: Training Model
+============================================================
+19:28:48 [INFO] backtest:      Train: 195261
+19:28:48 [INFO] backtest:      Valid: 195261
+19:28:50 [INFO] backtest:      Model: LGBM trained
+19:28:50 [INFO] backtest:      Validation IC: 0.4376
+19:28:50 [INFO] backtest: ============================================================
+Step 6: Generating Predictions
+============================================================
+19:28:50 [INFO] backtest:      Predictions: 65814
+19:28:50 [INFO] backtest: ============================================================
+Step 7: Generating Signals
+============================================================
+19:28:50 [INFO] backtest:      Signals: 245
+19:28:50 [INFO] backtest: ============================================================
+Step 8: Running Backtest
+============================================================
+19:28:50 [INFO] backtest: ============================================================
+Performance
+============================================================
+19:28:50 [INFO] backtest:   --------------+--------
+19:28:50 [INFO] backtest:   Metric        | Value  
+19:28:50 [INFO] backtest:   --------------+--------
+19:28:50 [INFO] backtest:   Annual Return | 37.47% 
+19:28:50 [INFO] backtest:   Sharpe        | 0.86   
+19:28:50 [INFO] backtest:   Max Drawdown  | -20.95%
+19:28:50 [INFO] backtest:   Win Rate      | 45.64% 
+19:28:50 [INFO] backtest:   Total Trades  | 25     
+19:28:50 [INFO] backtest:   --------------+--------
+19:28:50 [INFO] backtest: ============================================================
+Step 9: Saving Results
+============================================================
+19:28:50 [INFO] backtest:      Report: E:\CODE\trading\experiment_store\run_20260418_192845\report.md

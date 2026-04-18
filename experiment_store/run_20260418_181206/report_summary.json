@@ -1,0 +1,17 @@
+{
+  "experiment_dir": "E:\\CODE\\trading\\experiment_store\\run_20260418_181206",
+  "generated_at": "2026-04-18T18:12:07.214400",
+  "config": {
+    "command": "run",
+    "strategy": "weekly_top5",
+    "factor_set": "latest",
+    "model": "lgbm_regression",
+    "market": "csi300",
+    "train_start": "2021-01-01",
+    "train_end": "2024-12-31",
+    "backtest_start": "2023-01-01",
+    "backtest_end": "2024-12-31",
+    "initial_capital": 10000000
+  },
+  "report_path": "E:\\CODE\\trading\\experiment_store\\run_20260418_181206\\report.md"
+}

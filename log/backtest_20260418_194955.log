@@ -1,0 +1,73 @@
+19:49:55 [INFO] backtest: ============================================================
+Backtest: custom + lgbm + weekly_top5
+============================================================
+19:49:55 [INFO] backtest:      Run ID: run_20260418_194955
+19:49:55 [INFO] backtest:      Factor: custom
+19:49:55 [INFO] backtest:      Model: lgbm
+19:49:55 [INFO] backtest:      Strategy: weekly_top5
+19:49:55 [INFO] backtest:      Top N: 5
+19:49:55 [INFO] backtest: ============================================================
+Step 1: Loading Data
+============================================================
+19:49:56 [INFO] backtest:      Records: 613352
+19:49:56 [INFO] backtest:      Symbols: 280
+19:49:56 [INFO] backtest: ============================================================
+Step 2: Loading Factors
+============================================================
+19:49:57 [INFO] backtest:      Features: 114
+19:49:57 [INFO] backtest: ============================================================
+Step 3: Computing Labels
+============================================================
+19:49:57 [INFO] backtest:      Labels: 261442
+19:49:57 [INFO] backtest: ============================================================
+Step 4: Aligning Data
+============================================================
+19:49:57 [INFO] backtest:      Aligned: 261194
+19:49:57 [INFO] backtest: ============================================================
+Step 5: Training Model
+============================================================
+19:49:58 [INFO] backtest:      Train: 195261
+19:49:58 [INFO] backtest:      Valid: 195261
+19:50:00 [INFO] backtest:      Model: LGBM trained
+19:50:00 [INFO] backtest:      Validation IC: 0.4376
+19:50:00 [INFO] backtest: ============================================================
+Step 6: Generating Predictions
+============================================================
+19:50:00 [INFO] backtest:      Predictions: 65814
+19:50:00 [INFO] backtest: ============================================================
+Step 7: Generating Signals
+============================================================
+19:50:00 [INFO] backtest:      Signals: 245
+19:50:00 [INFO] backtest: ============================================================
+Step 8: Running Backtest
+============================================================
+19:50:01 [INFO] backtest: ============================================================
+Performance
+============================================================
+19:50:01 [INFO] backtest:   --------------+--------
+19:50:01 [INFO] backtest:   Metric        | Value  
+19:50:01 [INFO] backtest:   --------------+--------
+19:50:01 [INFO] backtest:   Annual Return | 30.44% 
+19:50:01 [INFO] backtest:   Sharpe        | 0.70   
+19:50:01 [INFO] backtest:   Max Drawdown  | -20.78%
+19:50:01 [INFO] backtest:   Win Rate      | 46.47% 
+19:50:01 [INFO] backtest:   Total Trades  | 25     
+19:50:01 [INFO] backtest:   --------------+--------
+19:50:01 [INFO] backtest: ============================================================
+Step 9: Saving Results
+============================================================
+19:50:01 [INFO] backtest:      Report: E:\CODE\trading\experiment_store\run_20260418_194955\report.md
+19:50:01 [INFO] backtest: ============================================================
+Step 10: Generating Charts
+============================================================
+19:50:02 [INFO] backtest:      Charts generated: 5
+19:50:02 [INFO] backtest:      equity_curve: equity_curve.png
+19:50:02 [INFO] backtest:      monthly_returns: monthly_returns.png
+19:50:02 [INFO] backtest:      trade_distribution: trade_distribution.png
+19:50:02 [INFO] backtest:      performance_summary: performance_summary.png
+19:50:02 [INFO] backtest:      signals_timeline: signals_timeline.png
+19:50:02 [INFO] backtest: ============================================================
+Complete
+============================================================
+19:50:02 [INFO] backtest:      Results: E:\CODE\trading\experiment_store\run_20260418_194955
+19:50:02 [INFO] backtest:      Report: E:\CODE\trading\experiment_store\run_20260418_194955\report.md

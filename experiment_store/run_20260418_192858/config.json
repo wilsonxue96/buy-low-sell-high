@@ -1,0 +1,12 @@
+{
+  "factor": "custom",
+  "model": "lgbm",
+  "strategy": "weekly_top5",
+  "top_n": 5,
+  "train_start": "2021-01-01",
+  "train_end": "2023-12-31",
+  "test_start": "2024-01-01",
+  "test_end": "2024-12-31",
+  "initial_capital": 10000000,
+  "run_id": "run_20260418_192858"
+}

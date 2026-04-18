@@ -1,0 +1,24 @@
+{
+  "experiment_dir": "E:\\CODE\\trading\\experiment_store\\run_20260418_185150",
+  "generated_at": "2026-04-18T18:51:52.064364",
+  "config": {
+    "strategy": "weekly_top5_momentum",
+    "backtest_start": "2024-01-01",
+    "backtest_end": "2024-12-31",
+    "initial_capital": 10000000,
+    "rebalance_freq": "weekly_tuesday",
+    "signal_method": "momentum_20d"
+  },
+  "report_path": "E:\\CODE\\trading\\experiment_store\\run_20260418_185150\\report.md",
+  "performance": {
+    "annual_return": 0.14888332602480858,
+    "annual_vol": 0.2504618272415224,
+    "sharpe": 0.47465646695202146,
+    "max_drawdown": -0.1703446863154887,
+    "win_rate": 0.46887966804979253,
+    "total_return": 0.14194407222000005,
+    "total_trades": 17,
+    "profit_loss_ratio": 1.369174047391123,
+    "final_equity": 11419440.7222
+  }
+}
