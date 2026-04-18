@@ -1,0 +1,13 @@
+22:53:02 [INFO] pipeline_train: ============================================================
+Model Training  label=1  gpu=False
+============================================================
+22:53:02 [INFO] pipeline_train:   >> Checking factor cache
+22:53:02 [INFO] pipeline_train:      Latest factor run: run_20260408_212052
+22:53:02 [INFO] pipeline_train:      Factors: 26
+22:53:02 [INFO] pipeline_train:      Market: csi300
+22:53:02 [INFO] pipeline_train:      Created: 2026-04-08T21:20:52.789336
+22:53:02 [INFO] pipeline_train:      Using factor set: run_20260408_212052
+22:53:02 [INFO] pipeline_train:      Factor count: 26
+22:53:06 [INFO] pipeline_train:   >> Starting training
+22:53:06 [INFO] pipeline_train:      Objective: regression
+22:53:06 [INFO] pipeline_train:      Preprocess: True

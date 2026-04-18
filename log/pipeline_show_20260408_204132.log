@@ -1,0 +1,17 @@
+20:41:32 [INFO] pipeline_show: ============================================================
+Cached Resources Status
+============================================================
+20:41:32 [INFO] pipeline_show:   >> Factor Store
+20:41:32 [INFO] pipeline_show:      Latest factor run: run_20260408_163741
+20:41:32 [INFO] pipeline_show:      Factors: 5
+20:41:32 [INFO] pipeline_show:      Market: csi300
+20:41:32 [INFO] pipeline_show:      Created: 2026-04-08T16:37:41.886075
+20:41:32 [INFO] pipeline_show:   >> Model Store
+20:41:32 [INFO] pipeline_show:      Latest model run: run_20260408_163741
+20:41:32 [INFO] pipeline_show:      Models: 3
+20:41:32 [INFO] pipeline_show:      Created: 2026-04-08T16:37:41.910078
+20:41:32 [INFO] pipeline_show:   >> Disk Usage
+20:41:32 [INFO] pipeline_show:      factor_store: 8 KB
+20:41:32 [INFO] pipeline_show:      model_store: 1 KB
+20:41:32 [INFO] pipeline_show:      log: 425 KB
+20:41:32 [INFO] pipeline_show:      reports: 296 KB

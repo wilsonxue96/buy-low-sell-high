@@ -1,0 +1,37 @@
+[2026-04-13 21:08:49] ================================================================================
+[2026-04-13 21:08:49] NEW FACTORS EVALUATION: Five Categories
+[2026-04-13 21:08:49] ================================================================================
+[2026-04-13 21:08:49] 
+[1/6] Initializing Qlib and loading CSI300 data...
+[2026-04-13 21:09:01]   Price data shape: (262980, 9)
+[2026-04-13 21:09:01]   Date range: 2021-01-04 00:00:00 to 2024-12-31 00:00:00
+[2026-04-13 21:09:01] 
+[2/6] Computing all factor libraries...
+[2026-04-13 21:09:01]   Computing Alpha158...
+[2026-04-13 21:09:22]     Alpha158: 158 factors
+[2026-04-13 21:09:22]   Computing market index...
+[2026-04-13 21:09:23]     Warning: Could not compute market index: Can only swap levels on a hierarchical axis.
+[2026-04-13 21:09:23]   Computing CustomFactors...
+[2026-04-13 21:09:23]     CustomFactors: 102 factors
+[2026-04-13 21:09:23]   Computing New Factor Groups...
+[2026-04-13 21:09:24]     New Factors: 43 factors
+[2026-04-13 21:09:24] 
+[3/6] Running single factor evaluation...
+[2026-04-13 21:09:55]   Saved new factor evaluation to reports/new_factor_eval_20260413_210848.csv
+[2026-04-13 21:09:55] 
+  Top 10 New Factors by RankIC_IR:
+[2026-04-13 21:09:55]     IND_NEUTRAL_REV_10: RankIC_IR=0.1533, IC=0.004311
+[2026-04-13 21:09:55]     RES_REV_10: RankIC_IR=0.1533, IC=0.004310
+[2026-04-13 21:09:55]     RES_REV_3: RankIC_IR=0.1523, IC=0.001475
+[2026-04-13 21:09:55]     IND_NEUTRAL_REV_5: RankIC_IR=0.1520, IC=0.004421
+[2026-04-13 21:09:55]     RES_REV_5: RankIC_IR=0.1520, IC=0.004421
+[2026-04-13 21:09:55]     ILLIQ_Z_60: RankIC_IR=0.1506, IC=0.004298
+[2026-04-13 21:09:55]     SKEW_RET_60: RankIC_IR=0.1478, IC=0.003583
+[2026-04-13 21:09:55]     RET_SKEW_60: RankIC_IR=0.1478, IC=0.003583
+[2026-04-13 21:09:55]     ILLIQ_Z_20: RankIC_IR=0.0893, IC=0.001280
+[2026-04-13 21:09:55]     RES_MOM_SKIP5_60: RankIC_IR=0.0874, IC=0.003230
+[2026-04-13 21:11:44] 
+[4/6] Computing factor library comparison...
+[2026-04-13 21:11:44]   Computing deduped version (E)...
+[2026-04-13 21:11:45]   Computing Alpha158 + Custom + New (F)...
+[2026-04-13 21:11:45]   Computing Alpha158 + Custom + New + dedup (G)...

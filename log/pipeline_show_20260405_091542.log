@@ -1,0 +1,12 @@
+09:15:42 [INFO] pipeline_show: ============================================================
+Cached Resources Status
+============================================================
+09:15:42 [INFO] pipeline_show:   >> Factor Store
+09:15:42 [INFO] pipeline_show:      Factor store: EMPTY
+09:15:42 [INFO] pipeline_show:   >> Model Store
+09:15:42 [INFO] pipeline_show:      Model store: EMPTY
+09:15:42 [INFO] pipeline_show:   >> Disk Usage
+09:15:42 [INFO] pipeline_show:      factor_store: 0 KB
+09:15:42 [INFO] pipeline_show:      model_store: 0 KB
+09:15:42 [INFO] pipeline_show:      log: 421 KB
+09:15:42 [INFO] pipeline_show:      reports: 64 KB

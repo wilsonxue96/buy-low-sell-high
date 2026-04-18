@@ -1,0 +1,16 @@
+{
+  "market": "csi300",
+  "label_days": 1,
+  "train_start": "2016-06-01",
+  "train_end": "2023-12-29",
+  "action": "dedup",
+  "n_original": 158,
+  "n_final": 26,
+  "created_at": "2026-04-08T21:20:52.789336",
+  "n_factors": 26,
+  "n_samples": 158,
+  "source_run": "E:\\CODE\\trading\\factor_store\\latest",
+  "threshold": 0.7,
+  "kept": 31,
+  "dropped": 127
+}

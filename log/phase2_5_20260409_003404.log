@@ -1,0 +1,81 @@
+[2026-04-09 00:34:05] ======================================================================
+[2026-04-09 00:34:05] Phase 2-5: Extended Factor Mining
+[2026-04-09 00:34:05] ======================================================================
+[2026-04-09 00:34:05] [1] Initializing Qlib...
+[2026-04-09 00:34:06] [2] Loading A-share data...
+[2026-04-09 00:34:06]   Market: csi300, Instruments: 2
+[2026-04-09 00:34:07]   Price data: (262980, 6)
+[2026-04-09 00:34:08] [3] Computing base CustomFactors...
+[2026-04-09 00:34:08]   Base factors: 78
+[2026-04-09 00:34:08] [4] Computing extended factors...
+[2026-04-09 00:34:08]   Phase 2: Anchor Path Factors...
+[2026-04-09 00:34:08]     Anchor factors: 22
+[2026-04-09 00:34:08]   Phase 3: Turnover Imbalance...
+[2026-04-09 00:34:08]     Turnover factors: 12
+[2026-04-09 00:34:08]   Phase 4: Interaction Factors...
+[2026-04-09 00:34:08]     Interaction factors: 4
+[2026-04-09 00:34:08]   Phase 5: Non-linear Transforms...
+[2026-04-09 00:34:09]     Non-linear factors: 16
+[2026-04-09 00:34:10]   Total features: 132
+[2026-04-09 00:34:10] [5] Getting label...
+[2026-04-09 00:34:10]   Aligned samples: 262975
+[2026-04-09 00:34:10] [6] Evaluating all factors...
+[2026-04-09 00:35:39]   Evaluated: 132 factors
+[2026-04-09 00:35:39] 
+======================================================================
+[2026-04-09 00:35:39] TOP FACTORS BY CATEGORY
+[2026-04-09 00:35:39] ======================================================================
+[2026-04-09 00:35:39] 
+[Anchor Path Factors]
+[2026-04-09 00:35:39]   ON_RET_DIST_HIGH: RankIC_IR=17.3702
+[2026-04-09 00:35:39]   DAYS_SINCE_HIGH20: RankIC_IR=8.2436
+[2026-04-09 00:35:39]   DAYS_SINCE_LOW20: RankIC_IR=8.2436
+[2026-04-09 00:35:39]   DAYS_SINCE_HIGH60: RankIC_IR=8.2168
+[2026-04-09 00:35:39]   DAYS_SINCE_LOW60: RankIC_IR=8.2168
+[2026-04-09 00:35:39] 
+[Turnover Imbalance]
+[2026-04-09 00:35:39]   TURN_REV_PRESSURE10: RankIC_IR=18.6708
+[2026-04-09 00:35:39]   TURN_REV_PRESSURE5: RankIC_IR=17.7123
+[2026-04-09 00:35:39]   TURN_PERSIST5: RankIC_IR=5.6080
+[2026-04-09 00:35:39]   TURN_PERSIST20: RankIC_IR=4.2626
+[2026-04-09 00:35:39]   TURN_PERSIST10: RankIC_IR=4.0807
+[2026-04-09 00:35:39] 
+[Interaction Factors]
+[2026-04-09 00:35:39]   GOLDEN_REV_BUCKET5: RankIC_IR=97.5453
+[2026-04-09 00:35:39]   MADIST10_TANH: RankIC_IR=36.1455
+[2026-04-09 00:35:39]   MADIST10_RANKPCT: RankIC_IR=36.1455
+[2026-04-09 00:35:39]   MADIST10_CLIP3STD: RankIC_IR=36.0843
+[2026-04-09 00:35:39]   GOLDEN_REV_TANH: RankIC_IR=23.6027
+[2026-04-09 00:35:39] 
+[Non-linear Transforms]
+[2026-04-09 00:35:39]   GOLDEN_REV_BUCKET5: RankIC_IR=97.5453
+[2026-04-09 00:35:39]   MADIST10_TANH: RankIC_IR=36.1455
+[2026-04-09 00:35:39]   MADIST10_RANKPCT: RankIC_IR=36.1455
+[2026-04-09 00:35:39]   MADIST10_CLIP3STD: RankIC_IR=36.0843
+[2026-04-09 00:35:39]   MOM5_TANH: RankIC_IR=24.8948
+[2026-04-09 00:35:39] 
+======================================================================
+[2026-04-09 00:35:39] TOP 20 OVERALL FACTORS
+[2026-04-09 00:35:39] ======================================================================
+[2026-04-09 00:35:39]   1. GOLDEN_REV_BUCKET5: RankIC_IR=97.5453, RankIC_mean=0.1048
+[2026-04-09 00:35:39]   2. MADIST20: RankIC_IR=42.3253, RankIC_mean=0.5367
+[2026-04-09 00:35:39]   3. MADIST60: RankIC_IR=39.3473, RankIC_mean=0.5532
+[2026-04-09 00:35:39]   4. MADIST10: RankIC_IR=36.1455, RankIC_mean=0.5168
+[2026-04-09 00:35:39]   5. MADIST10_TANH: RankIC_IR=36.1455, RankIC_mean=0.5168
+[2026-04-09 00:35:39]   6. MADIST10_RANKPCT: RankIC_IR=36.1455, RankIC_mean=0.5168
+[2026-04-09 00:35:39]   7. MADIST10_CLIP3STD: RankIC_IR=36.0843, RankIC_mean=0.5168
+[2026-04-09 00:35:39]   8. MOM10: RankIC_IR=26.6348, RankIC_mean=0.3895
+[2026-04-09 00:35:39]   9. MOM3: RankIC_IR=26.2695, RankIC_mean=0.4188
+[2026-04-09 00:35:39]   10. MOM20: RankIC_IR=25.8253, RankIC_mean=0.4149
+[2026-04-09 00:35:39]   11. MOM5_TANH: RankIC_IR=24.8948, RankIC_mean=0.4444
+[2026-04-09 00:35:39]   12. MOM5: RankIC_IR=24.8941, RankIC_mean=0.4444
+[2026-04-09 00:35:39]   13. MOM5_RANKPCT: RankIC_IR=24.8941, RankIC_mean=0.4444
+[2026-04-09 00:35:39]   14. MOM5_CLIP3STD: RankIC_IR=24.8666, RankIC_mean=0.4443
+[2026-04-09 00:35:39]   15. GOLDEN_REV_TANH: RankIC_IR=23.6027, RankIC_mean=0.4741
+[2026-04-09 00:35:39]   16. GOLDEN_REV: RankIC_IR=23.6026, RankIC_mean=0.4741
+[2026-04-09 00:35:39]   17. GOLDEN_REV_RANKPCT: RankIC_IR=23.6026, RankIC_mean=0.4741
+[2026-04-09 00:35:39]   18. GOLDEN_REV_CLIP3STD: RankIC_IR=23.6014, RankIC_mean=0.4741
+[2026-04-09 00:35:39]   19. MADIST5: RankIC_IR=22.9467, RankIC_mean=0.4758
+[2026-04-09 00:35:39]   20. MADIST10_BUCKET5: RankIC_IR=18.9566, RankIC_mean=0.3693
+[2026-04-09 00:35:39] 
+Results saved to: E:\CODE\trading\reports\phase2_5_extended_20260409_003539.csv

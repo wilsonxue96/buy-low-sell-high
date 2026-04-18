@@ -1,0 +1,3 @@
+experiment,n_factors,mean_RankIC_IR,max_RankIC_IR
+A_baseline,258,-0.009683,0.173259
+E_A_plus_interactions,261,-0.008679,0.215105

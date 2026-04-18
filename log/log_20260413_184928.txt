@@ -1,0 +1,26 @@
+============================================================
+  Model Comparison
+============================================================
+[15704:MainThread](2026-04-13 18:49:30,502) INFO - qlib.Initialization - [config.py:452] - default_conf: client.
+[15704:MainThread](2026-04-13 18:49:30,504) INFO - qlib.Initialization - [__init__.py:75] - qlib successfully initialized based on client settings.
+[15704:MainThread](2026-04-13 18:49:30,505) INFO - qlib.Initialization - [__init__.py:77] - data_path={'__DEFAULT_FREQ': WindowsPath('C:/Users/Wilson/.qlib/qlib_data/cn_data')}
+
+============================================================
+  FACTOR SOURCE RESOLUTION
+============================================================
+  [Pipeline] Loaded 5 factors from factor_store
+  [Pipeline] Training with SELECTED FACTORS: 5
+  [Pipeline] Factor source: factor_store (selected)
+[15704:MainThread](2026-04-13 18:49:56,036) INFO - qlib.timer - [log.py:127] - Time cost: 25.519s | Loading data Done
+[15704:MainThread](2026-04-13 18:49:56,126) INFO - qlib.timer - [log.py:127] - Time cost: 0.089s | DropnaLabel Done
+[15704:MainThread](2026-04-13 18:49:56,126) INFO - qlib.timer - [log.py:127] - Time cost: 0.089s | fit & process data Done
+[15704:MainThread](2026-04-13 18:49:56,127) INFO - qlib.timer - [log.py:127] - Time cost: 25.610s | Init data Done
+  [Pipeline] Factor source: selected (5 factors in factor_store)
+  [Pipeline] Note: Training uses all Alpha158 features; selected factors tracked for reference
+
+============================================================
+  PREPROCESSING
+============================================================
+  [Pipeline] Preprocessing: winsorize=True, zscore=True, neutralize_mcap=True, neutral_ind=True
+C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)

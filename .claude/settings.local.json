@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls -1 *.py)",
+      "Bash(python -m py_compile trading_system/*.py cli/*.py)",
+      "Bash(python -m py_compile trading_system/config.py)",
+      "Bash(python:*)"
+    ]
+  }
+}

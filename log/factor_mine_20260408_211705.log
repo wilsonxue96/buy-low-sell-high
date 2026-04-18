@@ -1,0 +1,51 @@
+21:17:05 [INFO] factor_mine: ============================================================
+Full Factor Mining Pipeline  market=csi300
+============================================================
+21:17:06 [INFO] factor_mine:   >> Step 1: Loading Alpha158 dataset
+21:17:31 [INFO] factor_mine:      Factors: 158
+21:17:31 [INFO] factor_mine:      Days: 1845
+21:17:31 [INFO] factor_mine:   >> Step 2: Evaluating all factors
+21:20:52 [INFO] factor_mine:      Evaluated: 158
+21:20:52 [INFO] factor_mine:      Positive IC: 71/158
+21:20:52 [INFO] factor_mine:      Best: LOW0 (RankIC_IR=0.1508)
+21:20:52 [INFO] factor_mine:   >> Step 3: Screening factors
+21:20:52 [INFO] factor_mine:   >> Step 4: Checking for flip candidates
+21:20:52 [INFO] factor_mine:      Flip candidates: 50
+21:20:52 [INFO] factor_mine:      After flip: 96
+21:20:52 [INFO] factor_mine:   >> Step 5: Deduplication
+21:20:52 [INFO] factor_mine:      Core factors: 26
+21:20:52 [INFO] factor_mine: ============================================================
+Final Result
+============================================================
+21:20:52 [INFO] factor_mine:      Original factors: 158
+21:20:52 [INFO] factor_mine:      Selected (after screening): 96
+21:20:52 [INFO] factor_mine:      Final (after dedup): 26
+21:20:52 [INFO] factor_mine:      Saved to: E:\CODE\trading\factor_store\run_20260408_212052
+21:20:52 [INFO] factor_mine:      CSV: E:\CODE\trading\reports\factor_mine_20260408_212052.csv
+21:20:52 [INFO] factor_mine:   >> Final factor list
+21:20:52 [INFO] factor_mine:     1. LOW0                  RankIC_IR=0.1508  RankIC=0.0243  IC=-0.0011
+21:20:52 [INFO] factor_mine:     2. MIN5                  RankIC_IR=0.1174  RankIC=0.0207  IC=-0.0306
+21:20:52 [INFO] factor_mine:     3. QTLD5                 RankIC_IR=0.1131  RankIC=0.0200  IC=-0.0222
+21:20:52 [INFO] factor_mine:     4. QTLD10                RankIC_IR=0.1090  RankIC=0.0202  IC=-0.0218
+21:20:52 [INFO] factor_mine:     5. MIN10                 RankIC_IR=0.1043  RankIC=0.0191  IC=-0.0307
+21:20:52 [INFO] factor_mine:     6. ROC5                  RankIC_IR=0.1021  RankIC=0.0192  IC=-0.0092
+21:20:52 [INFO] factor_mine:     7. MA5                   RankIC_IR=0.0999  RankIC=0.0186  IC=-0.0161
+21:20:52 [INFO] factor_mine:     8. VSUMN30               RankIC_IR=0.0890  RankIC=0.0121  IC=0.0002
+21:20:52 [INFO] factor_mine:     9. MA10                  RankIC_IR=0.0889  RankIC=0.0173  IC=-0.0160
+21:20:52 [INFO] factor_mine:    10. MIN20                 RankIC_IR=0.0864  RankIC=0.0169  IC=-0.0267
+21:20:52 [INFO] factor_mine:    11. OPEN0                 RankIC_IR=0.0844  RankIC=0.0145  IC=0.0010
+21:20:52 [INFO] factor_mine:    12. IMIN5                 RankIC_IR=0.0763  RankIC=0.0111  IC=0.0000
+21:20:52 [INFO] factor_mine:    13. QTLU5                 RankIC_IR=0.0713  RankIC=0.0132  IC=-0.0060
+21:20:52 [INFO] factor_mine:    14. MIN60                 RankIC_IR=0.0678  RankIC=0.0141  IC=-0.0209
+21:20:52 [INFO] factor_mine:    15. VMA60                 RankIC_IR=0.0673  RankIC=0.0098  IC=-0.0054
+21:20:52 [INFO] factor_mine:    16. CNTN5                 RankIC_IR=0.0646  RankIC=0.0095  IC=-0.0049
+21:20:52 [INFO] factor_mine:    17. VSUMN60               RankIC_IR=0.0631  RankIC=0.0087  IC=0.0002
+21:20:52 [INFO] factor_mine:    18. VSUMN20               RankIC_IR=0.0600  RankIC=0.0080  IC=-0.0028
+21:20:52 [INFO] factor_mine:    19. ROC30                 RankIC_IR=0.0560  RankIC=0.0120  IC=0.0000
+21:20:52 [INFO] factor_mine:    20. VSUMN5                RankIC_IR=0.0538  RankIC=0.0065  IC=-0.0009
+21:20:52 [INFO] factor_mine:    21. VSUMN10               RankIC_IR=0.0467  RankIC=0.0057  IC=-0.0036
+21:20:52 [INFO] factor_mine:    22. IMIN10                RankIC_IR=0.0458  RankIC=0.0068  IC=-0.0037
+21:20:52 [INFO] factor_mine:    23. IMIN20                RankIC_IR=0.0422  RankIC=0.0067  IC=-0.0046
+21:20:52 [INFO] factor_mine:    24. RSQR20                RankIC_IR=0.0373  RankIC=0.0045  IC=0.0101
+21:20:52 [INFO] factor_mine:    25. VMA5                  RankIC_IR=0.0364  RankIC=0.0045  IC=-0.0010
+21:20:52 [INFO] factor_mine:    26. IMIN30                RankIC_IR=0.0336  RankIC=0.0053  IC=-0.0055

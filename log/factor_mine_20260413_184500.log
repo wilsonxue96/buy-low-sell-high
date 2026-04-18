@@ -1,0 +1,7 @@
+18:45:00 [INFO] factor_mine: ============================================================
+Full Factor Mining Pipeline  market=csi300
+============================================================
+18:45:01 [INFO] factor_mine:   >> Step 1: Loading Alpha158 dataset
+18:45:24 [INFO] factor_mine:      Factors: 158
+18:45:24 [INFO] factor_mine:      Days: 1845
+18:45:24 [INFO] factor_mine:   >> Step 2: Evaluating all factors

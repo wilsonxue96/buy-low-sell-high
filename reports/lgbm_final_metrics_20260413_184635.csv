@@ -1,0 +1,9 @@
+metric,value
+train_ic_mean,0.8213030060171201
+train_ic_ir,37.88799029814955
+train_days,727.0
+test_ic_mean,0.7215447835839227
+test_ic_ir,17.542952825140045
+test_days,242.0
+ls_spread,6.538583278656006
+ls_sharpe,9.584227561950684

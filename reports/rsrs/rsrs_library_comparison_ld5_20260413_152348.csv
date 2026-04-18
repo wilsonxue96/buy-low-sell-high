@@ -1,0 +1,4 @@
+experiment,n_factors,mean_IC,mean_RankIC,mean_RankIC_IR,max_RankIC_IR,n_positive_RankIC_IR,n_RankIC_IR_gt_0_05,best_factor
+A_baseline,258,-0.002578,0.003389,0.151142,8.640674,127,90,DIST_LOW_10
+B_plus_rsrs,272,-0.002159,0.003702,0.150605,8.640674,137,100,DIST_LOW_10
+C_rsrs_only,14,0.005562,0.009460,0.140710,0.942000,10,10,RSRS_Z_16_300

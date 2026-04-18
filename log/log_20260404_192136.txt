@@ -1,0 +1,735 @@
+============================================================
+  Model Comparison
+============================================================
+[159416:MainThread](2026-04-04 19:21:39,313) INFO - qlib.Initialization - [config.py:452] - default_conf: client.
+[159416:MainThread](2026-04-04 19:21:39,317) INFO - qlib.Initialization - [__init__.py:75] - qlib successfully initialized based on client settings.
+[159416:MainThread](2026-04-04 19:21:39,317) INFO - qlib.Initialization - [__init__.py:77] - data_path={'__DEFAULT_FREQ': WindowsPath('C:/Users/Wilson/.qlib/qlib_data/cn_data')}
+[159416:MainThread](2026-04-04 19:22:12,606) INFO - qlib.timer - [log.py:127] - Time cost: 33.279s | Loading data Done
+[159416:MainThread](2026-04-04 19:22:12,722) INFO - qlib.timer - [log.py:127] - Time cost: 0.117s | DropnaLabel Done
+[159416:MainThread](2026-04-04 19:22:12,722) INFO - qlib.timer - [log.py:127] - Time cost: 0.117s | fit & process data Done
+[159416:MainThread](2026-04-04 19:22:12,723) INFO - qlib.timer - [log.py:127] - Time cost: 33.396s | Init data Done
+  Train data: 447,805 samples x 158 features
+[2026-04-04 19:22:12] [INFO] CUDA GPU detected: NVIDIA GeForce RTX 4060
+[2026-04-04 19:22:12] [INFO] Initializing GPU-accelerated model pool (20 models)...
+[2026-04-04 19:22:13] [INFO]   Detected feature dimension: 158
+[159416:MainThread](2026-04-04 19:22:13,097) INFO - qlib.DEnsembleModel - [double_ensemble.py:57] - Double Ensemble Model...
+[159416:MainThread](2026-04-04 19:22:13,098) INFO - qlib.DNNModelPytorch - [pytorch_nn.py:82] - DNN pytorch version...
+[159416:MainThread](2026-04-04 19:22:13,098) INFO - qlib.DNNModelPytorch - [pytorch_nn.py:104] - DNN parameters setting:
+lr : 0.001
+max_steps : 100
+batch_size : 4096
+early_stop_rounds : 15
+eval_steps : 20
+optimizer : adam
+loss_type : mse
+seed : 42
+device : cuda:0
+use_GPU : True
+weight_decay : 0.0
+enable data parall : False
+pt_model_uri: qlib.contrib.model.pytorch_nn.Net
+pt_model_kwargs: {'input_dim': 158, 'layers': (256, 128)}
+[159416:MainThread](2026-04-04 19:22:13,108) INFO - qlib.DNNModelPytorch - [pytorch_nn.py:138] - model:
+Net(
+  (dnn_layers): ModuleList(
+    (0): Dropout(p=0.05, inplace=False)
+    (1): Sequential(
+      (0): Linear(in_features=158, out_features=256, bias=True)
+      (1): BatchNorm1d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): LeakyReLU(negative_slope=0.1)
+    )
+    (2): Sequential(
+      (0): Linear(in_features=256, out_features=128, bias=True)
+      (1): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): LeakyReLU(negative_slope=0.1)
+    )
+    (3): Dropout(p=0.05, inplace=False)
+    (4): Linear(in_features=128, out_features=1, bias=True)
+  )
+)
+[159416:MainThread](2026-04-04 19:22:13,109) INFO - qlib.DNNModelPytorch - [pytorch_nn.py:139] - model size: 0.0710 MB
+C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\torch\optim\lr_scheduler.py:62: UserWarning: The verbose parameter is deprecated. Please use get_last_lr() to access the learning rate.
+  warnings.warn(
+[159416:MainThread](2026-04-04 19:22:14,621) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:63] - ALSTM pytorch version...
+[159416:MainThread](2026-04-04 19:22:14,622) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:81] - ALSTM parameters setting:
+d_feat : 360
+hidden_size : 64
+num_layers : 2
+dropout : 0.0
+n_epochs : 50
+lr : 0.001
+metric : 
+batch_size : 2048
+early_stop : 15
+optimizer : adam
+loss_type : mse
+device : cuda:0
+n_jobs : 1
+use_GPU : True
+seed : 42
+[159416:MainThread](2026-04-04 19:22:14,641) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:126] - model:
+ALSTMModel(
+  (net): Sequential(
+    (fc_in): Linear(in_features=360, out_features=64, bias=True)
+    (act): Tanh()
+  )
+  (rnn): GRU(64, 64, num_layers=2, batch_first=True)
+  (fc_out): Linear(in_features=128, out_features=1, bias=True)
+  (att_net): Sequential(
+    (att_fc_in): Linear(in_features=64, out_features=32, bias=True)
+    (att_dropout): Dropout(p=0.0, inplace=False)
+    (att_act): Tanh()
+    (att_fc_out): Linear(in_features=32, out_features=1, bias=False)
+    (att_softmax): Softmax(dim=1)
+  )
+)
+[159416:MainThread](2026-04-04 19:22:14,641) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:127] - model size: 0.0718 MB
+[159416:MainThread](2026-04-04 19:22:14,654) INFO - qlib.LSTM - [pytorch_lstm_ts.py:60] - LSTM pytorch version...
+[159416:MainThread](2026-04-04 19:22:14,654) INFO - qlib.LSTM - [pytorch_lstm_ts.py:78] - LSTM parameters setting:
+d_feat : 360
+hidden_size : 64
+num_layers : 2
+dropout : 0.0
+n_epochs : 50
+lr : 0.001
+metric : 
+batch_size : 2048
+early_stop : 15
+optimizer : adam
+loss_type : mse
+device : cuda:0
+n_jobs : 1
+use_GPU : True
+seed : 42
+[159416:MainThread](2026-04-04 19:22:14,661) INFO - qlib.GRU - [pytorch_gru_ts.py:61] - GRU pytorch version...
+[159416:MainThread](2026-04-04 19:22:14,661) INFO - qlib.GRU - [pytorch_gru_ts.py:79] - GRU parameters setting:
+d_feat : 360
+hidden_size : 64
+num_layers : 2
+dropout : 0.0
+n_epochs : 50
+lr : 0.001
+metric : 
+batch_size : 2048
+early_stop : 15
+optimizer : adam
+loss_type : mse
+device : cuda:0
+n_jobs : 1
+use_GPU : True
+seed : 42
+[159416:MainThread](2026-04-04 19:22:14,664) INFO - qlib.GRU - [pytorch_gru_ts.py:124] - model:
+GRUModel(
+  (rnn): GRU(360, 64, num_layers=2, batch_first=True)
+  (fc_out): Linear(in_features=64, out_features=1, bias=True)
+)
+[159416:MainThread](2026-04-04 19:22:14,664) INFO - qlib.GRU - [pytorch_gru_ts.py:125] - model size: 0.1019 MB
+[159416:MainThread](2026-04-04 19:22:14,666) INFO - qlib.TCN - [pytorch_tcn.py:63] - TCN pytorch version...
+[159416:MainThread](2026-04-04 19:22:14,667) INFO - qlib.TCN - [pytorch_tcn.py:81] - TCN parameters setting:
+d_feat : 360
+n_chans : 64
+kernel_size : 5
+num_layers : 3
+dropout : 0.3
+n_epochs : 50
+lr : 0.001
+metric : 
+batch_size : 2048
+early_stop : 15
+optimizer : adam
+loss_type : mse
+visible_GPU : 0
+use_GPU : True
+seed : 42
+C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\torch\nn\utils\weight_norm.py:143: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+[159416:MainThread](2026-04-04 19:22:14,679) INFO - qlib.TCN - [pytorch_tcn.py:127] - model:
+TCNModel(
+  (tcn): TemporalConvNet(
+    (network): Sequential(
+      (0): TemporalBlock(
+        (conv1): Conv1d(360, 64, kernel_size=(5,), stride=(1,), padding=(4,))
+        (chomp1): Chomp1d()
+        (relu1): ReLU()
+        (dropout1): Dropout(p=0.3, inplace=False)
+        (conv2): Conv1d(64, 64, kernel_size=(5,), stride=(1,), padding=(4,))
+        (chomp2): Chomp1d()
+        (relu2): ReLU()
+        (dropout2): Dropout(p=0.3, inplace=False)
+        (net): Sequential(
+          (0): Conv1d(360, 64, kernel_size=(5,), stride=(1,), padding=(4,))
+          (1): Chomp1d()
+          (2): ReLU()
+          (3): Dropout(p=0.3, inplace=False)
+          (4): Conv1d(64, 64, kernel_size=(5,), stride=(1,), padding=(4,))
+          (5): Chomp1d()
+          (6): ReLU()
+          (7): Dropout(p=0.3, inplace=False)
+        )
+        (downsample): Conv1d(360, 64, kernel_size=(1,), stride=(1,))
+        (relu): ReLU()
+      )
+      (1): TemporalBlock(
+        (conv1): Conv1d(64, 64, kernel_size=(5,), stride=(1,), padding=(8,), dilation=(2,))
+        (chomp1): Chomp1d()
+        (relu1): ReLU()
+        (dropout1): Dropout(p=0.3, inplace=False)
+        (conv2): Conv1d(64, 64, kernel_size=(5,), stride=(1,), padding=(8,), dilation=(2,))
+        (chomp2): Chomp1d()
+        (relu2): ReLU()
+        (dropout2): Dropout(p=0.3, inplace=False)
+        (net): Sequential(
+          (0): Conv1d(64, 64, kernel_size=(5,), stride=(1,), padding=(8,), dilation=(2,))
+          (1): Chomp1d()
+          (2): ReLU()
+          (3): Dropout(p=0.3, inplace=False)
+          (4): Conv1d(64, 64, kernel_size=(5,), stride=(1,), padding=(8,), dilation=(2,))
+          (5): Chomp1d()
+          (6): ReLU()
+          (7): Dropout(p=0.3, inplace=False)
+        )
+        (relu): ReLU()
+      )
+      (2): TemporalBlock(
+        (conv1): Conv1d(64, 64, kernel_size=(5,), stride=(1,), padding=(16,), dilation=(4,))
+        (chomp1): Chomp1d()
+        (relu1): ReLU()
+        (dropout1): Dropout(p=0.3, inplace=False)
+        (conv2): Conv1d(64, 64, kernel_size=(5,), stride=(1,), padding=(16,), dilation=(4,))
+        (chomp2): Chomp1d()
+        (relu2): ReLU()
+        (dropout2): Dropout(p=0.3, inplace=False)
+        (net): Sequential(
+          (0): Conv1d(64, 64, kernel_size=(5,), stride=(1,), padding=(16,), dilation=(4,))
+          (1): Chomp1d()
+          (2): ReLU()
+          (3): Dropout(p=0.3, inplace=False)
+          (4): Conv1d(64, 64, kernel_size=(5,), stride=(1,), padding=(16,), dilation=(4,))
+          (5): Chomp1d()
+          (6): ReLU()
+          (7): Dropout(p=0.3, inplace=False)
+        )
+        (relu): ReLU()
+      )
+    )
+  )
+  (linear): Linear(in_features=64, out_features=1, bias=True)
+)
+[159416:MainThread](2026-04-04 19:22:14,680) INFO - qlib.TCN - [pytorch_tcn.py:128] - model size: 0.2303 MB
+[159416:MainThread](2026-04-04 19:22:14,683) INFO - qlib.TransformerModel - [pytorch_transformer.py:63] - Naive Transformer:
+batch_size : 2048
+device : cuda:0
+C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\torch\nn\modules\transformer.py:385: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.self_attn.batch_first was not True(use batch_first for better inference performance)
+  warnings.warn(
+[159416:MainThread](2026-04-04 19:22:14,699) INFO - qlib.TransformerModel - [pytorch_localformer.py:64] - Naive Transformer:
+batch_size : 2048
+device : cuda:0
+[159416:MainThread](2026-04-04 19:22:14,712) INFO - qlib.GATs - [pytorch_gats.py:63] - GATs pytorch version...
+[159416:MainThread](2026-04-04 19:22:14,713) INFO - qlib.GATs - [pytorch_gats.py:81] - GATs parameters setting:
+d_feat : 360
+hidden_size : 64
+num_layers : 2
+dropout : 0.0
+n_epochs : 50
+lr : 0.001
+metric : 
+early_stop : 15
+optimizer : adam
+loss_type : mse
+base_model : GRU
+model_path : None
+device : cuda:0
+use_GPU : True
+seed : 42
+[159416:MainThread](2026-04-04 19:22:14,716) INFO - qlib.GATs - [pytorch_gats.py:127] - model:
+GATModel(
+  (rnn): GRU(360, 64, num_layers=2, batch_first=True)
+  (transformation): Linear(in_features=64, out_features=64, bias=True)
+  (fc): Linear(in_features=64, out_features=64, bias=True)
+  (fc_out): Linear(in_features=64, out_features=1, bias=True)
+  (leaky_relu): LeakyReLU(negative_slope=0.01)
+  (softmax): Softmax(dim=1)
+)
+[159416:MainThread](2026-04-04 19:22:14,716) INFO - qlib.GATs - [pytorch_gats.py:128] - model size: 0.1099 MB
+[159416:MainThread](2026-04-04 19:22:14,722) INFO - qlib.ADARNN - [pytorch_adarnn.py:63] - ADARNN pytorch version...
+[159416:MainThread](2026-04-04 19:22:14,722) INFO - qlib.ADARNN - [pytorch_adarnn.py:87] - ADARNN parameters setting:
+d_feat : 360
+hidden_size : 64
+num_layers : 2
+dropout : 0.0
+n_epochs : 50
+lr : 0.001
+metric : mse
+batch_size : 2048
+early_stop : 15
+optimizer : adam
+loss_type : mse
+visible_GPU : 0
+use_GPU : True
+seed : 42
+[159416:MainThread](2026-04-04 19:22:14,733) INFO - qlib.ADARNN - [pytorch_adarnn.py:136] - model:
+AdaRNN(
+  (features): Sequential(
+    (0): GRU(360, 64, batch_first=True)
+    (1): GRU(64, 64, batch_first=True)
+  )
+  (fc_out): Linear(in_features=64, out_features=1, bias=True)
+  (gate): ModuleList(
+    (0-1): 2 x Linear(in_features=7680, out_features=60, bias=True)
+  )
+  (bn_lst): ModuleList(
+    (0-1): 2 x BatchNorm1d(60, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+  )
+  (softmax): Softmax(dim=0)
+)
+[159416:MainThread](2026-04-04 19:22:14,733) INFO - qlib.ADARNN - [pytorch_adarnn.py:137] - model size: 0.9811 MB
+[159416:MainThread](2026-04-04 19:22:14,737) INFO - qlib.ADD - [pytorch_add.py:70] - ADD pytorch version...
+[159416:MainThread](2026-04-04 19:22:14,737) INFO - qlib.ADD - [pytorch_add.py:93] - ADD parameters setting:
+d_feat : 360
+hidden_size : 64
+num_layers : 2
+dropout : 0.0
+dec_dropout : 0.0
+n_epochs : 50
+lr : 0.001
+metric : mse
+batch_size : 2048
+early_stop : 15
+optimizer : adam
+base_model : GRU
+model_path : None
+gamma : 0.1
+gamma_clip : 0.4
+mu : 0.05
+device : cuda:0
+use_GPU : True
+seed : 42
+[159416:MainThread](2026-04-04 19:22:14,743) INFO - qlib.ADD - [pytorch_add.py:150] - model:
+ADDModel(
+  (enc_excess): GRU(360, 64, num_layers=2, batch_first=True)
+  (enc_market): GRU(360, 64, num_layers=2, batch_first=True)
+  (dec): Decoder(
+    (rnn): GRU(360, 128, num_layers=2, batch_first=True)
+    (fc): Linear(in_features=128, out_features=360, bias=True)
+  )
+  (pred_excess): Sequential(
+    (0): Linear(in_features=128, out_features=128, bias=True)
+    (1): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (2): Tanh()
+    (3): Linear(in_features=128, out_features=1, bias=True)
+  )
+  (adv_excess): Sequential(
+    (0): Linear(in_features=128, out_features=128, bias=True)
+    (1): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (2): Tanh()
+    (3): Linear(in_features=128, out_features=1, bias=True)
+  )
+  (adv_market): Sequential(
+    (0): Linear(in_features=128, out_features=128, bias=True)
+    (1): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (2): Tanh()
+    (3): Linear(in_features=128, out_features=3, bias=True)
+  )
+  (pred_market): Sequential(
+    (0): Linear(in_features=128, out_features=128, bias=True)
+    (1): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (2): Tanh()
+    (3): Linear(in_features=128, out_features=3, bias=True)
+  )
+  (before_adv_market): RevGrad()
+  (before_adv_excess): RevGrad()
+)
+[159416:MainThread](2026-04-04 19:22:14,744) INFO - qlib.ADD - [pytorch_add.py:151] - model size: 0.5868 MB
+[159416:MainThread](2026-04-04 19:22:14,751) INFO - qlib.SFM - [pytorch_sfm.py:219] - SFM pytorch version...
+[159416:MainThread](2026-04-04 19:22:14,752) INFO - qlib.SFM - [pytorch_sfm.py:239] - SFM parameters setting:
+d_feat : 360
+hidden_size : 64
+output_size : 1
+frequency_dimension : 10
+dropout_W: 0.0
+dropout_U: 0.0
+n_epochs : 50
+lr : 0.001
+metric : 
+batch_size : 2048
+early_stop : 15
+eval_steps : 5
+optimizer : gd
+loss_type : mse
+device : cuda:0
+use_GPU : True
+seed : 42
+[159416:MainThread](2026-04-04 19:22:14,758) INFO - qlib.SFM - [pytorch_sfm.py:291] - model:
+SFM_Model(
+  (activation): Tanh()
+  (inner_activation): Hardsigmoid()
+  (fc_out): Linear(in_features=1, out_features=1, bias=True)
+)
+[159416:MainThread](2026-04-04 19:22:14,758) INFO - qlib.SFM - [pytorch_sfm.py:292] - model size: 0.1079 MB
+[159416:MainThread](2026-04-04 19:22:14,760) INFO - qlib.TabNet - [pytorch_tabnet.py:78] - TabNet:
+batch_size : 4096
+virtual bs : 256
+device : cuda:0
+pretrain: False
+[159416:MainThread](2026-04-04 19:22:14,784) INFO - qlib.TabNet - [pytorch_tabnet.py:91] - model:
+TabNet(
+  (shared): ModuleList(
+    (0): Linear(in_features=158, out_features=256, bias=True)
+    (1): Linear(in_features=128, out_features=256, bias=True)
+  )
+  (first_step): FeatureTransformer(
+    (shared): ModuleList(
+      (0): GLU(
+        (fc): Linear(in_features=158, out_features=256, bias=True)
+        (bn): GBN(
+          (bn): BatchNorm1d(256, eps=1e-05, momentum=0.01, affine=True, track_running_stats=True)
+        )
+      )
+      (1): GLU(
+        (fc): Linear(in_features=128, out_features=256, bias=True)
+        (bn): GBN(
+          (bn): BatchNorm1d(256, eps=1e-05, momentum=0.01, affine=True, track_running_stats=True)
+        )
+      )
+    )
+    (independ): ModuleList(
+      (0-1): 2 x GLU(
+        (fc): Linear(in_features=128, out_features=256, bias=True)
+        (bn): GBN(
+          (bn): BatchNorm1d(256, eps=1e-05, momentum=0.01, affine=True, track_running_stats=True)
+        )
+      )
+    )
+  )
+  (steps): ModuleList(
+    (0-3): 4 x DecisionStep(
+      (atten_tran): AttentionTransformer(
+        (fc): Linear(in_features=64, out_features=158, bias=True)
+        (bn): GBN(
+          (bn): BatchNorm1d(158, eps=1e-05, momentum=0.01, affine=True, track_running_stats=True)
+        )
+      )
+      (fea_tran): FeatureTransformer(
+        (shared): ModuleList(
+          (0): GLU(
+            (fc): Linear(in_features=158, out_features=256, bias=True)
+            (bn): GBN(
+              (bn): BatchNorm1d(256, eps=1e-05, momentum=0.01, affine=True, track_running_stats=True)
+            )
+          )
+          (1): GLU(
+            (fc): Linear(in_features=128, out_features=256, bias=True)
+            (bn): GBN(
+              (bn): BatchNorm1d(256, eps=1e-05, momentum=0.01, affine=True, track_running_stats=True)
+            )
+          )
+        )
+        (independ): ModuleList(
+          (0-1): 2 x GLU(
+            (fc): Linear(in_features=128, out_features=256, bias=True)
+            (bn): GBN(
+              (bn): BatchNorm1d(256, eps=1e-05, momentum=0.01, affine=True, track_running_stats=True)
+            )
+          )
+        )
+      )
+    )
+  )
+  (fc): Linear(in_features=64, out_features=64, bias=True)
+  (bn): BatchNorm1d(158, eps=1e-05, momentum=0.01, affine=True, track_running_stats=True)
+)
+TabNet_Decoder(
+  (shared): ModuleList(
+    (0): Linear(in_features=64, out_features=316, bias=True)
+    (1): Linear(in_features=158, out_features=316, bias=True)
+  )
+  (steps): ModuleList(
+    (0-4): 5 x DecoderStep(
+      (fea_tran): FeatureTransformer(
+        (shared): ModuleList(
+          (0): GLU(
+            (fc): Linear(in_features=64, out_features=316, bias=True)
+            (bn): GBN(
+              (bn): BatchNorm1d(316, eps=1e-05, momentum=0.01, affine=True, track_running_stats=True)
+            )
+          )
+          (1): GLU(
+            (fc): Linear(in_features=158, out_features=316, bias=True)
+            (bn): GBN(
+              (bn): BatchNorm1d(316, eps=1e-05, momentum=0.01, affine=True, track_running_stats=True)
+            )
+          )
+        )
+        (independ): ModuleList(
+          (0-1): 2 x GLU(
+            (fc): Linear(in_features=158, out_features=316, bias=True)
+            (bn): GBN(
+              (bn): BatchNorm1d(316, eps=1e-05, momentum=0.01, affine=True, track_running_stats=True)
+            )
+          )
+        )
+      )
+      (fc): Linear(in_features=158, out_features=158, bias=True)
+    )
+  )
+)
+[159416:MainThread](2026-04-04 19:22:14,785) INFO - qlib.TabNet - [pytorch_tabnet.py:92] - model size: 1.1182 MB
+[159416:MainThread](2026-04-04 19:22:14,787) INFO - qlib.IGMTF - [pytorch_igmtf.py:62] - IMGTF pytorch version...
+[159416:MainThread](2026-04-04 19:22:14,787) INFO - qlib.IGMTF - [pytorch_igmtf.py:80] - IGMTF parameters setting:
+d_feat : 360
+hidden_size : 64
+num_layers : 2
+dropout : 0.0
+n_epochs : 50
+lr : 0.001
+metric : 
+early_stop : 15
+optimizer : adam
+loss_type : mse
+base_model : GRU
+model_path : None
+visible_GPU : 0
+use_GPU : True
+seed : 42
+[159416:MainThread](2026-04-04 19:22:14,789) INFO - qlib.IGMTF - [pytorch_igmtf.py:126] - model:
+IGMTFModel(
+  (rnn): GRU(360, 64, num_layers=2, batch_first=True)
+  (lins): Sequential(
+    (linear0): Linear(in_features=64, out_features=64, bias=True)
+    (leakyrelu0): LeakyReLU(negative_slope=0.01)
+    (linear1): Linear(in_features=64, out_features=64, bias=True)
+    (leakyrelu1): LeakyReLU(negative_slope=0.01)
+  )
+  (fc_output): Linear(in_features=128, out_features=128, bias=True)
+  (project1): Linear(in_features=64, out_features=64, bias=False)
+  (project2): Linear(in_features=64, out_features=64, bias=False)
+  (fc_out_pred): Linear(in_features=128, out_features=1, bias=True)
+  (leaky_relu): LeakyReLU(negative_slope=0.01)
+)
+[159416:MainThread](2026-04-04 19:22:14,789) INFO - qlib.IGMTF - [pytorch_igmtf.py:127] - model size: 0.1334 MB
+[2026-04-04 19:22:14] [INFO] Model pool initialized with 19/20 models: ['LGBM', 'XGB', 'CatBoost', 'HistGB', 'DoubleEnsemble', 'Linear', 'MLP', 'ALSTM', 'LSTM', 'GRU', 'TCN', 'Transformer', 'Localformer', 'GATs', 'AdaRNN', 'ADD', 'SFM', 'TabNet', 'IGMTF']
+
+  ============================================================
+  Alpha158: 8 models | eval=rank_ic_ir_eval
+  ============================================================
+  Model          Status         IC    IC IR   RankIC  RankIC IR     Time
+  ------------------------------------------------------------------------
+Training until validation scores don't improve for 50 rounds
+[20]	train's l2: 0.000611475	valid's l2: 0.000675895
+[40]	train's l2: 0.000604384	valid's l2: 0.000677048
+Early stopping, best iteration is:
+[3]	train's l2: 0.000621997	valid's l2: 0.000674515
+C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\mlflow\tracking\_tracking_service\utils.py:184: FutureWarning: The filesystem tracking backend (e.g., './mlruns') is deprecated as of February 2026. Consider transitioning to a database backend (e.g., 'sqlite:///mlflow.db') to take advantage of the latest MLflow features. See https://mlflow.org/docs/latest/self-hosting/migrate-from-file-store for migration guidance.
+  return FileStore(store_uri, store_uri)
+[159416:MainThread](2026-04-04 19:22:20,020) INFO - qlib.workflow - [exp.py:258] - Experiment 670700056316140532 starts running ...
+[159416:MainThread](2026-04-04 19:22:20,164) INFO - qlib.workflow - [recorder.py:345] - Recorder 124478c85e1f4083ade3002317ae13bf starts running under Experiment 670700056316140532 ...
+[159416:MainThread](2026-04-04 19:22:20,191) INFO - qlib.workflow - [recorder.py:378] - Fail to log the uncommitted code of $CWD(E:\CODE\trading) when run git diff.
+[159416:MainThread](2026-04-04 19:22:20,213) INFO - qlib.workflow - [recorder.py:378] - Fail to log the uncommitted code of $CWD(E:\CODE\trading) when run git status.
+[159416:MainThread](2026-04-04 19:22:20,236) INFO - qlib.workflow - [recorder.py:378] - Fail to log the uncommitted code of $CWD(E:\CODE\trading) when run git diff --cached.
+  LGBM           OK         0.0045   0.0327  -0.0004    -0.0027     6.1s
+[2026-04-04 19:22:21] [INFO] Training XGBoost...
+[0]	train-rmse:0.02498	valid-rmse:0.02597
+[20]	train-rmse:0.02467	valid-rmse:0.02600
+[40]	train-rmse:0.02450	valid-rmse:0.02602
+[50]	train-rmse:0.02442	valid-rmse:0.02604
+[2026-04-04 19:22:24] [INFO] XGBoost training completed in 3.1s
+  XGB            OK         0.0126   0.0866   0.0125     0.0879     3.8s
+[2026-04-04 19:22:25] [INFO] Training CatBoost...
+0:	learn: 0.0249884	test: 0.0259705	best: 0.0259705 (0)	total: 36.5ms	remaining: 7.27s
+20:	learn: 0.0248498	test: 0.0259771	best: 0.0259705 (0)	total: 270ms	remaining: 2.3s
+40:	learn: 0.0247955	test: 0.0259806	best: 0.0259705 (0)	total: 519ms	remaining: 2.01s
+bestTest = 0.02597045986
+bestIteration = 0
+Shrink model to first 1 iterations.
+[2026-04-04 19:22:30] [INFO] CatBoost training completed in 4.9s
+  CatBoost       OK         0.0051   0.0377   0.0010     0.0070     5.4s
+[2026-04-04 19:22:31] [INFO] Training HistGradientBoosting...
+[2026-04-04 19:22:35] [INFO] HistGradientBoosting training completed in 3.7s
+  HistGB         OK         0.0192   0.1239   0.0045     0.0301     4.2s
+[159416:MainThread](2026-04-04 19:22:36,968) INFO - qlib.DEnsembleModel - [double_ensemble.py:81] - Training sub-model: (1/3)
+[159416:MainThread](2026-04-04 19:22:37,107) INFO - qlib.DEnsembleModel - [double_ensemble.py:112] - Training with early_stopping...
+Training until validation scores don't improve for 50 rounds
+[20]	train's l2: 0.000612222	valid's l2: 0.000675766
+[40]	train's l2: 0.000606338	valid's l2: 0.00067642
+Early stopping, best iteration is:
+[1]	train's l2: 0.000623483	valid's l2: 0.000674644
+[159416:MainThread](2026-04-04 19:22:39,229) INFO - qlib.DEnsembleModel - [double_ensemble.py:88] - Retrieving loss curve and loss values...
+[159416:MainThread](2026-04-04 19:22:39,650) INFO - qlib.DEnsembleModel - [double_ensemble.py:98] - Sample re-weighting...
+Traceback (most recent call last):
+  File "E:\CODE\trading\trading_system\pipeline.py", line 243, in _train_model_group
+    model.fit(dataset)
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\qlib\contrib\model\double_ensemble.py", line 99, in fit
+    weights = self.sample_reweight(loss_curve, loss_values, k + 1)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\qlib\contrib\model\double_ensemble.py", line 172, in sample_reweight
+    weights[h["bins"] == b] = 1.0 / (self.decay**k_th * h_avg[b] + 0.1)
+                                     ~~~~~~~~~~^^~~~~
+TypeError: unsupported operand type(s) for ** or pow(): 'NoneType' and 'int'
+  >>> DoubleEnsemble ERROR: unsupported operand type(s) for ** or pow(): 'NoneType' and 'int'
+  DoubleEnsemble FAIL          N/A      N/A      N/A        N/A     3.2s
+Traceback (most recent call last):
+  File "E:\CODE\trading\trading_system\pipeline.py", line 243, in _train_model_group
+    model.fit(dataset)
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\qlib\contrib\model\linear.py", line 68, in fit
+    raise ValueError("Empty data from dataset, please check your dataset config.")
+ValueError: Empty data from dataset, please check your dataset config.
+  >>> Linear ERROR: Empty data from dataset, please check your dataset config.
+  Linear         FAIL          N/A      N/A      N/A        N/A     0.2s
+[159416:MainThread](2026-04-04 19:22:40,695) INFO - qlib.DNNModelPytorch - [pytorch_nn.py:234] - training...
+[159416:MainThread](2026-04-04 19:22:41,094) INFO - qlib.DNNModelPytorch - [pytorch_nn.py:304] - [Step 20]: train_loss nan, valid_loss nan, train_metric nan, valid_metric nan
+C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\torch\optim\lr_scheduler.py:1370: UserWarning: The epoch parameter in `scheduler.step()` was not necessary and is being deprecated where possible. Please use `scheduler.step()` to step the scheduler. During the deprecation, if epoch is different from None, the closed form is used instead of the new chainable form, where available. Please open an issue if you are unable to replicate your use case: https://github.com/pytorch/pytorch/issues/new/choose.
+  warnings.warn(EPOCH_DEPRECATION_WARNING, UserWarning)
+[159416:MainThread](2026-04-04 19:22:41,336) INFO - qlib.DNNModelPytorch - [pytorch_nn.py:304] - [Step 40]: train_loss nan, valid_loss nan, train_metric nan, valid_metric nan
+[159416:MainThread](2026-04-04 19:22:41,543) INFO - qlib.DNNModelPytorch - [pytorch_nn.py:304] - [Step 60]: train_loss nan, valid_loss nan, train_metric nan, valid_metric nan
+[159416:MainThread](2026-04-04 19:22:41,752) INFO - qlib.DNNModelPytorch - [pytorch_nn.py:304] - [Step 80]: train_loss nan, valid_loss nan, train_metric nan, valid_metric nan
+[159416:MainThread](2026-04-04 19:22:41,982) INFO - qlib.DNNModelPytorch - [pytorch_nn.py:304] - [Step 100]: train_loss nan, valid_loss nan, train_metric nan, valid_metric nan
+Traceback (most recent call last):
+  File "E:\CODE\trading\trading_system\pipeline.py", line 243, in _train_model_group
+    model.fit(dataset)
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\qlib\contrib\model\pytorch_nn.py", line 333, in fit
+    self.dnn_model.load_state_dict(torch.load(save_path, map_location=self.device))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\torch\serialization.py", line 1487, in load
+    return _legacy_load(
+           ^^^^^^^^^^^^^
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\torch\serialization.py", line 1744, in _legacy_load
+    magic_number = pickle_module.load(f, **pickle_load_args)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\torch\_weights_only_unpickler.py", line 553, in load
+    return Unpickler(file, encoding=encoding).load()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\torch\_weights_only_unpickler.py", line 322, in load
+    raise EOFError
+EOFError
+  >>> MLP ERROR: 
+  MLP            FAIL          N/A      N/A      N/A        N/A     1.9s
+[159416:MainThread](2026-04-04 19:23:20,638) INFO - qlib.TabNet - [pytorch_tabnet.py:185] - training...
+[159416:MainThread](2026-04-04 19:23:20,639) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 0
+[159416:MainThread](2026-04-04 19:23:20,639) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[159416:MainThread](2026-04-04 19:23:29,235) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[159416:MainThread](2026-04-04 19:23:33,205) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000635, valid -0.000683
+[159416:MainThread](2026-04-04 19:23:33,211) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 1
+[159416:MainThread](2026-04-04 19:23:33,211) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[159416:MainThread](2026-04-04 19:23:41,951) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[159416:MainThread](2026-04-04 19:23:45,702) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000628, valid -0.000676
+[159416:MainThread](2026-04-04 19:23:45,714) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 2
+[159416:MainThread](2026-04-04 19:23:45,714) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[159416:MainThread](2026-04-04 19:23:53,320) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[159416:MainThread](2026-04-04 19:23:57,075) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000628, valid -0.000677
+[159416:MainThread](2026-04-04 19:23:57,075) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 3
+[159416:MainThread](2026-04-04 19:23:57,076) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[159416:MainThread](2026-04-04 19:24:05,125) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[159416:MainThread](2026-04-04 19:24:08,908) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000627, valid -0.000677
+[159416:MainThread](2026-04-04 19:24:08,909) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 4
+[159416:MainThread](2026-04-04 19:24:08,909) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[159416:MainThread](2026-04-04 19:24:16,305) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[159416:MainThread](2026-04-04 19:24:19,282) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000630, valid -0.000678
+[159416:MainThread](2026-04-04 19:24:19,282) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 5
+[159416:MainThread](2026-04-04 19:24:19,283) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[159416:MainThread](2026-04-04 19:24:27,676) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[159416:MainThread](2026-04-04 19:24:31,581) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000630, valid -0.000679
+[159416:MainThread](2026-04-04 19:24:31,581) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 6
+[159416:MainThread](2026-04-04 19:24:31,582) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[159416:MainThread](2026-04-04 19:24:40,337) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[159416:MainThread](2026-04-04 19:24:43,843) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000635, valid -0.000685
+[159416:MainThread](2026-04-04 19:24:43,843) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 7
+[159416:MainThread](2026-04-04 19:24:43,843) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[159416:MainThread](2026-04-04 19:24:51,826) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[159416:MainThread](2026-04-04 19:24:55,654) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000645, valid -0.000693
+[159416:MainThread](2026-04-04 19:24:55,654) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 8
+[159416:MainThread](2026-04-04 19:24:55,655) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[159416:MainThread](2026-04-04 19:25:03,581) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[159416:MainThread](2026-04-04 19:25:07,564) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000711, valid -0.000762
+[159416:MainThread](2026-04-04 19:25:07,564) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 9
+[159416:MainThread](2026-04-04 19:25:07,564) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[159416:MainThread](2026-04-04 19:25:15,664) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[159416:MainThread](2026-04-04 19:25:18,764) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000703, valid -0.000746
+[159416:MainThread](2026-04-04 19:25:18,764) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 10
+[159416:MainThread](2026-04-04 19:25:18,765) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[159416:MainThread](2026-04-04 19:25:25,761) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[159416:MainThread](2026-04-04 19:25:28,594) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000633, valid -0.000682
+[159416:MainThread](2026-04-04 19:25:28,594) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 11
+[159416:MainThread](2026-04-04 19:25:28,595) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[159416:MainThread](2026-04-04 19:25:35,197) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[159416:MainThread](2026-04-04 19:25:38,289) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000629, valid -0.000681
+[159416:MainThread](2026-04-04 19:25:38,289) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 12
+[159416:MainThread](2026-04-04 19:25:38,290) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[159416:MainThread](2026-04-04 19:25:44,249) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[159416:MainThread](2026-04-04 19:25:46,983) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000662, valid -0.000706
+[159416:MainThread](2026-04-04 19:25:46,983) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 13
+[159416:MainThread](2026-04-04 19:25:46,983) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[159416:MainThread](2026-04-04 19:25:52,836) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[159416:MainThread](2026-04-04 19:25:55,499) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000632, valid -0.000683
+[159416:MainThread](2026-04-04 19:25:55,499) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 14
+[159416:MainThread](2026-04-04 19:25:55,499) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[159416:MainThread](2026-04-04 19:26:02,067) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[159416:MainThread](2026-04-04 19:26:04,851) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000636, valid -0.000683
+[159416:MainThread](2026-04-04 19:26:04,851) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 15
+[159416:MainThread](2026-04-04 19:26:04,851) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[159416:MainThread](2026-04-04 19:26:10,883) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[159416:MainThread](2026-04-04 19:26:13,466) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000629, valid -0.000681
+[159416:MainThread](2026-04-04 19:26:13,466) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 16
+[159416:MainThread](2026-04-04 19:26:13,466) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[159416:MainThread](2026-04-04 19:26:19,823) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[159416:MainThread](2026-04-04 19:26:22,398) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000638, valid -0.000687
+[159416:MainThread](2026-04-04 19:26:22,398) INFO - qlib.TabNet - [pytorch_tabnet.py:207] - early stop
+[159416:MainThread](2026-04-04 19:26:22,398) INFO - qlib.TabNet - [pytorch_tabnet.py:210] - best score: -0.000676 @ 1
+  TabNet         OK        -0.0038  -0.0343  -0.0047    -0.0361   221.2s
+
+  Creating Alpha360 dataset for RNN models...
+[159416:MainThread](2026-04-04 19:27:36,835) INFO - qlib.timer - [log.py:127] - Time cost: 73.227s | Loading data Done
+[159416:MainThread](2026-04-04 19:28:21,011) INFO - qlib.timer - [log.py:127] - Time cost: 43.698s | ProcessInf Done
+C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\qlib\data\dataset\processor.py:241: RuntimeWarning: Mean of empty slice
+  self.mean_train = np.nanmean(df[cols].values, axis=0)
+C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\numpy\lib\_nanfunctions_impl.py:2019: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+[159416:MainThread](2026-04-04 19:28:22,975) INFO - qlib.timer - [log.py:127] - Time cost: 1.963s | ZScoreNorm Done
+[159416:MainThread](2026-04-04 19:28:24,564) INFO - qlib.timer - [log.py:127] - Time cost: 1.589s | Fillna Done
+[159416:MainThread](2026-04-04 19:28:24,876) INFO - qlib.timer - [log.py:127] - Time cost: 0.147s | DropnaLabel Done
+[159416:MainThread](2026-04-04 19:28:25,811) INFO - qlib.timer - [log.py:127] - Time cost: 0.933s | CSZScoreNorm Done
+[159416:MainThread](2026-04-04 19:28:25,831) INFO - qlib.timer - [log.py:127] - Time cost: 48.994s | fit & process data Done
+[159416:MainThread](2026-04-04 19:28:25,831) INFO - qlib.timer - [log.py:127] - Time cost: 122.223s | Init data Done
+
+FATAL: "['LABEL0'] not in index"
+Traceback (most recent call last):
+  File "E:\CODE\trading\run_train.py", line 181, in <module>
+    run()
+  File "E:\CODE\trading\run_train.py", line 47, in run
+    artifact = train(task)
+               ^^^^^^^^^^^
+  File "E:\CODE\trading\trading_system\pipeline.py", line 370, in train
+    return TrainPipeline(task_config).run()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\CODE\trading\trading_system\pipeline.py", line 92, in run
+    best_name, best_model, results, trained_models = self._train_multi(dataset, eval_func, use_gpu)
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\CODE\trading\trading_system\pipeline.py", line 205, in _train_multi
+    ts_label_df = ts_dataset.handler.fetch(col_set=["LABEL0"])
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\qlib\data\dataset\handler.py", line 704, in fetch
+    return self._fetch_data(
+           ^^^^^^^^^^^^^^^^^
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\qlib\data\dataset\handler.py", line 312, in _fetch_data
+    data_df = fetch_df_by_col(data_df, col_set)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\qlib\data\dataset\utils.py", line 89, in fetch_df_by_col
+    return df.loc(axis=1)[col_set]
+           ~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\pandas\core\indexing.py", line 1191, in __getitem__
+    return self._getitem_axis(maybe_callable, axis=axis)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\pandas\core\indexing.py", line 1420, in _getitem_axis
+    return self._getitem_iterable(key, axis=axis)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\pandas\core\indexing.py", line 1360, in _getitem_iterable
+    keyarr, indexer = self._get_listlike_indexer(key, axis)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\pandas\core\indexing.py", line 1558, in _get_listlike_indexer
+    keyarr, indexer = ax._get_indexer_strict(key, axis_name)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\pandas\core\indexes\multi.py", line 2763, in _get_indexer_strict
+    self._raise_if_missing(key, indexer, axis_name)
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\pandas\core\indexes\multi.py", line 2781, in _raise_if_missing
+    raise KeyError(f"{keyarr[cmask]} not in index")
+KeyError: "['LABEL0'] not in index"
+[159416:MainThread](2026-04-04 19:28:26,320) INFO - qlib.timer - [log.py:127] - Time cost: 0.000s | waiting `async_log` Done

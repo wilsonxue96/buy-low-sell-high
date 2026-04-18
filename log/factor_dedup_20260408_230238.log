@@ -1,0 +1,26 @@
+23:02:38 [INFO] factor_dedup: ============================================================
+Factor Dedup  threshold=0.7
+============================================================
+23:02:38 [INFO] factor_dedup:   >> Loading latest factor evaluation
+23:02:38 [INFO] factor_dedup:      Loaded run: E:\CODE\trading\factor_store\latest
+23:02:38 [INFO] factor_dedup:      Total factors: 158
+23:02:39 [INFO] factor_dedup:   >> Loading Alpha158 dataset for correlation matrix
+23:03:03 [INFO] factor_dedup:   >> Computing correlation-based deduplication
+23:03:04 [INFO] factor_dedup:      Kept: 31/158
+23:03:04 [INFO] factor_dedup:      Dropped: 127
+23:03:04 [INFO] factor_dedup:   >> Top correlation clusters
+23:03:04 [INFO] factor_dedup:   ---------+---------+-------+-------------+-----------
+23:03:04 [INFO] factor_dedup:   Survivor | Dropped | Corr  | Survivor_IR | Dropped_IR
+23:03:04 [INFO] factor_dedup:   ---------+---------+-------+-------------+-----------
+23:03:04 [INFO] factor_dedup:   KMID     | KMID2   | 0.943 | -0.0844     | -0.0753   
+23:03:04 [INFO] factor_dedup:   KMID     | KSFT    | 0.948 | -0.0844     | -0.0679   
+23:03:04 [INFO] factor_dedup:   KMID     | KSFT2   | 0.877 | -0.0844     | -0.0791   
+23:03:04 [INFO] factor_dedup:   KMID     | HIGH0   | 0.798 | -0.0844     | -0.0394   
+23:03:04 [INFO] factor_dedup:   KMID     | VWAP0   | nan   | -0.0844     | 0.0000    
+23:03:04 [INFO] factor_dedup:   KLEN     | VWAP0   | nan   | -0.1082     | 0.0000    
+23:03:04 [INFO] factor_dedup:   KLEN     | STD5    | 0.780 | -0.1082     | -0.0558   
+23:03:04 [INFO] factor_dedup:   KLEN     | STD10   | 0.722 | -0.1082     | -0.0483   
+23:03:04 [INFO] factor_dedup:   KMID2    | KSFT    | 0.911 | -0.0753     | -0.0679   
+23:03:04 [INFO] factor_dedup:   KMID2    | KSFT2   | 0.937 | -0.0753     | -0.0791   
+23:03:04 [INFO] factor_dedup:   ---------+---------+-------+-------------+-----------
+23:03:04 [INFO] factor_dedup:      Saved to: E:\CODE\trading\factor_store\run_20260408_230304

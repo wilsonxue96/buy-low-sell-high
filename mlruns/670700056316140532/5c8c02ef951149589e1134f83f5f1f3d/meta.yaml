@@ -1,0 +1,14 @@
+artifact_uri: file:E:\CODE\trading\mlruns/670700056316140532/5c8c02ef951149589e1134f83f5f1f3d/artifacts
+end_time: 1775642076886
+entry_point_name: ''
+experiment_id: '670700056316140532'
+lifecycle_stage: active
+run_id: 5c8c02ef951149589e1134f83f5f1f3d
+run_name: mlflow_recorder
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1775642076578
+status: 4
+tags: []
+user_id: Wilson

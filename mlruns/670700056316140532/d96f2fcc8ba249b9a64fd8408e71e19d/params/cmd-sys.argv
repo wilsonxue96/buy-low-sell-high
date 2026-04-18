@@ -1,0 +1,1 @@
+E:\CODE\trading\cli\pipeline.py train --objective regression --eval ic --output test_model.pkl

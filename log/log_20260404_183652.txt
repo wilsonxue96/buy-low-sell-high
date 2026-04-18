@@ -1,0 +1,1066 @@
+============================================================
+  Model Comparison
+============================================================
+[129896:MainThread](2026-04-04 18:36:54,434) INFO - qlib.Initialization - [config.py:452] - default_conf: client.
+[129896:MainThread](2026-04-04 18:36:54,436) INFO - qlib.Initialization - [__init__.py:75] - qlib successfully initialized based on client settings.
+[129896:MainThread](2026-04-04 18:36:54,437) INFO - qlib.Initialization - [__init__.py:77] - data_path={'__DEFAULT_FREQ': WindowsPath('C:/Users/Wilson/.qlib/qlib_data/cn_data')}
+[129896:MainThread](2026-04-04 18:37:20,636) INFO - qlib.timer - [log.py:127] - Time cost: 26.191s | Loading data Done
+[129896:MainThread](2026-04-04 18:37:20,720) INFO - qlib.timer - [log.py:127] - Time cost: 0.083s | DropnaLabel Done
+[129896:MainThread](2026-04-04 18:37:20,720) INFO - qlib.timer - [log.py:127] - Time cost: 0.084s | fit & process data Done
+[129896:MainThread](2026-04-04 18:37:20,720) INFO - qlib.timer - [log.py:127] - Time cost: 26.276s | Init data Done
+  Train data: 447,805 samples x 158 features
+[2026-04-04 18:37:20] [INFO] CUDA GPU detected: NVIDIA GeForce RTX 4060
+[2026-04-04 18:37:20] [INFO] Initializing CPU model pool (20 models)...
+[2026-04-04 18:37:21] [INFO]   Detected feature dimension: 158
+[129896:MainThread](2026-04-04 18:37:21,003) INFO - qlib.DEnsembleModel - [double_ensemble.py:57] - Double Ensemble Model...
+[129896:MainThread](2026-04-04 18:37:21,004) INFO - qlib.DNNModelPytorch - [pytorch_nn.py:82] - DNN pytorch version...
+[129896:MainThread](2026-04-04 18:37:21,004) INFO - qlib.DNNModelPytorch - [pytorch_nn.py:104] - DNN parameters setting:
+lr : 0.001
+max_steps : 100
+batch_size : 4096
+early_stop_rounds : 15
+eval_steps : 20
+optimizer : adam
+loss_type : mse
+seed : 42
+device : cuda:0
+use_GPU : True
+weight_decay : 0.0
+enable data parall : False
+pt_model_uri: qlib.contrib.model.pytorch_nn.Net
+pt_model_kwargs: {'input_dim': 158, 'layers': (256, 128)}
+[129896:MainThread](2026-04-04 18:37:21,007) INFO - qlib.DNNModelPytorch - [pytorch_nn.py:138] - model:
+Net(
+  (dnn_layers): ModuleList(
+    (0): Dropout(p=0.05, inplace=False)
+    (1): Sequential(
+      (0): Linear(in_features=158, out_features=256, bias=True)
+      (1): BatchNorm1d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): LeakyReLU(negative_slope=0.1)
+    )
+    (2): Sequential(
+      (0): Linear(in_features=256, out_features=128, bias=True)
+      (1): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): LeakyReLU(negative_slope=0.1)
+    )
+    (3): Dropout(p=0.05, inplace=False)
+    (4): Linear(in_features=128, out_features=1, bias=True)
+  )
+)
+[129896:MainThread](2026-04-04 18:37:21,007) INFO - qlib.DNNModelPytorch - [pytorch_nn.py:139] - model size: 0.0710 MB
+C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\torch\optim\lr_scheduler.py:62: UserWarning: The verbose parameter is deprecated. Please use get_last_lr() to access the learning rate.
+  warnings.warn(
+[129896:MainThread](2026-04-04 18:37:22,002) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:63] - ALSTM pytorch version...
+[129896:MainThread](2026-04-04 18:37:22,002) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:81] - ALSTM parameters setting:
+d_feat : 360
+hidden_size : 64
+num_layers : 2
+dropout : 0.0
+n_epochs : 50
+lr : 0.001
+metric : 
+batch_size : 2048
+early_stop : 15
+optimizer : adam
+loss_type : mse
+device : cuda:0
+n_jobs : 1
+use_GPU : True
+seed : 42
+[129896:MainThread](2026-04-04 18:37:22,018) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:126] - model:
+ALSTMModel(
+  (net): Sequential(
+    (fc_in): Linear(in_features=360, out_features=64, bias=True)
+    (act): Tanh()
+  )
+  (rnn): GRU(64, 64, num_layers=2, batch_first=True)
+  (fc_out): Linear(in_features=128, out_features=1, bias=True)
+  (att_net): Sequential(
+    (att_fc_in): Linear(in_features=64, out_features=32, bias=True)
+    (att_dropout): Dropout(p=0.0, inplace=False)
+    (att_act): Tanh()
+    (att_fc_out): Linear(in_features=32, out_features=1, bias=False)
+    (att_softmax): Softmax(dim=1)
+  )
+)
+[129896:MainThread](2026-04-04 18:37:22,019) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:127] - model size: 0.0718 MB
+[129896:MainThread](2026-04-04 18:37:22,027) INFO - qlib.LSTM - [pytorch_lstm_ts.py:60] - LSTM pytorch version...
+[129896:MainThread](2026-04-04 18:37:22,027) INFO - qlib.LSTM - [pytorch_lstm_ts.py:78] - LSTM parameters setting:
+d_feat : 360
+hidden_size : 64
+num_layers : 2
+dropout : 0.0
+n_epochs : 50
+lr : 0.001
+metric : 
+batch_size : 2048
+early_stop : 15
+optimizer : adam
+loss_type : mse
+device : cuda:0
+n_jobs : 1
+use_GPU : True
+seed : 42
+[129896:MainThread](2026-04-04 18:37:22,031) INFO - qlib.GRU - [pytorch_gru_ts.py:61] - GRU pytorch version...
+[129896:MainThread](2026-04-04 18:37:22,031) INFO - qlib.GRU - [pytorch_gru_ts.py:79] - GRU parameters setting:
+d_feat : 360
+hidden_size : 64
+num_layers : 2
+dropout : 0.0
+n_epochs : 50
+lr : 0.001
+metric : 
+batch_size : 2048
+early_stop : 15
+optimizer : adam
+loss_type : mse
+device : cuda:0
+n_jobs : 1
+use_GPU : True
+seed : 42
+[129896:MainThread](2026-04-04 18:37:22,032) INFO - qlib.GRU - [pytorch_gru_ts.py:124] - model:
+GRUModel(
+  (rnn): GRU(360, 64, num_layers=2, batch_first=True)
+  (fc_out): Linear(in_features=64, out_features=1, bias=True)
+)
+[129896:MainThread](2026-04-04 18:37:22,033) INFO - qlib.GRU - [pytorch_gru_ts.py:125] - model size: 0.1019 MB
+[129896:MainThread](2026-04-04 18:37:22,033) INFO - qlib.TCN - [pytorch_tcn.py:63] - TCN pytorch version...
+[129896:MainThread](2026-04-04 18:37:22,034) INFO - qlib.TCN - [pytorch_tcn.py:81] - TCN parameters setting:
+d_feat : 360
+n_chans : 64
+kernel_size : 5
+num_layers : 3
+dropout : 0.3
+n_epochs : 50
+lr : 0.001
+metric : 
+batch_size : 2048
+early_stop : 15
+optimizer : adam
+loss_type : mse
+visible_GPU : 0
+use_GPU : True
+seed : 42
+C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\torch\nn\utils\weight_norm.py:143: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+[129896:MainThread](2026-04-04 18:37:22,046) INFO - qlib.TCN - [pytorch_tcn.py:127] - model:
+TCNModel(
+  (tcn): TemporalConvNet(
+    (network): Sequential(
+      (0): TemporalBlock(
+        (conv1): Conv1d(360, 64, kernel_size=(5,), stride=(1,), padding=(4,))
+        (chomp1): Chomp1d()
+        (relu1): ReLU()
+        (dropout1): Dropout(p=0.3, inplace=False)
+        (conv2): Conv1d(64, 64, kernel_size=(5,), stride=(1,), padding=(4,))
+        (chomp2): Chomp1d()
+        (relu2): ReLU()
+        (dropout2): Dropout(p=0.3, inplace=False)
+        (net): Sequential(
+          (0): Conv1d(360, 64, kernel_size=(5,), stride=(1,), padding=(4,))
+          (1): Chomp1d()
+          (2): ReLU()
+          (3): Dropout(p=0.3, inplace=False)
+          (4): Conv1d(64, 64, kernel_size=(5,), stride=(1,), padding=(4,))
+          (5): Chomp1d()
+          (6): ReLU()
+          (7): Dropout(p=0.3, inplace=False)
+        )
+        (downsample): Conv1d(360, 64, kernel_size=(1,), stride=(1,))
+        (relu): ReLU()
+      )
+      (1): TemporalBlock(
+        (conv1): Conv1d(64, 64, kernel_size=(5,), stride=(1,), padding=(8,), dilation=(2,))
+        (chomp1): Chomp1d()
+        (relu1): ReLU()
+        (dropout1): Dropout(p=0.3, inplace=False)
+        (conv2): Conv1d(64, 64, kernel_size=(5,), stride=(1,), padding=(8,), dilation=(2,))
+        (chomp2): Chomp1d()
+        (relu2): ReLU()
+        (dropout2): Dropout(p=0.3, inplace=False)
+        (net): Sequential(
+          (0): Conv1d(64, 64, kernel_size=(5,), stride=(1,), padding=(8,), dilation=(2,))
+          (1): Chomp1d()
+          (2): ReLU()
+          (3): Dropout(p=0.3, inplace=False)
+          (4): Conv1d(64, 64, kernel_size=(5,), stride=(1,), padding=(8,), dilation=(2,))
+          (5): Chomp1d()
+          (6): ReLU()
+          (7): Dropout(p=0.3, inplace=False)
+        )
+        (relu): ReLU()
+      )
+      (2): TemporalBlock(
+        (conv1): Conv1d(64, 64, kernel_size=(5,), stride=(1,), padding=(16,), dilation=(4,))
+        (chomp1): Chomp1d()
+        (relu1): ReLU()
+        (dropout1): Dropout(p=0.3, inplace=False)
+        (conv2): Conv1d(64, 64, kernel_size=(5,), stride=(1,), padding=(16,), dilation=(4,))
+        (chomp2): Chomp1d()
+        (relu2): ReLU()
+        (dropout2): Dropout(p=0.3, inplace=False)
+        (net): Sequential(
+          (0): Conv1d(64, 64, kernel_size=(5,), stride=(1,), padding=(16,), dilation=(4,))
+          (1): Chomp1d()
+          (2): ReLU()
+          (3): Dropout(p=0.3, inplace=False)
+          (4): Conv1d(64, 64, kernel_size=(5,), stride=(1,), padding=(16,), dilation=(4,))
+          (5): Chomp1d()
+          (6): ReLU()
+          (7): Dropout(p=0.3, inplace=False)
+        )
+        (relu): ReLU()
+      )
+    )
+  )
+  (linear): Linear(in_features=64, out_features=1, bias=True)
+)
+[129896:MainThread](2026-04-04 18:37:22,047) INFO - qlib.TCN - [pytorch_tcn.py:128] - model size: 0.2303 MB
+[129896:MainThread](2026-04-04 18:37:22,049) INFO - qlib.TransformerModel - [pytorch_transformer.py:63] - Naive Transformer:
+batch_size : 2048
+device : cuda:0
+C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\torch\nn\modules\transformer.py:385: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.self_attn.batch_first was not True(use batch_first for better inference performance)
+  warnings.warn(
+[129896:MainThread](2026-04-04 18:37:22,057) INFO - qlib.TransformerModel - [pytorch_localformer.py:64] - Naive Transformer:
+batch_size : 2048
+device : cuda:0
+[129896:MainThread](2026-04-04 18:37:22,065) INFO - qlib.GATs - [pytorch_gats.py:63] - GATs pytorch version...
+[129896:MainThread](2026-04-04 18:37:22,066) INFO - qlib.GATs - [pytorch_gats.py:81] - GATs parameters setting:
+d_feat : 360
+hidden_size : 64
+num_layers : 2
+dropout : 0.0
+n_epochs : 50
+lr : 0.001
+metric : 
+early_stop : 15
+optimizer : adam
+loss_type : mse
+base_model : GRU
+model_path : None
+device : cuda:0
+use_GPU : True
+seed : 42
+[129896:MainThread](2026-04-04 18:37:22,067) INFO - qlib.GATs - [pytorch_gats.py:127] - model:
+GATModel(
+  (rnn): GRU(360, 64, num_layers=2, batch_first=True)
+  (transformation): Linear(in_features=64, out_features=64, bias=True)
+  (fc): Linear(in_features=64, out_features=64, bias=True)
+  (fc_out): Linear(in_features=64, out_features=1, bias=True)
+  (leaky_relu): LeakyReLU(negative_slope=0.01)
+  (softmax): Softmax(dim=1)
+)
+[129896:MainThread](2026-04-04 18:37:22,067) INFO - qlib.GATs - [pytorch_gats.py:128] - model size: 0.1099 MB
+[129896:MainThread](2026-04-04 18:37:22,071) INFO - qlib.ADARNN - [pytorch_adarnn.py:63] - ADARNN pytorch version...
+[129896:MainThread](2026-04-04 18:37:22,071) INFO - qlib.ADARNN - [pytorch_adarnn.py:87] - ADARNN parameters setting:
+d_feat : 360
+hidden_size : 64
+num_layers : 2
+dropout : 0.0
+n_epochs : 50
+lr : 0.001
+metric : mse
+batch_size : 2048
+early_stop : 15
+optimizer : adam
+loss_type : mse
+visible_GPU : 0
+use_GPU : True
+seed : 42
+[129896:MainThread](2026-04-04 18:37:22,078) INFO - qlib.ADARNN - [pytorch_adarnn.py:136] - model:
+AdaRNN(
+  (features): Sequential(
+    (0): GRU(360, 64, batch_first=True)
+    (1): GRU(64, 64, batch_first=True)
+  )
+  (fc_out): Linear(in_features=64, out_features=1, bias=True)
+  (gate): ModuleList(
+    (0-1): 2 x Linear(in_features=7680, out_features=60, bias=True)
+  )
+  (bn_lst): ModuleList(
+    (0-1): 2 x BatchNorm1d(60, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+  )
+  (softmax): Softmax(dim=0)
+)
+[129896:MainThread](2026-04-04 18:37:22,078) INFO - qlib.ADARNN - [pytorch_adarnn.py:137] - model size: 0.9811 MB
+[129896:MainThread](2026-04-04 18:37:22,081) INFO - qlib.ADD - [pytorch_add.py:70] - ADD pytorch version...
+[129896:MainThread](2026-04-04 18:37:22,082) INFO - qlib.ADD - [pytorch_add.py:93] - ADD parameters setting:
+d_feat : 360
+hidden_size : 64
+num_layers : 2
+dropout : 0.0
+dec_dropout : 0.0
+n_epochs : 50
+lr : 0.001
+metric : mse
+batch_size : 2048
+early_stop : 15
+optimizer : adam
+base_model : GRU
+model_path : None
+gamma : 0.1
+gamma_clip : 0.4
+mu : 0.05
+device : cuda:0
+use_GPU : True
+seed : 42
+[129896:MainThread](2026-04-04 18:37:22,166) INFO - qlib.ADD - [pytorch_add.py:150] - model:
+ADDModel(
+  (enc_excess): GRU(360, 64, num_layers=2, batch_first=True)
+  (enc_market): GRU(360, 64, num_layers=2, batch_first=True)
+  (dec): Decoder(
+    (rnn): GRU(360, 128, num_layers=2, batch_first=True)
+    (fc): Linear(in_features=128, out_features=360, bias=True)
+  )
+  (pred_excess): Sequential(
+    (0): Linear(in_features=128, out_features=128, bias=True)
+    (1): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (2): Tanh()
+    (3): Linear(in_features=128, out_features=1, bias=True)
+  )
+  (adv_excess): Sequential(
+    (0): Linear(in_features=128, out_features=128, bias=True)
+    (1): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (2): Tanh()
+    (3): Linear(in_features=128, out_features=1, bias=True)
+  )
+  (adv_market): Sequential(
+    (0): Linear(in_features=128, out_features=128, bias=True)
+    (1): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (2): Tanh()
+    (3): Linear(in_features=128, out_features=3, bias=True)
+  )
+  (pred_market): Sequential(
+    (0): Linear(in_features=128, out_features=128, bias=True)
+    (1): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (2): Tanh()
+    (3): Linear(in_features=128, out_features=3, bias=True)
+  )
+  (before_adv_market): RevGrad()
+  (before_adv_excess): RevGrad()
+)
+[129896:MainThread](2026-04-04 18:37:22,167) INFO - qlib.ADD - [pytorch_add.py:151] - model size: 0.5868 MB
+[129896:MainThread](2026-04-04 18:37:22,171) INFO - qlib.SFM - [pytorch_sfm.py:219] - SFM pytorch version...
+[129896:MainThread](2026-04-04 18:37:22,171) INFO - qlib.SFM - [pytorch_sfm.py:239] - SFM parameters setting:
+d_feat : 360
+hidden_size : 64
+output_size : 1
+frequency_dimension : 10
+dropout_W: 0.0
+dropout_U: 0.0
+n_epochs : 50
+lr : 0.001
+metric : 
+batch_size : 2048
+early_stop : 15
+eval_steps : 5
+optimizer : gd
+loss_type : mse
+device : cuda:0
+use_GPU : True
+seed : 42
+[129896:MainThread](2026-04-04 18:37:22,176) INFO - qlib.SFM - [pytorch_sfm.py:291] - model:
+SFM_Model(
+  (activation): Tanh()
+  (inner_activation): Hardsigmoid()
+  (fc_out): Linear(in_features=1, out_features=1, bias=True)
+)
+[129896:MainThread](2026-04-04 18:37:22,176) INFO - qlib.SFM - [pytorch_sfm.py:292] - model size: 0.1079 MB
+[129896:MainThread](2026-04-04 18:37:22,178) INFO - qlib.TabNet - [pytorch_tabnet.py:78] - TabNet:
+batch_size : 4096
+virtual bs : 256
+device : cuda:0
+pretrain: False
+[129896:MainThread](2026-04-04 18:37:22,197) INFO - qlib.TabNet - [pytorch_tabnet.py:91] - model:
+TabNet(
+  (shared): ModuleList(
+    (0): Linear(in_features=158, out_features=256, bias=True)
+    (1): Linear(in_features=128, out_features=256, bias=True)
+  )
+  (first_step): FeatureTransformer(
+    (shared): ModuleList(
+      (0): GLU(
+        (fc): Linear(in_features=158, out_features=256, bias=True)
+        (bn): GBN(
+          (bn): BatchNorm1d(256, eps=1e-05, momentum=0.01, affine=True, track_running_stats=True)
+        )
+      )
+      (1): GLU(
+        (fc): Linear(in_features=128, out_features=256, bias=True)
+        (bn): GBN(
+          (bn): BatchNorm1d(256, eps=1e-05, momentum=0.01, affine=True, track_running_stats=True)
+        )
+      )
+    )
+    (independ): ModuleList(
+      (0-1): 2 x GLU(
+        (fc): Linear(in_features=128, out_features=256, bias=True)
+        (bn): GBN(
+          (bn): BatchNorm1d(256, eps=1e-05, momentum=0.01, affine=True, track_running_stats=True)
+        )
+      )
+    )
+  )
+  (steps): ModuleList(
+    (0-3): 4 x DecisionStep(
+      (atten_tran): AttentionTransformer(
+        (fc): Linear(in_features=64, out_features=158, bias=True)
+        (bn): GBN(
+          (bn): BatchNorm1d(158, eps=1e-05, momentum=0.01, affine=True, track_running_stats=True)
+        )
+      )
+      (fea_tran): FeatureTransformer(
+        (shared): ModuleList(
+          (0): GLU(
+            (fc): Linear(in_features=158, out_features=256, bias=True)
+            (bn): GBN(
+              (bn): BatchNorm1d(256, eps=1e-05, momentum=0.01, affine=True, track_running_stats=True)
+            )
+          )
+          (1): GLU(
+            (fc): Linear(in_features=128, out_features=256, bias=True)
+            (bn): GBN(
+              (bn): BatchNorm1d(256, eps=1e-05, momentum=0.01, affine=True, track_running_stats=True)
+            )
+          )
+        )
+        (independ): ModuleList(
+          (0-1): 2 x GLU(
+            (fc): Linear(in_features=128, out_features=256, bias=True)
+            (bn): GBN(
+              (bn): BatchNorm1d(256, eps=1e-05, momentum=0.01, affine=True, track_running_stats=True)
+            )
+          )
+        )
+      )
+    )
+  )
+  (fc): Linear(in_features=64, out_features=64, bias=True)
+  (bn): BatchNorm1d(158, eps=1e-05, momentum=0.01, affine=True, track_running_stats=True)
+)
+TabNet_Decoder(
+  (shared): ModuleList(
+    (0): Linear(in_features=64, out_features=316, bias=True)
+    (1): Linear(in_features=158, out_features=316, bias=True)
+  )
+  (steps): ModuleList(
+    (0-4): 5 x DecoderStep(
+      (fea_tran): FeatureTransformer(
+        (shared): ModuleList(
+          (0): GLU(
+            (fc): Linear(in_features=64, out_features=316, bias=True)
+            (bn): GBN(
+              (bn): BatchNorm1d(316, eps=1e-05, momentum=0.01, affine=True, track_running_stats=True)
+            )
+          )
+          (1): GLU(
+            (fc): Linear(in_features=158, out_features=316, bias=True)
+            (bn): GBN(
+              (bn): BatchNorm1d(316, eps=1e-05, momentum=0.01, affine=True, track_running_stats=True)
+            )
+          )
+        )
+        (independ): ModuleList(
+          (0-1): 2 x GLU(
+            (fc): Linear(in_features=158, out_features=316, bias=True)
+            (bn): GBN(
+              (bn): BatchNorm1d(316, eps=1e-05, momentum=0.01, affine=True, track_running_stats=True)
+            )
+          )
+        )
+      )
+      (fc): Linear(in_features=158, out_features=158, bias=True)
+    )
+  )
+)
+[129896:MainThread](2026-04-04 18:37:22,197) INFO - qlib.TabNet - [pytorch_tabnet.py:92] - model size: 1.1182 MB
+[129896:MainThread](2026-04-04 18:37:22,199) INFO - qlib.IGMTF - [pytorch_igmtf.py:62] - IMGTF pytorch version...
+[129896:MainThread](2026-04-04 18:37:22,199) INFO - qlib.IGMTF - [pytorch_igmtf.py:80] - IGMTF parameters setting:
+d_feat : 360
+hidden_size : 64
+num_layers : 2
+dropout : 0.0
+n_epochs : 50
+lr : 0.001
+metric : 
+early_stop : 15
+optimizer : adam
+loss_type : mse
+base_model : GRU
+model_path : None
+visible_GPU : 0
+use_GPU : True
+seed : 42
+[129896:MainThread](2026-04-04 18:37:22,201) INFO - qlib.IGMTF - [pytorch_igmtf.py:126] - model:
+IGMTFModel(
+  (rnn): GRU(360, 64, num_layers=2, batch_first=True)
+  (lins): Sequential(
+    (linear0): Linear(in_features=64, out_features=64, bias=True)
+    (leakyrelu0): LeakyReLU(negative_slope=0.01)
+    (linear1): Linear(in_features=64, out_features=64, bias=True)
+    (leakyrelu1): LeakyReLU(negative_slope=0.01)
+  )
+  (fc_output): Linear(in_features=128, out_features=128, bias=True)
+  (project1): Linear(in_features=64, out_features=64, bias=False)
+  (project2): Linear(in_features=64, out_features=64, bias=False)
+  (fc_out_pred): Linear(in_features=128, out_features=1, bias=True)
+  (leaky_relu): LeakyReLU(negative_slope=0.01)
+)
+[129896:MainThread](2026-04-04 18:37:22,202) INFO - qlib.IGMTF - [pytorch_igmtf.py:127] - model size: 0.1334 MB
+[2026-04-04 18:37:22] [INFO] Model pool initialized with 19/20 models: ['LGBM', 'XGB', 'CatBoost', 'HistGB', 'DoubleEnsemble', 'Linear', 'MLP', 'ALSTM', 'LSTM', 'GRU', 'TCN', 'Transformer', 'Localformer', 'GATs', 'AdaRNN', 'ADD', 'SFM', 'TabNet', 'IGMTF']
+
+  ============================================================
+  Alpha158: 8 models | eval=rank_ic_ir_eval
+  ============================================================
+  Model          Status         IC    IC IR   RankIC  RankIC IR     Time
+  ------------------------------------------------------------------------
+Training until validation scores don't improve for 50 rounds
+[20]	train's l2: 0.000611475	valid's l2: 0.000675895
+[40]	train's l2: 0.000604384	valid's l2: 0.000677048
+Early stopping, best iteration is:
+[3]	train's l2: 0.000621997	valid's l2: 0.000674515
+C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\mlflow\tracking\_tracking_service\utils.py:184: FutureWarning: The filesystem tracking backend (e.g., './mlruns') is deprecated as of February 2026. Consider transitioning to a database backend (e.g., 'sqlite:///mlflow.db') to take advantage of the latest MLflow features. See https://mlflow.org/docs/latest/self-hosting/migrate-from-file-store for migration guidance.
+  return FileStore(store_uri, store_uri)
+[129896:MainThread](2026-04-04 18:37:27,236) INFO - qlib.workflow - [exp.py:258] - Experiment 670700056316140532 starts running ...
+[129896:MainThread](2026-04-04 18:37:27,348) INFO - qlib.workflow - [recorder.py:345] - Recorder b8762f8e10494aa08e7a1ddce47f032b starts running under Experiment 670700056316140532 ...
+[129896:MainThread](2026-04-04 18:37:27,376) INFO - qlib.workflow - [recorder.py:378] - Fail to log the uncommitted code of $CWD(E:\CODE\trading) when run git diff.
+[129896:MainThread](2026-04-04 18:37:27,397) INFO - qlib.workflow - [recorder.py:378] - Fail to log the uncommitted code of $CWD(E:\CODE\trading) when run git status.
+[129896:MainThread](2026-04-04 18:37:27,417) INFO - qlib.workflow - [recorder.py:378] - Fail to log the uncommitted code of $CWD(E:\CODE\trading) when run git diff --cached.
+  LGBM           OK         0.0045   0.0327  -0.0004    -0.0027     5.6s
+[2026-04-04 18:37:28] [INFO] Training XGBoost...
+[0]	train-rmse:0.02498	valid-rmse:0.02597
+[20]	train-rmse:0.02467	valid-rmse:0.02600
+[40]	train-rmse:0.02450	valid-rmse:0.02603
+[50]	train-rmse:0.02442	valid-rmse:0.02605
+[2026-04-04 18:37:33] [INFO] XGBoost training completed in 4.8s
+  XGB            OK         0.0152   0.1035   0.0149     0.1078     5.4s
+[2026-04-04 18:37:34] [INFO] Training CatBoost...
+0:	learn: 0.0249895	test: 0.0259690	best: 0.0259690 (0)	total: 181ms	remaining: 36s
+20:	learn: 0.0248577	test: 0.0259764	best: 0.0259690 (0)	total: 962ms	remaining: 8.2s
+40:	learn: 0.0248071	test: 0.0259832	best: 0.0259690 (0)	total: 1.75s	remaining: 6.8s
+Stopped by overfitting detector  (50 iterations wait)
+
+bestTest = 0.02596895955
+bestIteration = 0
+
+Shrink model to first 1 iterations.
+[2026-04-04 18:37:37] [INFO] CatBoost training completed in 3.2s
+  CatBoost       OK         0.0021   0.0178   0.0013     0.0096     3.6s
+[2026-04-04 18:37:38] [INFO] Training HistGradientBoosting...
+[2026-04-04 18:37:41] [INFO] HistGradientBoosting training completed in 3.4s
+  HistGB         OK         0.0192   0.1239   0.0045     0.0301     3.9s
+[129896:MainThread](2026-04-04 18:37:42,909) INFO - qlib.DEnsembleModel - [double_ensemble.py:81] - Training sub-model: (1/3)
+[129896:MainThread](2026-04-04 18:37:43,035) INFO - qlib.DEnsembleModel - [double_ensemble.py:112] - Training with early_stopping...
+Training until validation scores don't improve for 50 rounds
+[20]	train's l2: 0.000612222	valid's l2: 0.000675766
+[40]	train's l2: 0.000606338	valid's l2: 0.00067642
+Early stopping, best iteration is:
+[1]	train's l2: 0.000623483	valid's l2: 0.000674644
+[129896:MainThread](2026-04-04 18:37:44,984) INFO - qlib.DEnsembleModel - [double_ensemble.py:88] - Retrieving loss curve and loss values...
+[129896:MainThread](2026-04-04 18:37:45,368) INFO - qlib.DEnsembleModel - [double_ensemble.py:98] - Sample re-weighting...
+Traceback (most recent call last):
+  File "E:\CODE\trading\trading_system\pipeline.py", line 231, in _train_model_group
+    model.fit(dataset)
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\qlib\contrib\model\double_ensemble.py", line 99, in fit
+    weights = self.sample_reweight(loss_curve, loss_values, k + 1)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\qlib\contrib\model\double_ensemble.py", line 172, in sample_reweight
+    weights[h["bins"] == b] = 1.0 / (self.decay**k_th * h_avg[b] + 0.1)
+                                     ~~~~~~~~~~^^~~~~
+TypeError: unsupported operand type(s) for ** or pow(): 'NoneType' and 'int'
+  >>> DoubleEnsemble ERROR: unsupported operand type(s) for ** or pow(): 'NoneType' and 'int'
+  DoubleEnsemble FAIL          N/A      N/A      N/A        N/A     2.9s
+Traceback (most recent call last):
+  File "E:\CODE\trading\trading_system\pipeline.py", line 231, in _train_model_group
+    model.fit(dataset)
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\qlib\contrib\model\linear.py", line 68, in fit
+    raise ValueError("Empty data from dataset, please check your dataset config.")
+ValueError: Empty data from dataset, please check your dataset config.
+  >>> Linear ERROR: Empty data from dataset, please check your dataset config.
+  Linear         FAIL          N/A      N/A      N/A        N/A     0.2s
+[129896:MainThread](2026-04-04 18:37:46,512) INFO - qlib.DNNModelPytorch - [pytorch_nn.py:234] - training...
+[129896:MainThread](2026-04-04 18:37:46,768) INFO - qlib.DNNModelPytorch - [pytorch_nn.py:304] - [Step 20]: train_loss nan, valid_loss nan, train_metric nan, valid_metric nan
+C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\torch\optim\lr_scheduler.py:1370: UserWarning: The epoch parameter in `scheduler.step()` was not necessary and is being deprecated where possible. Please use `scheduler.step()` to step the scheduler. During the deprecation, if epoch is different from None, the closed form is used instead of the new chainable form, where available. Please open an issue if you are unable to replicate your use case: https://github.com/pytorch/pytorch/issues/new/choose.
+  warnings.warn(EPOCH_DEPRECATION_WARNING, UserWarning)
+[129896:MainThread](2026-04-04 18:37:46,908) INFO - qlib.DNNModelPytorch - [pytorch_nn.py:304] - [Step 40]: train_loss nan, valid_loss nan, train_metric nan, valid_metric nan
+[129896:MainThread](2026-04-04 18:37:47,032) INFO - qlib.DNNModelPytorch - [pytorch_nn.py:304] - [Step 60]: train_loss nan, valid_loss nan, train_metric nan, valid_metric nan
+[129896:MainThread](2026-04-04 18:37:47,154) INFO - qlib.DNNModelPytorch - [pytorch_nn.py:304] - [Step 80]: train_loss nan, valid_loss nan, train_metric nan, valid_metric nan
+[129896:MainThread](2026-04-04 18:37:47,282) INFO - qlib.DNNModelPytorch - [pytorch_nn.py:304] - [Step 100]: train_loss nan, valid_loss nan, train_metric nan, valid_metric nan
+Traceback (most recent call last):
+  File "E:\CODE\trading\trading_system\pipeline.py", line 231, in _train_model_group
+    model.fit(dataset)
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\qlib\contrib\model\pytorch_nn.py", line 333, in fit
+    self.dnn_model.load_state_dict(torch.load(save_path, map_location=self.device))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\torch\serialization.py", line 1487, in load
+    return _legacy_load(
+           ^^^^^^^^^^^^^
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\torch\serialization.py", line 1744, in _legacy_load
+    magic_number = pickle_module.load(f, **pickle_load_args)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\torch\_weights_only_unpickler.py", line 553, in load
+    return Unpickler(file, encoding=encoding).load()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\torch\_weights_only_unpickler.py", line 322, in load
+    raise EOFError
+EOFError
+  >>> MLP ERROR: 
+  MLP            FAIL          N/A      N/A      N/A        N/A     1.5s
+[129896:MainThread](2026-04-04 18:38:21,090) INFO - qlib.TabNet - [pytorch_tabnet.py:185] - training...
+[129896:MainThread](2026-04-04 18:38:21,090) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 0
+[129896:MainThread](2026-04-04 18:38:21,091) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[129896:MainThread](2026-04-04 18:38:27,719) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[129896:MainThread](2026-04-04 18:38:30,206) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000635, valid -0.000683
+[129896:MainThread](2026-04-04 18:38:30,213) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 1
+[129896:MainThread](2026-04-04 18:38:30,213) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[129896:MainThread](2026-04-04 18:38:36,296) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[129896:MainThread](2026-04-04 18:38:39,300) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000628, valid -0.000676
+[129896:MainThread](2026-04-04 18:38:39,306) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 2
+[129896:MainThread](2026-04-04 18:38:39,312) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[129896:MainThread](2026-04-04 18:38:45,327) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[129896:MainThread](2026-04-04 18:38:48,295) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000628, valid -0.000677
+[129896:MainThread](2026-04-04 18:38:48,295) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 3
+[129896:MainThread](2026-04-04 18:38:48,295) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[129896:MainThread](2026-04-04 18:38:54,278) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[129896:MainThread](2026-04-04 18:38:57,392) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000627, valid -0.000677
+[129896:MainThread](2026-04-04 18:38:57,393) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 4
+[129896:MainThread](2026-04-04 18:38:57,393) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[129896:MainThread](2026-04-04 18:39:04,304) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[129896:MainThread](2026-04-04 18:39:07,439) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000630, valid -0.000678
+[129896:MainThread](2026-04-04 18:39:07,439) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 5
+[129896:MainThread](2026-04-04 18:39:07,440) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[129896:MainThread](2026-04-04 18:39:14,044) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[129896:MainThread](2026-04-04 18:39:16,997) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000630, valid -0.000679
+[129896:MainThread](2026-04-04 18:39:16,997) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 6
+[129896:MainThread](2026-04-04 18:39:16,997) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[129896:MainThread](2026-04-04 18:39:23,698) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[129896:MainThread](2026-04-04 18:39:27,043) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000635, valid -0.000685
+[129896:MainThread](2026-04-04 18:39:27,043) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 7
+[129896:MainThread](2026-04-04 18:39:27,043) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[129896:MainThread](2026-04-04 18:39:33,564) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[129896:MainThread](2026-04-04 18:39:36,379) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000645, valid -0.000693
+[129896:MainThread](2026-04-04 18:39:36,379) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 8
+[129896:MainThread](2026-04-04 18:39:36,380) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[129896:MainThread](2026-04-04 18:39:43,093) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[129896:MainThread](2026-04-04 18:39:46,036) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000711, valid -0.000762
+[129896:MainThread](2026-04-04 18:39:46,036) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 9
+[129896:MainThread](2026-04-04 18:39:46,037) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[129896:MainThread](2026-04-04 18:39:52,489) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[129896:MainThread](2026-04-04 18:39:55,300) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000703, valid -0.000746
+[129896:MainThread](2026-04-04 18:39:55,300) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 10
+[129896:MainThread](2026-04-04 18:39:55,301) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[129896:MainThread](2026-04-04 18:40:01,346) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[129896:MainThread](2026-04-04 18:40:03,880) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000633, valid -0.000682
+[129896:MainThread](2026-04-04 18:40:03,880) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 11
+[129896:MainThread](2026-04-04 18:40:03,881) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[129896:MainThread](2026-04-04 18:40:09,780) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[129896:MainThread](2026-04-04 18:40:12,647) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000629, valid -0.000681
+[129896:MainThread](2026-04-04 18:40:12,647) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 12
+[129896:MainThread](2026-04-04 18:40:12,647) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[129896:MainThread](2026-04-04 18:40:18,484) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[129896:MainThread](2026-04-04 18:40:21,143) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000662, valid -0.000706
+[129896:MainThread](2026-04-04 18:40:21,144) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 13
+[129896:MainThread](2026-04-04 18:40:21,144) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[129896:MainThread](2026-04-04 18:40:27,285) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[129896:MainThread](2026-04-04 18:40:29,905) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000632, valid -0.000683
+[129896:MainThread](2026-04-04 18:40:29,905) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 14
+[129896:MainThread](2026-04-04 18:40:29,905) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[129896:MainThread](2026-04-04 18:40:35,788) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[129896:MainThread](2026-04-04 18:40:38,643) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000636, valid -0.000683
+[129896:MainThread](2026-04-04 18:40:38,644) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 15
+[129896:MainThread](2026-04-04 18:40:38,644) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[129896:MainThread](2026-04-04 18:40:44,637) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[129896:MainThread](2026-04-04 18:40:47,267) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000629, valid -0.000681
+[129896:MainThread](2026-04-04 18:40:47,267) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 16
+[129896:MainThread](2026-04-04 18:40:47,268) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[129896:MainThread](2026-04-04 18:40:53,209) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[129896:MainThread](2026-04-04 18:40:56,107) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000638, valid -0.000687
+[129896:MainThread](2026-04-04 18:40:56,108) INFO - qlib.TabNet - [pytorch_tabnet.py:207] - early stop
+[129896:MainThread](2026-04-04 18:40:56,108) INFO - qlib.TabNet - [pytorch_tabnet.py:210] - best score: -0.000676 @ 1
+  TabNet         OK        -0.0038  -0.0343  -0.0047    -0.0361   189.6s
+
+  Creating Alpha360 dataset for RNN models...
+[129896:MainThread](2026-04-04 18:42:12,619) INFO - qlib.timer - [log.py:127] - Time cost: 75.261s | Loading data Done
+[129896:MainThread](2026-04-04 18:43:01,320) INFO - qlib.timer - [log.py:127] - Time cost: 48.229s | ProcessInf Done
+C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\qlib\data\dataset\processor.py:241: RuntimeWarning: Mean of empty slice
+  self.mean_train = np.nanmean(df[cols].values, axis=0)
+C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\numpy\lib\_nanfunctions_impl.py:2019: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+[129896:MainThread](2026-04-04 18:43:03,313) INFO - qlib.timer - [log.py:127] - Time cost: 1.993s | ZScoreNorm Done
+[129896:MainThread](2026-04-04 18:43:04,937) INFO - qlib.timer - [log.py:127] - Time cost: 1.623s | Fillna Done
+[129896:MainThread](2026-04-04 18:43:05,250) INFO - qlib.timer - [log.py:127] - Time cost: 0.143s | DropnaLabel Done
+[129896:MainThread](2026-04-04 18:43:06,201) INFO - qlib.timer - [log.py:127] - Time cost: 0.951s | CSZScoreNorm Done
+[129896:MainThread](2026-04-04 18:43:06,222) INFO - qlib.timer - [log.py:127] - Time cost: 53.602s | fit & process data Done
+[129896:MainThread](2026-04-04 18:43:06,222) INFO - qlib.timer - [log.py:127] - Time cost: 128.864s | Init data Done
+
+  ============================================================
+  Alpha360: 11 models | eval=rank_ic_ir_eval
+  ============================================================
+  Model          Status         IC    IC IR   RankIC  RankIC IR     Time
+  ------------------------------------------------------------------------
+[129896:MainThread](2026-04-04 18:43:08,456) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:255] - training...
+[129896:MainThread](2026-04-04 18:43:08,456) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:259] - Epoch0:
+[129896:MainThread](2026-04-04 18:43:08,456) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:260] - training...
+[129896:MainThread](2026-04-04 18:43:28,876) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:262] - evaluating...
+[129896:MainThread](2026-04-04 18:43:53,484) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:265] - train -0.990475, valid -0.981222
+[129896:MainThread](2026-04-04 18:43:53,485) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:259] - Epoch1:
+[129896:MainThread](2026-04-04 18:43:53,486) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:260] - training...
+[129896:MainThread](2026-04-04 18:44:13,559) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:262] - evaluating...
+[129896:MainThread](2026-04-04 18:44:38,215) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:265] - train -0.985845, valid -0.981617
+[129896:MainThread](2026-04-04 18:44:38,216) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:259] - Epoch2:
+[129896:MainThread](2026-04-04 18:44:38,216) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:260] - training...
+[129896:MainThread](2026-04-04 18:44:58,308) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:262] - evaluating...
+[129896:MainThread](2026-04-04 18:45:22,659) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:265] - train -0.982112, valid -0.981342
+[129896:MainThread](2026-04-04 18:45:22,659) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:259] - Epoch3:
+[129896:MainThread](2026-04-04 18:45:22,659) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:260] - training...
+[129896:MainThread](2026-04-04 18:45:42,560) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:262] - evaluating...
+[129896:MainThread](2026-04-04 18:46:06,954) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:265] - train -0.979724, valid -0.981041
+[129896:MainThread](2026-04-04 18:46:06,955) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:259] - Epoch4:
+[129896:MainThread](2026-04-04 18:46:06,955) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:260] - training...
+[129896:MainThread](2026-04-04 18:46:27,083) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:262] - evaluating...
+[129896:MainThread](2026-04-04 18:46:51,519) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:265] - train -0.977461, valid -0.979952
+[129896:MainThread](2026-04-04 18:46:51,520) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:259] - Epoch5:
+[129896:MainThread](2026-04-04 18:46:51,520) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:260] - training...
+[129896:MainThread](2026-04-04 18:47:11,523) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:262] - evaluating...
+[129896:MainThread](2026-04-04 18:47:35,965) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:265] - train -0.977232, valid -0.980400
+[129896:MainThread](2026-04-04 18:47:35,966) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:259] - Epoch6:
+[129896:MainThread](2026-04-04 18:47:35,966) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:260] - training...
+[129896:MainThread](2026-04-04 18:47:55,873) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:262] - evaluating...
+[129896:MainThread](2026-04-04 18:48:20,344) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:265] - train -0.973216, valid -0.981366
+[129896:MainThread](2026-04-04 18:48:20,344) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:259] - Epoch7:
+[129896:MainThread](2026-04-04 18:48:20,344) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:260] - training...
+[129896:MainThread](2026-04-04 18:48:40,380) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:262] - evaluating...
+[129896:MainThread](2026-04-04 18:49:04,835) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:265] - train -0.971142, valid -0.981892
+[129896:MainThread](2026-04-04 18:49:04,835) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:259] - Epoch8:
+[129896:MainThread](2026-04-04 18:49:04,835) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:260] - training...
+[129896:MainThread](2026-04-04 18:49:24,781) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:262] - evaluating...
+[129896:MainThread](2026-04-04 18:49:49,143) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:265] - train -0.968473, valid -0.984262
+[129896:MainThread](2026-04-04 18:49:49,144) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:259] - Epoch9:
+[129896:MainThread](2026-04-04 18:49:49,144) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:260] - training...
+[129896:MainThread](2026-04-04 18:50:09,066) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:262] - evaluating...
+[129896:MainThread](2026-04-04 18:50:33,429) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:265] - train -0.964668, valid -0.985016
+[129896:MainThread](2026-04-04 18:50:33,430) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:259] - Epoch10:
+[129896:MainThread](2026-04-04 18:50:33,430) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:260] - training...
+[129896:MainThread](2026-04-04 18:50:53,238) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:262] - evaluating...
+[129896:MainThread](2026-04-04 18:51:17,642) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:265] - train -0.964493, valid -0.986432
+[129896:MainThread](2026-04-04 18:51:17,642) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:259] - Epoch11:
+[129896:MainThread](2026-04-04 18:51:17,642) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:260] - training...
+[129896:MainThread](2026-04-04 18:51:37,717) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:262] - evaluating...
+[129896:MainThread](2026-04-04 18:52:02,231) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:265] - train -0.959923, valid -0.985184
+[129896:MainThread](2026-04-04 18:52:02,231) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:259] - Epoch12:
+[129896:MainThread](2026-04-04 18:52:02,231) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:260] - training...
+[129896:MainThread](2026-04-04 18:52:22,142) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:262] - evaluating...
+[129896:MainThread](2026-04-04 18:52:46,443) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:265] - train -0.955080, valid -0.988351
+[129896:MainThread](2026-04-04 18:52:46,444) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:259] - Epoch13:
+[129896:MainThread](2026-04-04 18:52:46,444) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:260] - training...
+[129896:MainThread](2026-04-04 18:53:06,416) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:262] - evaluating...
+[129896:MainThread](2026-04-04 18:53:30,776) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:265] - train -0.949506, valid -0.993442
+[129896:MainThread](2026-04-04 18:53:30,776) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:259] - Epoch14:
+[129896:MainThread](2026-04-04 18:53:30,776) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:260] - training...
+[129896:MainThread](2026-04-04 18:53:50,646) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:262] - evaluating...
+[129896:MainThread](2026-04-04 18:54:15,023) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:265] - train -0.944794, valid -0.995739
+[129896:MainThread](2026-04-04 18:54:15,024) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:259] - Epoch15:
+[129896:MainThread](2026-04-04 18:54:15,024) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:260] - training...
+[129896:MainThread](2026-04-04 18:54:34,938) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:262] - evaluating...
+[129896:MainThread](2026-04-04 18:54:59,287) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:265] - train -0.939738, valid -0.995490
+[129896:MainThread](2026-04-04 18:54:59,287) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:259] - Epoch16:
+[129896:MainThread](2026-04-04 18:54:59,287) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:260] - training...
+[129896:MainThread](2026-04-04 18:55:19,208) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:262] - evaluating...
+[129896:MainThread](2026-04-04 18:55:43,719) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:265] - train -0.937385, valid -0.996319
+[129896:MainThread](2026-04-04 18:55:43,719) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:259] - Epoch17:
+[129896:MainThread](2026-04-04 18:55:43,721) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:260] - training...
+[129896:MainThread](2026-04-04 18:56:03,595) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:262] - evaluating...
+[129896:MainThread](2026-04-04 18:56:28,054) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:265] - train -0.930671, valid -0.999974
+[129896:MainThread](2026-04-04 18:56:28,054) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:259] - Epoch18:
+[129896:MainThread](2026-04-04 18:56:28,055) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:260] - training...
+[129896:MainThread](2026-04-04 18:56:48,064) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:262] - evaluating...
+[129896:MainThread](2026-04-04 18:57:12,496) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:265] - train -0.923746, valid -1.005804
+[129896:MainThread](2026-04-04 18:57:12,496) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:259] - Epoch19:
+[129896:MainThread](2026-04-04 18:57:12,496) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:260] - training...
+[129896:MainThread](2026-04-04 18:57:32,439) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:262] - evaluating...
+[129896:MainThread](2026-04-04 18:57:56,814) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:265] - train -0.917305, valid -1.007275
+[129896:MainThread](2026-04-04 18:57:56,814) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:277] - early stop
+[129896:MainThread](2026-04-04 18:57:56,814) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:280] - best score: -0.979952 @ 4
+Traceback (most recent call last):
+  File "E:\CODE\trading\trading_system\pipeline.py", line 233, in _train_model_group
+    score = eval_func(pred, label)
+            ^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\CODE\trading\trading_system\model_trainer.py", line 1056, in rank_ic_ir_eval
+    details = rank_ic_with_details(pred, label)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\CODE\trading\trading_system\model_trainer.py", line 939, in rank_ic_with_details
+    common = pred.index.intersection(label.index)
+                                     ^^^^^^^^^^^
+AttributeError: 'TSDataSampler' object has no attribute 'index'
+  >>> ALSTM ERROR: 'TSDataSampler' object has no attribute 'index'
+  ALSTM          FAIL          N/A      N/A      N/A        N/A   895.4s
+[129896:MainThread](2026-04-04 18:58:03,824) INFO - qlib.LSTM - [pytorch_lstm_ts.py:244] - training...
+[129896:MainThread](2026-04-04 18:58:03,824) INFO - qlib.LSTM - [pytorch_lstm_ts.py:248] - Epoch0:
+[129896:MainThread](2026-04-04 18:58:03,825) INFO - qlib.LSTM - [pytorch_lstm_ts.py:249] - training...
+[129896:MainThread](2026-04-04 18:58:23,860) INFO - qlib.LSTM - [pytorch_lstm_ts.py:251] - evaluating...
+[129896:MainThread](2026-04-04 18:58:48,273) INFO - qlib.LSTM - [pytorch_lstm_ts.py:254] - train -0.986738, valid -0.979741
+[129896:MainThread](2026-04-04 18:58:48,274) INFO - qlib.LSTM - [pytorch_lstm_ts.py:248] - Epoch1:
+[129896:MainThread](2026-04-04 18:58:48,274) INFO - qlib.LSTM - [pytorch_lstm_ts.py:249] - training...
+[129896:MainThread](2026-04-04 18:59:08,160) INFO - qlib.LSTM - [pytorch_lstm_ts.py:251] - evaluating...
+[129896:MainThread](2026-04-04 18:59:32,677) INFO - qlib.LSTM - [pytorch_lstm_ts.py:254] - train -0.982021, valid -0.981582
+[129896:MainThread](2026-04-04 18:59:32,677) INFO - qlib.LSTM - [pytorch_lstm_ts.py:248] - Epoch2:
+[129896:MainThread](2026-04-04 18:59:32,677) INFO - qlib.LSTM - [pytorch_lstm_ts.py:249] - training...
+[129896:MainThread](2026-04-04 18:59:52,622) INFO - qlib.LSTM - [pytorch_lstm_ts.py:251] - evaluating...
+[129896:MainThread](2026-04-04 19:00:16,965) INFO - qlib.LSTM - [pytorch_lstm_ts.py:254] - train -0.979009, valid -0.981076
+[129896:MainThread](2026-04-04 19:00:16,965) INFO - qlib.LSTM - [pytorch_lstm_ts.py:248] - Epoch3:
+[129896:MainThread](2026-04-04 19:00:16,965) INFO - qlib.LSTM - [pytorch_lstm_ts.py:249] - training...
+[129896:MainThread](2026-04-04 19:00:36,763) INFO - qlib.LSTM - [pytorch_lstm_ts.py:251] - evaluating...
+[129896:MainThread](2026-04-04 19:01:01,178) INFO - qlib.LSTM - [pytorch_lstm_ts.py:254] - train -0.976943, valid -0.980797
+[129896:MainThread](2026-04-04 19:01:01,179) INFO - qlib.LSTM - [pytorch_lstm_ts.py:248] - Epoch4:
+[129896:MainThread](2026-04-04 19:01:01,179) INFO - qlib.LSTM - [pytorch_lstm_ts.py:249] - training...
+[129896:MainThread](2026-04-04 19:01:20,989) INFO - qlib.LSTM - [pytorch_lstm_ts.py:251] - evaluating...
+[129896:MainThread](2026-04-04 19:01:45,290) INFO - qlib.LSTM - [pytorch_lstm_ts.py:254] - train -0.974021, valid -0.980751
+[129896:MainThread](2026-04-04 19:01:45,290) INFO - qlib.LSTM - [pytorch_lstm_ts.py:248] - Epoch5:
+[129896:MainThread](2026-04-04 19:01:45,291) INFO - qlib.LSTM - [pytorch_lstm_ts.py:249] - training...
+[129896:MainThread](2026-04-04 19:02:05,085) INFO - qlib.LSTM - [pytorch_lstm_ts.py:251] - evaluating...
+[129896:MainThread](2026-04-04 19:02:29,540) INFO - qlib.LSTM - [pytorch_lstm_ts.py:254] - train -0.973737, valid -0.982634
+[129896:MainThread](2026-04-04 19:02:29,540) INFO - qlib.LSTM - [pytorch_lstm_ts.py:248] - Epoch6:
+[129896:MainThread](2026-04-04 19:02:29,541) INFO - qlib.LSTM - [pytorch_lstm_ts.py:249] - training...
+[129896:MainThread](2026-04-04 19:02:49,652) INFO - qlib.LSTM - [pytorch_lstm_ts.py:251] - evaluating...
+[129896:MainThread](2026-04-04 19:03:14,095) INFO - qlib.LSTM - [pytorch_lstm_ts.py:254] - train -0.967480, valid -0.981849
+[129896:MainThread](2026-04-04 19:03:14,095) INFO - qlib.LSTM - [pytorch_lstm_ts.py:248] - Epoch7:
+[129896:MainThread](2026-04-04 19:03:14,095) INFO - qlib.LSTM - [pytorch_lstm_ts.py:249] - training...
+[129896:MainThread](2026-04-04 19:03:33,947) INFO - qlib.LSTM - [pytorch_lstm_ts.py:251] - evaluating...
+[129896:MainThread](2026-04-04 19:03:59,147) INFO - qlib.LSTM - [pytorch_lstm_ts.py:254] - train -0.965020, valid -0.985162
+[129896:MainThread](2026-04-04 19:03:59,147) INFO - qlib.LSTM - [pytorch_lstm_ts.py:248] - Epoch8:
+[129896:MainThread](2026-04-04 19:03:59,148) INFO - qlib.LSTM - [pytorch_lstm_ts.py:249] - training...
+[129896:MainThread](2026-04-04 19:04:22,618) INFO - qlib.LSTM - [pytorch_lstm_ts.py:251] - evaluating...
+[129896:MainThread](2026-04-04 19:04:51,045) INFO - qlib.LSTM - [pytorch_lstm_ts.py:254] - train -0.961188, valid -0.984672
+[129896:MainThread](2026-04-04 19:04:51,045) INFO - qlib.LSTM - [pytorch_lstm_ts.py:248] - Epoch9:
+[129896:MainThread](2026-04-04 19:04:51,047) INFO - qlib.LSTM - [pytorch_lstm_ts.py:249] - training...
+[129896:MainThread](2026-04-04 19:05:14,822) INFO - qlib.LSTM - [pytorch_lstm_ts.py:251] - evaluating...
+[129896:MainThread](2026-04-04 19:05:43,231) INFO - qlib.LSTM - [pytorch_lstm_ts.py:254] - train -0.957727, valid -0.986584
+[129896:MainThread](2026-04-04 19:05:43,232) INFO - qlib.LSTM - [pytorch_lstm_ts.py:248] - Epoch10:
+[129896:MainThread](2026-04-04 19:05:43,232) INFO - qlib.LSTM - [pytorch_lstm_ts.py:249] - training...
+[129896:MainThread](2026-04-04 19:06:06,630) INFO - qlib.LSTM - [pytorch_lstm_ts.py:251] - evaluating...
+[129896:MainThread](2026-04-04 19:06:32,086) INFO - qlib.LSTM - [pytorch_lstm_ts.py:254] - train -0.952327, valid -0.987969
+[129896:MainThread](2026-04-04 19:06:32,087) INFO - qlib.LSTM - [pytorch_lstm_ts.py:248] - Epoch11:
+[129896:MainThread](2026-04-04 19:06:32,087) INFO - qlib.LSTM - [pytorch_lstm_ts.py:249] - training...
+[129896:MainThread](2026-04-04 19:06:53,784) INFO - qlib.LSTM - [pytorch_lstm_ts.py:251] - evaluating...
+[129896:MainThread](2026-04-04 19:07:18,643) INFO - qlib.LSTM - [pytorch_lstm_ts.py:254] - train -0.948176, valid -0.990420
+[129896:MainThread](2026-04-04 19:07:18,644) INFO - qlib.LSTM - [pytorch_lstm_ts.py:248] - Epoch12:
+[129896:MainThread](2026-04-04 19:07:18,644) INFO - qlib.LSTM - [pytorch_lstm_ts.py:249] - training...
+[129896:MainThread](2026-04-04 19:07:38,921) INFO - qlib.LSTM - [pytorch_lstm_ts.py:251] - evaluating...
+[129896:MainThread](2026-04-04 19:08:03,781) INFO - qlib.LSTM - [pytorch_lstm_ts.py:254] - train -0.943144, valid -0.988928
+[129896:MainThread](2026-04-04 19:08:03,781) INFO - qlib.LSTM - [pytorch_lstm_ts.py:248] - Epoch13:
+[129896:MainThread](2026-04-04 19:08:03,781) INFO - qlib.LSTM - [pytorch_lstm_ts.py:249] - training...
+[129896:MainThread](2026-04-04 19:08:23,977) INFO - qlib.LSTM - [pytorch_lstm_ts.py:251] - evaluating...
+[129896:MainThread](2026-04-04 19:08:48,247) INFO - qlib.LSTM - [pytorch_lstm_ts.py:254] - train -0.938355, valid -0.992177
+[129896:MainThread](2026-04-04 19:08:48,247) INFO - qlib.LSTM - [pytorch_lstm_ts.py:248] - Epoch14:
+[129896:MainThread](2026-04-04 19:08:48,247) INFO - qlib.LSTM - [pytorch_lstm_ts.py:249] - training...
+[129896:MainThread](2026-04-04 19:09:07,952) INFO - qlib.LSTM - [pytorch_lstm_ts.py:251] - evaluating...
+[129896:MainThread](2026-04-04 19:09:32,135) INFO - qlib.LSTM - [pytorch_lstm_ts.py:254] - train -0.931948, valid -0.998443
+[129896:MainThread](2026-04-04 19:09:32,135) INFO - qlib.LSTM - [pytorch_lstm_ts.py:248] - Epoch15:
+[129896:MainThread](2026-04-04 19:09:32,135) INFO - qlib.LSTM - [pytorch_lstm_ts.py:249] - training...
+[129896:MainThread](2026-04-04 19:09:51,856) INFO - qlib.LSTM - [pytorch_lstm_ts.py:251] - evaluating...
+[129896:MainThread](2026-04-04 19:10:15,996) INFO - qlib.LSTM - [pytorch_lstm_ts.py:254] - train -0.928731, valid -0.993859
+[129896:MainThread](2026-04-04 19:10:15,996) INFO - qlib.LSTM - [pytorch_lstm_ts.py:266] - early stop
+[129896:MainThread](2026-04-04 19:10:15,996) INFO - qlib.LSTM - [pytorch_lstm_ts.py:269] - best score: -0.979741 @ 0
+Traceback (most recent call last):
+  File "E:\CODE\trading\trading_system\pipeline.py", line 232, in _train_model_group
+    try:
+         
+TypeError: LSTM.predict() got an unexpected keyword argument 'segment'
+  >>> LSTM ERROR: LSTM.predict() got an unexpected keyword argument 'segment'
+  LSTM           FAIL          N/A      N/A      N/A        N/A   734.3s
+[129896:MainThread](2026-04-04 19:10:18,143) INFO - qlib.GRU - [pytorch_gru_ts.py:249] - training...
+[129896:MainThread](2026-04-04 19:10:18,143) INFO - qlib.GRU - [pytorch_gru_ts.py:253] - Epoch0:
+[129896:MainThread](2026-04-04 19:10:18,143) INFO - qlib.GRU - [pytorch_gru_ts.py:254] - training...
+[129896:MainThread](2026-04-04 19:10:37,874) INFO - qlib.GRU - [pytorch_gru_ts.py:256] - evaluating...
+[129896:MainThread](2026-04-04 19:11:02,368) INFO - qlib.GRU - [pytorch_gru_ts.py:259] - train -0.987558, valid -0.980278
+[129896:MainThread](2026-04-04 19:11:02,369) INFO - qlib.GRU - [pytorch_gru_ts.py:253] - Epoch1:
+[129896:MainThread](2026-04-04 19:11:02,369) INFO - qlib.GRU - [pytorch_gru_ts.py:254] - training...
+[129896:MainThread](2026-04-04 19:11:22,302) INFO - qlib.GRU - [pytorch_gru_ts.py:256] - evaluating...
+[129896:MainThread](2026-04-04 19:11:47,205) INFO - qlib.GRU - [pytorch_gru_ts.py:259] - train -0.983629, valid -0.980901
+[129896:MainThread](2026-04-04 19:11:47,205) INFO - qlib.GRU - [pytorch_gru_ts.py:253] - Epoch2:
+[129896:MainThread](2026-04-04 19:11:47,205) INFO - qlib.GRU - [pytorch_gru_ts.py:254] - training...
+[129896:MainThread](2026-04-04 19:12:13,353) INFO - qlib.GRU - [pytorch_gru_ts.py:256] - evaluating...
+[129896:MainThread](2026-04-04 19:12:42,762) INFO - qlib.GRU - [pytorch_gru_ts.py:259] - train -0.979264, valid -0.980949
+[129896:MainThread](2026-04-04 19:12:42,763) INFO - qlib.GRU - [pytorch_gru_ts.py:253] - Epoch3:
+[129896:MainThread](2026-04-04 19:12:42,763) INFO - qlib.GRU - [pytorch_gru_ts.py:254] - training...
+[129896:MainThread](2026-04-04 19:13:10,275) INFO - qlib.GRU - [pytorch_gru_ts.py:256] - evaluating...
+[129896:MainThread](2026-04-04 19:13:45,943) INFO - qlib.GRU - [pytorch_gru_ts.py:259] - train -0.976487, valid -0.983249
+[129896:MainThread](2026-04-04 19:13:45,944) INFO - qlib.GRU - [pytorch_gru_ts.py:253] - Epoch4:
+[129896:MainThread](2026-04-04 19:13:45,945) INFO - qlib.GRU - [pytorch_gru_ts.py:254] - training...
+[129896:MainThread](2026-04-04 19:14:15,962) INFO - qlib.GRU - [pytorch_gru_ts.py:256] - evaluating...
+[129896:MainThread](2026-04-04 19:14:51,191) INFO - qlib.GRU - [pytorch_gru_ts.py:259] - train -0.972924, valid -0.982132
+[129896:MainThread](2026-04-04 19:14:51,191) INFO - qlib.GRU - [pytorch_gru_ts.py:253] - Epoch5:
+[129896:MainThread](2026-04-04 19:14:51,191) INFO - qlib.GRU - [pytorch_gru_ts.py:254] - training...
+[129896:MainThread](2026-04-04 19:15:18,497) INFO - qlib.GRU - [pytorch_gru_ts.py:256] - evaluating...
+[129896:MainThread](2026-04-04 19:15:50,209) INFO - qlib.GRU - [pytorch_gru_ts.py:259] - train -0.970091, valid -0.985076
+[129896:MainThread](2026-04-04 19:15:50,209) INFO - qlib.GRU - [pytorch_gru_ts.py:253] - Epoch6:
+[129896:MainThread](2026-04-04 19:15:50,209) INFO - qlib.GRU - [pytorch_gru_ts.py:254] - training...
+[129896:MainThread](2026-04-04 19:16:16,128) INFO - qlib.GRU - [pytorch_gru_ts.py:256] - evaluating...
+[129896:MainThread](2026-04-04 19:16:46,889) INFO - qlib.GRU - [pytorch_gru_ts.py:259] - train -0.964107, valid -0.984495
+[129896:MainThread](2026-04-04 19:16:46,889) INFO - qlib.GRU - [pytorch_gru_ts.py:253] - Epoch7:
+[129896:MainThread](2026-04-04 19:16:46,889) INFO - qlib.GRU - [pytorch_gru_ts.py:254] - training...
+[129896:MainThread](2026-04-04 19:17:11,054) INFO - qlib.GRU - [pytorch_gru_ts.py:256] - evaluating...
+[129896:MainThread](2026-04-04 19:17:39,799) INFO - qlib.GRU - [pytorch_gru_ts.py:259] - train -0.963653, valid -0.989342
+[129896:MainThread](2026-04-04 19:17:39,799) INFO - qlib.GRU - [pytorch_gru_ts.py:253] - Epoch8:
+[129896:MainThread](2026-04-04 19:17:39,800) INFO - qlib.GRU - [pytorch_gru_ts.py:254] - training...
+[129896:MainThread](2026-04-04 19:18:03,626) INFO - qlib.GRU - [pytorch_gru_ts.py:256] - evaluating...
+[129896:MainThread](2026-04-04 19:18:57,477) INFO - qlib.GRU - [pytorch_gru_ts.py:259] - train -0.955957, valid -0.987718
+[129896:MainThread](2026-04-04 19:18:57,477) INFO - qlib.GRU - [pytorch_gru_ts.py:253] - Epoch9:
+[129896:MainThread](2026-04-04 19:18:57,478) INFO - qlib.GRU - [pytorch_gru_ts.py:254] - training...
+[129896:MainThread](2026-04-04 19:19:20,612) INFO - qlib.GRU - [pytorch_gru_ts.py:256] - evaluating...
+[129896:MainThread](2026-04-04 19:19:47,590) INFO - qlib.GRU - [pytorch_gru_ts.py:259] - train -0.952397, valid -0.994773
+[129896:MainThread](2026-04-04 19:19:47,591) INFO - qlib.GRU - [pytorch_gru_ts.py:253] - Epoch10:
+[129896:MainThread](2026-04-04 19:19:47,591) INFO - qlib.GRU - [pytorch_gru_ts.py:254] - training...
+[129896:MainThread](2026-04-04 19:20:10,193) INFO - qlib.GRU - [pytorch_gru_ts.py:256] - evaluating...
+[129896:MainThread](2026-04-04 19:20:37,428) INFO - qlib.GRU - [pytorch_gru_ts.py:259] - train -0.946491, valid -0.992815
+[129896:MainThread](2026-04-04 19:20:37,429) INFO - qlib.GRU - [pytorch_gru_ts.py:253] - Epoch11:
+[129896:MainThread](2026-04-04 19:20:37,429) INFO - qlib.GRU - [pytorch_gru_ts.py:254] - training...
+[129896:MainThread](2026-04-04 19:21:00,109) INFO - qlib.GRU - [pytorch_gru_ts.py:256] - evaluating...
+[129896:MainThread](2026-04-04 19:21:27,728) INFO - qlib.GRU - [pytorch_gru_ts.py:259] - train -0.940417, valid -0.990840
+[129896:MainThread](2026-04-04 19:21:27,728) INFO - qlib.GRU - [pytorch_gru_ts.py:253] - Epoch12:
+[129896:MainThread](2026-04-04 19:21:27,728) INFO - qlib.GRU - [pytorch_gru_ts.py:254] - training...
+[129896:MainThread](2026-04-04 19:21:51,747) INFO - qlib.GRU - [pytorch_gru_ts.py:256] - evaluating...
+[129896:MainThread](2026-04-04 19:22:21,857) INFO - qlib.GRU - [pytorch_gru_ts.py:259] - train -0.934771, valid -0.997145
+[129896:MainThread](2026-04-04 19:22:21,857) INFO - qlib.GRU - [pytorch_gru_ts.py:253] - Epoch13:
+[129896:MainThread](2026-04-04 19:22:21,858) INFO - qlib.GRU - [pytorch_gru_ts.py:254] - training...
+[129896:MainThread](2026-04-04 19:22:50,117) INFO - qlib.GRU - [pytorch_gru_ts.py:256] - evaluating...
+[129896:MainThread](2026-04-04 19:23:19,077) INFO - qlib.GRU - [pytorch_gru_ts.py:259] - train -0.930174, valid -1.009536
+[129896:MainThread](2026-04-04 19:23:19,077) INFO - qlib.GRU - [pytorch_gru_ts.py:253] - Epoch14:
+[129896:MainThread](2026-04-04 19:23:19,077) INFO - qlib.GRU - [pytorch_gru_ts.py:254] - training...
+[129896:MainThread](2026-04-04 19:23:45,626) INFO - qlib.GRU - [pytorch_gru_ts.py:256] - evaluating...
+[129896:MainThread](2026-04-04 19:24:16,317) INFO - qlib.GRU - [pytorch_gru_ts.py:259] - train -0.921105, valid -1.003970
+[129896:MainThread](2026-04-04 19:24:16,317) INFO - qlib.GRU - [pytorch_gru_ts.py:253] - Epoch15:
+[129896:MainThread](2026-04-04 19:24:16,318) INFO - qlib.GRU - [pytorch_gru_ts.py:254] - training...
+[129896:MainThread](2026-04-04 19:24:42,689) INFO - qlib.GRU - [pytorch_gru_ts.py:256] - evaluating...
+[129896:MainThread](2026-04-04 19:25:14,393) INFO - qlib.GRU - [pytorch_gru_ts.py:259] - train -0.913584, valid -1.010519
+[129896:MainThread](2026-04-04 19:25:14,393) INFO - qlib.GRU - [pytorch_gru_ts.py:271] - early stop
+[129896:MainThread](2026-04-04 19:25:14,393) INFO - qlib.GRU - [pytorch_gru_ts.py:274] - best score: -0.980278 @ 0
+Traceback (most recent call last):
+  File "E:\CODE\trading\trading_system\pipeline.py", line 232, in _train_model_group
+    results = {}
+                 
+TypeError: GRU.predict() got an unexpected keyword argument 'segment'
+  >>> GRU ERROR: GRU.predict() got an unexpected keyword argument 'segment'
+  GRU            FAIL          N/A      N/A      N/A        N/A   898.4s
+Traceback (most recent call last):
+  File "E:\CODE\trading\trading_system\pipeline.py", line 231, in _train_model_group
+    """Train a group of models on the same dataset. Reports both IC and IR."""
+            ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\qlib\contrib\model\pytorch_tcn.py", line 228, in fit
+    x_train, y_train = df_train["feature"], df_train["label"]
+                       ~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\qlib\data\dataset\__init__.py", line 621, in __getitem__
+    indices = self._get_indices(*self._get_row_col(idx))
+                                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\qlib\data\dataset\__init__.py", line 594, in _get_row_col
+    raise NotImplementedError(f"This type of input is not supported")
+NotImplementedError: This type of input is not supported
+  >>> TCN ERROR: This type of input is not supported
+  TCN            FAIL          N/A      N/A      N/A        N/A     2.9s
+Traceback (most recent call last):
+  File "E:\CODE\trading\trading_system\pipeline.py", line 231, in _train_model_group
+    """Train a group of models on the same dataset. Reports both IC and IR."""
+            ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\qlib\contrib\model\pytorch_transformer.py", line 171, in fit
+    x_train, y_train = df_train["feature"], df_train["label"]
+                       ~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\qlib\data\dataset\__init__.py", line 621, in __getitem__
+    indices = self._get_indices(*self._get_row_col(idx))
+                                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\qlib\data\dataset\__init__.py", line 594, in _get_row_col
+    raise NotImplementedError(f"This type of input is not supported")
+NotImplementedError: This type of input is not supported
+  >>> Transformer ERROR: This type of input is not supported
+  Transformer    FAIL          N/A      N/A      N/A        N/A     3.1s
+Traceback (most recent call last):
+  File "E:\CODE\trading\trading_system\pipeline.py", line 231, in _train_model_group
+    """Train a group of models on the same dataset. Reports both IC and IR."""
+            ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\qlib\contrib\model\pytorch_localformer.py", line 172, in fit
+    x_train, y_train = df_train["feature"], df_train["label"]
+                       ~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\qlib\data\dataset\__init__.py", line 621, in __getitem__
+    indices = self._get_indices(*self._get_row_col(idx))
+                                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\qlib\data\dataset\__init__.py", line 594, in _get_row_col
+    raise NotImplementedError(f"This type of input is not supported")
+NotImplementedError: This type of input is not supported
+  >>> Localformer ERROR: This type of input is not supported
+  Localformer    FAIL          N/A      N/A      N/A        N/A     2.9s
+Traceback (most recent call last):
+  File "E:\CODE\trading\trading_system\pipeline.py", line 231, in _train_model_group
+    """Train a group of models on the same dataset. Reports both IC and IR."""
+            ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\qlib\contrib\model\pytorch_gats.py", line 238, in fit
+    x_train, y_train = df_train["feature"], df_train["label"]
+                       ~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\qlib\data\dataset\__init__.py", line 621, in __getitem__
+    indices = self._get_indices(*self._get_row_col(idx))
+                                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\qlib\data\dataset\__init__.py", line 594, in _get_row_col
+    raise NotImplementedError(f"This type of input is not supported")
+NotImplementedError: This type of input is not supported
+  >>> GATs ERROR: This type of input is not supported
+  GATs           FAIL          N/A      N/A      N/A        N/A     2.7s
+Traceback (most recent call last):
+  File "E:\CODE\trading\trading_system\pipeline.py", line 231, in _train_model_group
+    """Train a group of models on the same dataset. Reports both IC and IR."""
+            ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\qlib\contrib\model\pytorch_adarnn.py", line 254, in fit
+    days = df_train.index.get_level_values(level=0).unique()
+           ^^^^^^^^^^^^^^
+AttributeError: 'TSDataSampler' object has no attribute 'index'
+  >>> AdaRNN ERROR: 'TSDataSampler' object has no attribute 'index'
+  AdaRNN         FAIL          N/A      N/A      N/A        N/A     2.4s
+Traceback (most recent call last):
+  File "E:\CODE\trading\trading_system\pipeline.py", line 231, in _train_model_group
+    """Train a group of models on the same dataset. Reports both IC and IR."""
+            ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\qlib\contrib\model\pytorch_add.py", line 374, in fit
+    self.fit_thresh(label_train)
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\qlib\contrib\model\pytorch_add.py", line 360, in fit_thresh
+    market_label = train_label.groupby("datetime", group_keys=False).mean().squeeze()
+                   ^^^^^^^^^^^^^^^^^^^
+AttributeError: 'TSDataSampler' object has no attribute 'groupby'
+  >>> ADD ERROR: 'TSDataSampler' object has no attribute 'groupby'
+  ADD            FAIL          N/A      N/A      N/A        N/A     0.9s
+Traceback (most recent call last):
+  File "E:\CODE\trading\trading_system\pipeline.py", line 231, in _train_model_group
+    """Train a group of models on the same dataset. Reports both IC and IR."""
+            ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\qlib\contrib\model\pytorch_sfm.py", line 373, in fit
+    x_train, y_train = df_train["feature"], df_train["label"]
+                       ~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\qlib\data\dataset\__init__.py", line 621, in __getitem__
+    indices = self._get_indices(*self._get_row_col(idx))
+                                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\qlib\data\dataset\__init__.py", line 594, in _get_row_col
+    raise NotImplementedError(f"This type of input is not supported")
+NotImplementedError: This type of input is not supported
+  >>> SFM ERROR: This type of input is not supported
+  SFM            FAIL          N/A      N/A      N/A        N/A     2.3s
+Traceback (most recent call last):
+  File "E:\CODE\trading\trading_system\pipeline.py", line 231, in _train_model_group
+    """Train a group of models on the same dataset. Reports both IC and IR."""
+            ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\qlib\contrib\model\pytorch_igmtf.py", line 262, in fit
+    x_train, y_train = df_train["feature"], df_train["label"]
+                       ~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\qlib\data\dataset\__init__.py", line 621, in __getitem__
+    indices = self._get_indices(*self._get_row_col(idx))
+                                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Wilson\AppData\Roaming\Python\Python311\site-packages\qlib\data\dataset\__init__.py", line 594, in _get_row_col
+    raise NotImplementedError(f"This type of input is not supported")
+NotImplementedError: This type of input is not supported
+  >>> IGMTF ERROR: This type of input is not supported
+  IGMTF          FAIL          N/A      N/A      N/A        N/A     2.2s
+  >> Ensemble: XGB(1.00)+CatBoost(0.00)+HistGB(0.00) (score=0.107812)
+
+  Model artifact saved: ./model.pkl
+
+  ============================================================
+  Training Complete
+  Best model: XGB  |  Score: 0.1078174398890383
+  Task type: cross_sectional
+  ============================================================
+[129896:MainThread](2026-04-04 19:25:35,440) INFO - qlib.timer - [log.py:127] - Time cost: 0.000s | waiting `async_log` Done

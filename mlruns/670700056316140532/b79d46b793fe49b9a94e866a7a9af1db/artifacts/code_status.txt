@@ -1,0 +1,45 @@
+On branch master
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	.claude/
+	.sisyphus/
+	AGENTS.md
+	QUICK_START.md
+	README.md
+	__pycache__/
+	catboost_info/
+	check_alpha158_quality.py
+	cli/
+	compare_factors.py
+	compare_lgbm.py
+	diagnose_data_quality.py
+	docs/
+	evaluate_factors.py
+	evaluate_factors_v2.py
+	factor_store/
+	findings.md
+	log/
+	mlruns/
+	model.pkl
+	model_store/
+	monitor_rebuild.py
+	nul
+	progress.md
+	pytest.ini
+	qlib_csv_data/
+	raw_stock_data/
+	reports/
+	requirements.txt
+	run_factor_experiments.py
+	run_train.bat
+	run_train.py
+	run_train.sh
+	scripts/
+	signals_output.csv
+	tests/
+	trading_system/
+
+nothing added to commit but untracked files present (use "git add" to track)

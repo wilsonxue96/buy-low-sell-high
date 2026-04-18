@@ -1,0 +1,12 @@
+21:05:35 [INFO] pipeline_train: ============================================================
+Model Training  label=1  gpu=False
+============================================================
+21:05:35 [INFO] pipeline_train:   >> Checking factor cache
+21:05:35 [INFO] pipeline_train:      Latest factor run: run_20260408_163741
+21:05:35 [INFO] pipeline_train:      Factors: 5
+21:05:35 [INFO] pipeline_train:      Market: csi300
+21:05:35 [INFO] pipeline_train:      Created: 2026-04-08T16:37:41.886075
+21:05:35 [INFO] pipeline_train:      Using: Full Alpha158 (158 factors)
+21:05:38 [INFO] pipeline_train:   >> Starting training
+21:05:38 [INFO] pipeline_train:      Objective: regression
+21:05:38 [INFO] pipeline_train:      Preprocess: False

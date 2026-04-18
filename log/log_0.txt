@@ -1,0 +1,1552 @@
+(trading) E:\CODE\trading>python -m cli.train compare --gpu --report
+==================================================
+  Model Comparison
+==================================================
+[32876:MainThread](2026-04-04 16:41:58,063) INFO - qlib.Initialization - [config.py:452] - default_conf: client.
+[32876:MainThread](2026-04-04 16:41:58,067) INFO - qlib.Initialization - [__init__.py:75] - qlib successfully initialized based on client settings.
+[32876:MainThread](2026-04-04 16:41:58,067) INFO - qlib.Initialization - [__init__.py:77] - data_path={'__DEFAULT_FREQ': WindowsPath('C:/Users/Wilson/.qlib/qlib_data/cn_data')}
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 116, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 125, in _main
+    prepare(preparation_data)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 234, in prepare
+    _fixup_main_from_name(data['init_main_from_name'])
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 258, in _fixup_main_from_name
+    main_content = runpy.run_module(mod_name,
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 224, in run_module
+    return _run_module_code(code, init_globals, run_name, mod_spec)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "E:\CODE\trading\cli\train.py", line 20, in <module>
+    from trading_system.pipeline import train
+  File "E:\CODE\trading\trading_system\pipeline.py", line 29, in <module>
+    from .eval_registry import get_eval_for_task
+  File "E:\CODE\trading\trading_system\eval_registry.py", line 13, in <module>
+    from .model_trainer import (
+  File "E:\CODE\trading\trading_system\model_trainer.py", line 46, in <module>
+    from qlib.contrib.model.gbdt import LGBModel
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\qlib\contrib\model\__init__.py", line 28, in <module>
+    from .pytorch_alstm import ALSTM
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\qlib\contrib\model\pytorch_alstm.py", line 15, in <module>
+    import torch
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\__init__.py", line 274, in <module>
+    _load_dll_libraries()
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\__init__.py", line 257, in _load_dll_libraries
+    raise err
+OSError: [WinError 1455] 页面文件太小，无法完成操作。 Error loading "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\lib\cufft64_11.dll" or one of its dependencies.
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 116, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 125, in _main
+    prepare(preparation_data)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 234, in prepare
+    _fixup_main_from_name(data['init_main_from_name'])
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 258, in _fixup_main_from_name
+    main_content = runpy.run_module(mod_name,
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 224, in run_module
+    return _run_module_code(code, init_globals, run_name, mod_spec)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "E:\CODE\trading\cli\train.py", line 20, in <module>
+    from trading_system.pipeline import train
+  File "E:\CODE\trading\trading_system\pipeline.py", line 29, in <module>
+    from .eval_registry import get_eval_for_task
+  File "E:\CODE\trading\trading_system\eval_registry.py", line 13, in <module>
+    from .model_trainer import (
+  File "E:\CODE\trading\trading_system\model_trainer.py", line 46, in <module>
+    from qlib.contrib.model.gbdt import LGBModel
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\qlib\contrib\model\__init__.py", line 28, in <module>
+    from .pytorch_alstm import ALSTM
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\qlib\contrib\model\pytorch_alstm.py", line 15, in <module>
+    import torch
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\__init__.py", line 274, in <module>
+    _load_dll_libraries()
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\__init__.py", line 257, in _load_dll_libraries
+    raise err
+OSError: [WinError 1455] 页面文件太小，无法完成操作。 Error loading "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\lib\cufft64_11.dll" or one of its dependencies.
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 116, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 125, in _main
+    prepare(preparation_data)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 234, in prepare
+    _fixup_main_from_name(data['init_main_from_name'])
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 258, in _fixup_main_from_name
+    main_content = runpy.run_module(mod_name,
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 224, in run_module
+    return _run_module_code(code, init_globals, run_name, mod_spec)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "E:\CODE\trading\cli\train.py", line 20, in <module>
+    from trading_system.pipeline import train
+  File "E:\CODE\trading\trading_system\pipeline.py", line 29, in <module>
+    from .eval_registry import get_eval_for_task
+  File "E:\CODE\trading\trading_system\eval_registry.py", line 13, in <module>
+    from .model_trainer import (
+  File "E:\CODE\trading\trading_system\model_trainer.py", line 46, in <module>
+    from qlib.contrib.model.gbdt import LGBModel
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\qlib\contrib\model\__init__.py", line 28, in <module>
+    from .pytorch_alstm import ALSTM
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\qlib\contrib\model\pytorch_alstm.py", line 15, in <module>
+    import torch
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\__init__.py", line 274, in <module>
+    _load_dll_libraries()
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\__init__.py", line 257, in _load_dll_libraries
+    raise err
+OSError: [WinError 1455] 页面文件太小，无法完成操作。 Error loading "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\lib\cufft64_11.dll" or one of its dependencies.
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 116, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 125, in _main
+    prepare(preparation_data)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 234, in prepare
+    _fixup_main_from_name(data['init_main_from_name'])
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 258, in _fixup_main_from_name
+    main_content = runpy.run_module(mod_name,
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 224, in run_module
+    return _run_module_code(code, init_globals, run_name, mod_spec)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "E:\CODE\trading\cli\train.py", line 20, in <module>
+    from trading_system.pipeline import train
+  File "E:\CODE\trading\trading_system\pipeline.py", line 29, in <module>
+    from .eval_registry import get_eval_for_task
+  File "E:\CODE\trading\trading_system\eval_registry.py", line 13, in <module>
+    from .model_trainer import (
+  File "E:\CODE\trading\trading_system\model_trainer.py", line 46, in <module>
+    from qlib.contrib.model.gbdt import LGBModel
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\qlib\contrib\model\__init__.py", line 28, in <module>
+    from .pytorch_alstm import ALSTM
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\qlib\contrib\model\pytorch_alstm.py", line 15, in <module>
+    import torch
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\__init__.py", line 274, in <module>
+    _load_dll_libraries()
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\__init__.py", line 257, in _load_dll_libraries
+    raise err
+OSError: [WinError 1455] 页面文件太小，无法完成操作。 Error loading "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\lib\cufft64_11.dll" or one of its dependencies.
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 116, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 125, in _main
+    prepare(preparation_data)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 234, in prepare
+    _fixup_main_from_name(data['init_main_from_name'])
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 258, in _fixup_main_from_name
+    main_content = runpy.run_module(mod_name,
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 224, in run_module
+    return _run_module_code(code, init_globals, run_name, mod_spec)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "E:\CODE\trading\cli\train.py", line 20, in <module>
+    from trading_system.pipeline import train
+  File "E:\CODE\trading\trading_system\pipeline.py", line 29, in <module>
+    from .eval_registry import get_eval_for_task
+  File "E:\CODE\trading\trading_system\eval_registry.py", line 13, in <module>
+    from .model_trainer import (
+  File "E:\CODE\trading\trading_system\model_trainer.py", line 46, in <module>
+    from qlib.contrib.model.gbdt import LGBModel
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\qlib\contrib\model\__init__.py", line 28, in <module>
+    from .pytorch_alstm import ALSTM
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\qlib\contrib\model\pytorch_alstm.py", line 15, in <module>
+    import torch
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\__init__.py", line 274, in <module>
+    _load_dll_libraries()
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\__init__.py", line 257, in _load_dll_libraries
+    raise err
+OSError: [WinError 1455] 页面文件太小，无法完成操作。 Error loading "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\lib\cufft64_11.dll" or one of its dependencies.
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 116, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 125, in _main
+    prepare(preparation_data)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 234, in prepare
+    _fixup_main_from_name(data['init_main_from_name'])
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 258, in _fixup_main_from_name
+    main_content = runpy.run_module(mod_name,
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 224, in run_module
+    return _run_module_code(code, init_globals, run_name, mod_spec)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "E:\CODE\trading\cli\train.py", line 20, in <module>
+    from trading_system.pipeline import train
+  File "E:\CODE\trading\trading_system\pipeline.py", line 29, in <module>
+    from .eval_registry import get_eval_for_task
+  File "E:\CODE\trading\trading_system\eval_registry.py", line 13, in <module>
+    from .model_trainer import (
+  File "E:\CODE\trading\trading_system\model_trainer.py", line 46, in <module>
+    from qlib.contrib.model.gbdt import LGBModel
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\qlib\contrib\model\__init__.py", line 28, in <module>
+    from .pytorch_alstm import ALSTM
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\qlib\contrib\model\pytorch_alstm.py", line 15, in <module>
+    import torch
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\__init__.py", line 274, in <module>
+    _load_dll_libraries()
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\__init__.py", line 257, in _load_dll_libraries
+    raise err
+OSError: [WinError 1455] 页面文件太小，无法完成操作。 Error loading "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\lib\cufft64_11.dll" or one of its dependencies.
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 116, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 125, in _main
+    prepare(preparation_data)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 234, in prepare
+    _fixup_main_from_name(data['init_main_from_name'])
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 258, in _fixup_main_from_name
+    main_content = runpy.run_module(mod_name,
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 224, in run_module
+    return _run_module_code(code, init_globals, run_name, mod_spec)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "E:\CODE\trading\cli\train.py", line 20, in <module>
+    from trading_system.pipeline import train
+  File "E:\CODE\trading\trading_system\pipeline.py", line 29, in <module>
+    from .eval_registry import get_eval_for_task
+  File "E:\CODE\trading\trading_system\eval_registry.py", line 13, in <module>
+    from .model_trainer import (
+  File "E:\CODE\trading\trading_system\model_trainer.py", line 46, in <module>
+    from qlib.contrib.model.gbdt import LGBModel
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\qlib\contrib\model\__init__.py", line 28, in <module>
+    from .pytorch_alstm import ALSTM
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\qlib\contrib\model\pytorch_alstm.py", line 15, in <module>
+    import torch
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\__init__.py", line 274, in <module>
+    _load_dll_libraries()
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\__init__.py", line 257, in _load_dll_libraries
+    raise err
+OSError: [WinError 1455] 页面文件太小，无法完成操作。 Error loading "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\lib\cufft64_11.dll" or one of its dependencies.
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 116, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 125, in _main
+    prepare(preparation_data)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 234, in prepare
+    _fixup_main_from_name(data['init_main_from_name'])
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 258, in _fixup_main_from_name
+    main_content = runpy.run_module(mod_name,
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 224, in run_module
+    return _run_module_code(code, init_globals, run_name, mod_spec)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "E:\CODE\trading\cli\train.py", line 20, in <module>
+    from trading_system.pipeline import train
+  File "E:\CODE\trading\trading_system\pipeline.py", line 29, in <module>
+    from .eval_registry import get_eval_for_task
+  File "E:\CODE\trading\trading_system\eval_registry.py", line 13, in <module>
+    from .model_trainer import (
+  File "E:\CODE\trading\trading_system\model_trainer.py", line 46, in <module>
+    from qlib.contrib.model.gbdt import LGBModel
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\qlib\contrib\model\__init__.py", line 28, in <module>
+    from .pytorch_alstm import ALSTM
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\qlib\contrib\model\pytorch_alstm.py", line 15, in <module>
+    import torch
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\__init__.py", line 274, in <module>
+    _load_dll_libraries()
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\__init__.py", line 257, in _load_dll_libraries
+    raise err
+OSError: [WinError 1455] 页面文件太小，无法完成操作。 Error loading "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\lib\cufft64_11.dll" or one of its dependencies.
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 116, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 125, in _main
+    prepare(preparation_data)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 234, in prepare
+    _fixup_main_from_name(data['init_main_from_name'])
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 258, in _fixup_main_from_name
+    main_content = runpy.run_module(mod_name,
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 224, in run_module
+    return _run_module_code(code, init_globals, run_name, mod_spec)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "E:\CODE\trading\cli\train.py", line 20, in <module>
+    from trading_system.pipeline import train
+  File "E:\CODE\trading\trading_system\pipeline.py", line 29, in <module>
+    from .eval_registry import get_eval_for_task
+  File "E:\CODE\trading\trading_system\eval_registry.py", line 13, in <module>
+    from .model_trainer import (
+  File "E:\CODE\trading\trading_system\model_trainer.py", line 46, in <module>
+    from qlib.contrib.model.gbdt import LGBModel
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\qlib\contrib\model\__init__.py", line 28, in <module>
+    from .pytorch_alstm import ALSTM
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\qlib\contrib\model\pytorch_alstm.py", line 15, in <module>
+    import torch
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\__init__.py", line 274, in <module>
+    _load_dll_libraries()
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\__init__.py", line 257, in _load_dll_libraries
+    raise err
+OSError: [WinError 1455] 页面文件太小，无法完成操作。 Error loading "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\lib\cufft64_11.dll" or one of its dependencies.
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 116, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 125, in _main
+    prepare(preparation_data)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 234, in prepare
+    _fixup_main_from_name(data['init_main_from_name'])
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 258, in _fixup_main_from_name
+    main_content = runpy.run_module(mod_name,
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 224, in run_module
+    return _run_module_code(code, init_globals, run_name, mod_spec)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "E:\CODE\trading\cli\train.py", line 20, in <module>
+    from trading_system.pipeline import train
+  File "E:\CODE\trading\trading_system\pipeline.py", line 29, in <module>
+    from .eval_registry import get_eval_for_task
+  File "E:\CODE\trading\trading_system\eval_registry.py", line 13, in <module>
+    from .model_trainer import (
+  File "E:\CODE\trading\trading_system\model_trainer.py", line 46, in <module>
+    from qlib.contrib.model.gbdt import LGBModel
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\qlib\contrib\model\__init__.py", line 28, in <module>
+    from .pytorch_alstm import ALSTM
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\qlib\contrib\model\pytorch_alstm.py", line 15, in <module>
+    import torch
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\__init__.py", line 274, in <module>
+    _load_dll_libraries()
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\__init__.py", line 257, in _load_dll_libraries
+    raise err
+OSError: [WinError 1455] 页面文件太小，无法完成操作。 Error loading "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\lib\cufft64_11.dll" or one of its dependencies.
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 116, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 125, in _main
+    prepare(preparation_data)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 234, in prepare
+    _fixup_main_from_name(data['init_main_from_name'])
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 258, in _fixup_main_from_name
+    main_content = runpy.run_module(mod_name,
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 224, in run_module
+    return _run_module_code(code, init_globals, run_name, mod_spec)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "E:\CODE\trading\cli\train.py", line 20, in <module>
+    from trading_system.pipeline import train
+  File "E:\CODE\trading\trading_system\pipeline.py", line 29, in <module>
+    from .eval_registry import get_eval_for_task
+  File "E:\CODE\trading\trading_system\eval_registry.py", line 13, in <module>
+    from .model_trainer import (
+  File "E:\CODE\trading\trading_system\model_trainer.py", line 46, in <module>
+    from qlib.contrib.model.gbdt import LGBModel
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\qlib\contrib\model\__init__.py", line 28, in <module>
+    from .pytorch_alstm import ALSTM
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\qlib\contrib\model\pytorch_alstm.py", line 15, in <module>
+    import torch
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\__init__.py", line 274, in <module>
+    _load_dll_libraries()
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\__init__.py", line 257, in _load_dll_libraries
+    raise err
+OSError: [WinError 1455] 页面文件太小，无法完成操作。 Error loading "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\lib\cufft64_11.dll" or one of its dependencies.
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 116, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 125, in _main
+    prepare(preparation_data)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 234, in prepare
+    _fixup_main_from_name(data['init_main_from_name'])
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 258, in _fixup_main_from_name
+    main_content = runpy.run_module(mod_name,
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 224, in run_module
+    return _run_module_code(code, init_globals, run_name, mod_spec)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "E:\CODE\trading\cli\train.py", line 20, in <module>
+    from trading_system.pipeline import train
+  File "E:\CODE\trading\trading_system\pipeline.py", line 29, in <module>
+    from .eval_registry import get_eval_for_task
+  File "E:\CODE\trading\trading_system\eval_registry.py", line 13, in <module>
+    from .model_trainer import (
+  File "E:\CODE\trading\trading_system\model_trainer.py", line 46, in <module>
+    from qlib.contrib.model.gbdt import LGBModel
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\qlib\contrib\model\__init__.py", line 28, in <module>
+    from .pytorch_alstm import ALSTM
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\qlib\contrib\model\pytorch_alstm.py", line 15, in <module>
+    import torch
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\__init__.py", line 274, in <module>
+    _load_dll_libraries()
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\__init__.py", line 257, in _load_dll_libraries
+    raise err
+OSError: [WinError 1455] 页面文件太小，无法完成操作。 Error loading "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\lib\cufft64_11.dll" or one of its dependencies.
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 116, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 125, in _main
+    prepare(preparation_data)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 234, in prepare
+    _fixup_main_from_name(data['init_main_from_name'])
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 258, in _fixup_main_from_name
+    main_content = runpy.run_module(mod_name,
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 224, in run_module
+    return _run_module_code(code, init_globals, run_name, mod_spec)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "E:\CODE\trading\cli\train.py", line 20, in <module>
+    from trading_system.pipeline import train
+  File "E:\CODE\trading\trading_system\pipeline.py", line 29, in <module>
+    from .eval_registry import get_eval_for_task
+  File "E:\CODE\trading\trading_system\eval_registry.py", line 13, in <module>
+    from .model_trainer import (
+  File "E:\CODE\trading\trading_system\model_trainer.py", line 46, in <module>
+    from qlib.contrib.model.gbdt import LGBModel
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\qlib\contrib\model\__init__.py", line 28, in <module>
+    from .pytorch_alstm import ALSTM
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\qlib\contrib\model\pytorch_alstm.py", line 15, in <module>
+    import torch
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\__init__.py", line 274, in <module>
+    _load_dll_libraries()
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\__init__.py", line 257, in _load_dll_libraries
+    raise err
+OSError: [WinError 1455] 页面文件太小，无法完成操作。 Error loading "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\lib\cufft64_11.dll" or one of its dependencies.
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 116, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 125, in _main
+    prepare(preparation_data)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 234, in prepare
+    _fixup_main_from_name(data['init_main_from_name'])
+  File "C:\Users\Wilson\.conda\envs\trading\lib\multiprocessing\spawn.py", line 258, in _fixup_main_from_name
+    main_content = runpy.run_module(mod_name,
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 224, in run_module
+    return _run_module_code(code, init_globals, run_name, mod_spec)
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "C:\Users\Wilson\.conda\envs\trading\lib\runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "E:\CODE\trading\cli\train.py", line 20, in <module>
+    from trading_system.pipeline import train
+  File "E:\CODE\trading\trading_system\pipeline.py", line 29, in <module>
+    from .eval_registry import get_eval_for_task
+  File "E:\CODE\trading\trading_system\eval_registry.py", line 13, in <module>
+    from .model_trainer import (
+  File "E:\CODE\trading\trading_system\model_trainer.py", line 46, in <module>
+    from qlib.contrib.model.gbdt import LGBModel
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\qlib\contrib\model\__init__.py", line 28, in <module>
+    from .pytorch_alstm import ALSTM
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\qlib\contrib\model\pytorch_alstm.py", line 15, in <module>
+    import torch
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\__init__.py", line 274, in <module>
+    _load_dll_libraries()
+  File "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\__init__.py", line 257, in _load_dll_libraries
+    raise err
+OSError: [WinError 1455] 页面文件太小，无法完成操作。 Error loading "C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\lib\cufft64_11.dll" or one of its dependencies.
+[32876:MainThread](2026-04-04 16:42:27,064) INFO - qlib.timer - [log.py:127] - Time cost: 28.995s | Loading data Done
+[32876:MainThread](2026-04-04 16:42:27,152) INFO - qlib.timer - [log.py:127] - Time cost: 0.087s | DropnaLabel Done
+[32876:MainThread](2026-04-04 16:42:27,153) INFO - qlib.timer - [log.py:127] - Time cost: 0.088s | fit & process data Done
+[32876:MainThread](2026-04-04 16:42:27,153) INFO - qlib.timer - [log.py:127] - Time cost: 29.084s | Init data Done
+  Train data: 447,805 samples x 158 features
+[2026-04-04 16:42:27] [INFO] CUDA GPU detected: NVIDIA GeForce RTX 4060
+[2026-04-04 16:42:27] [INFO] Initializing GPU-accelerated model pool (20 models)...
+[2026-04-04 16:42:27] [INFO]   Detected feature dimension: 158
+[32876:MainThread](2026-04-04 16:42:27,441) INFO - qlib.DEnsembleModel - [double_ensemble.py:57] - Double Ensemble Model...
+[32876:MainThread](2026-04-04 16:42:27,441) INFO - qlib.DNNModelPytorch - [pytorch_nn.py:82] - DNN pytorch version...
+[32876:MainThread](2026-04-04 16:42:27,442) INFO - qlib.DNNModelPytorch - [pytorch_nn.py:104] - DNN parameters setting:
+lr : 0.001
+max_steps : 200
+batch_size : 800
+early_stop_rounds : 20
+eval_steps : 20
+optimizer : gd
+loss_type : mse
+seed : 42
+device : cuda:0
+use_GPU : True
+weight_decay : 0.0
+enable data parall : False
+pt_model_uri: qlib.contrib.model.pytorch_nn.Net
+pt_model_kwargs: {'input_dim': 158, 'layers': (256, 128)}
+[32876:MainThread](2026-04-04 16:42:27,445) INFO - qlib.DNNModelPytorch - [pytorch_nn.py:138] - model:
+Net(
+  (dnn_layers): ModuleList(
+    (0): Dropout(p=0.05, inplace=False)
+    (1): Sequential(
+      (0): Linear(in_features=158, out_features=256, bias=True)
+      (1): BatchNorm1d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): LeakyReLU(negative_slope=0.1)
+    )
+    (2): Sequential(
+      (0): Linear(in_features=256, out_features=128, bias=True)
+      (1): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): LeakyReLU(negative_slope=0.1)
+    )
+    (3): Dropout(p=0.05, inplace=False)
+    (4): Linear(in_features=128, out_features=1, bias=True)
+  )
+)
+[32876:MainThread](2026-04-04 16:42:27,445) INFO - qlib.DNNModelPytorch - [pytorch_nn.py:139] - model size: 0.0710 MB
+C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\optim\lr_scheduler.py:62: UserWarning: The verbose parameter is deprecated. Please use get_last_lr() to access the learning rate.
+  warnings.warn(
+[32876:MainThread](2026-04-04 16:42:28,277) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:63] - ALSTM pytorch version...
+[32876:MainThread](2026-04-04 16:42:28,278) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:81] - ALSTM parameters setting:
+d_feat : 158
+hidden_size : 64
+num_layers : 2
+dropout : 0.0
+n_epochs : 200
+lr : 0.001
+metric :
+batch_size : 800
+early_stop : 20
+optimizer : adam
+loss_type : mse
+device : cuda:0
+n_jobs : 4
+use_GPU : True
+seed : 42
+[32876:MainThread](2026-04-04 16:42:28,294) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:126] - model:
+ALSTMModel(
+  (net): Sequential(
+    (fc_in): Linear(in_features=158, out_features=64, bias=True)
+    (act): Tanh()
+  )
+  (rnn): GRU(64, 64, num_layers=2, batch_first=True)
+  (fc_out): Linear(in_features=128, out_features=1, bias=True)
+  (att_net): Sequential(
+    (att_fc_in): Linear(in_features=64, out_features=32, bias=True)
+    (att_dropout): Dropout(p=0.0, inplace=False)
+    (att_act): Tanh()
+    (att_fc_out): Linear(in_features=32, out_features=1, bias=False)
+    (att_softmax): Softmax(dim=1)
+  )
+)
+[32876:MainThread](2026-04-04 16:42:28,295) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:127] - model size: 0.0594 MB
+[32876:MainThread](2026-04-04 16:42:28,304) INFO - qlib.LSTM - [pytorch_lstm_ts.py:60] - LSTM pytorch version...
+[32876:MainThread](2026-04-04 16:42:28,304) INFO - qlib.LSTM - [pytorch_lstm_ts.py:78] - LSTM parameters setting:
+d_feat : 158
+hidden_size : 64
+num_layers : 2
+dropout : 0.0
+n_epochs : 200
+lr : 0.001
+metric :
+batch_size : 800
+early_stop : 20
+optimizer : adam
+loss_type : mse
+device : cuda:0
+n_jobs : 4
+use_GPU : True
+seed : 42
+[32876:MainThread](2026-04-04 16:42:28,308) INFO - qlib.GRU - [pytorch_gru_ts.py:61] - GRU pytorch version...
+[32876:MainThread](2026-04-04 16:42:28,309) INFO - qlib.GRU - [pytorch_gru_ts.py:79] - GRU parameters setting:
+d_feat : 158
+hidden_size : 64
+num_layers : 2
+dropout : 0.0
+n_epochs : 200
+lr : 0.001
+metric :
+batch_size : 800
+early_stop : 20
+optimizer : adam
+loss_type : mse
+device : cuda:0
+n_jobs : 4
+use_GPU : True
+seed : 42
+[32876:MainThread](2026-04-04 16:42:28,311) INFO - qlib.GRU - [pytorch_gru_ts.py:124] - model:
+GRUModel(
+  (rnn): GRU(158, 64, num_layers=2, batch_first=True)
+  (fc_out): Linear(in_features=64, out_features=1, bias=True)
+)
+[32876:MainThread](2026-04-04 16:42:28,311) INFO - qlib.GRU - [pytorch_gru_ts.py:125] - model size: 0.0649 MB
+[32876:MainThread](2026-04-04 16:42:28,312) INFO - qlib.TCN - [pytorch_tcn.py:63] - TCN pytorch version...
+[32876:MainThread](2026-04-04 16:42:28,313) INFO - qlib.TCN - [pytorch_tcn.py:81] - TCN parameters setting:
+d_feat : 158
+n_chans : 128
+kernel_size : 5
+num_layers : 5
+dropout : 0.5
+n_epochs : 200
+lr : 0.0001
+metric :
+batch_size : 800
+early_stop : 20
+optimizer : adam
+loss_type : mse
+visible_GPU : 0
+use_GPU : True
+seed : 42
+C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\nn\utils\weight_norm.py:143: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+[32876:MainThread](2026-04-04 16:42:28,334) INFO - qlib.TCN - [pytorch_tcn.py:127] - model:
+TCNModel(
+  (tcn): TemporalConvNet(
+    (network): Sequential(
+      (0): TemporalBlock(
+        (conv1): Conv1d(158, 128, kernel_size=(5,), stride=(1,), padding=(4,))
+        (chomp1): Chomp1d()
+        (relu1): ReLU()
+        (dropout1): Dropout(p=0.5, inplace=False)
+        (conv2): Conv1d(128, 128, kernel_size=(5,), stride=(1,), padding=(4,))
+        (chomp2): Chomp1d()
+        (relu2): ReLU()
+        (dropout2): Dropout(p=0.5, inplace=False)
+        (net): Sequential(
+          (0): Conv1d(158, 128, kernel_size=(5,), stride=(1,), padding=(4,))
+          (1): Chomp1d()
+          (2): ReLU()
+          (3): Dropout(p=0.5, inplace=False)
+          (4): Conv1d(128, 128, kernel_size=(5,), stride=(1,), padding=(4,))
+          (5): Chomp1d()
+          (6): ReLU()
+          (7): Dropout(p=0.5, inplace=False)
+        )
+        (downsample): Conv1d(158, 128, kernel_size=(1,), stride=(1,))
+        (relu): ReLU()
+      )
+      (1): TemporalBlock(
+        (conv1): Conv1d(128, 128, kernel_size=(5,), stride=(1,), padding=(8,), dilation=(2,))
+        (chomp1): Chomp1d()
+        (relu1): ReLU()
+        (dropout1): Dropout(p=0.5, inplace=False)
+        (conv2): Conv1d(128, 128, kernel_size=(5,), stride=(1,), padding=(8,), dilation=(2,))
+        (chomp2): Chomp1d()
+        (relu2): ReLU()
+        (dropout2): Dropout(p=0.5, inplace=False)
+        (net): Sequential(
+          (0): Conv1d(128, 128, kernel_size=(5,), stride=(1,), padding=(8,), dilation=(2,))
+          (1): Chomp1d()
+          (2): ReLU()
+          (3): Dropout(p=0.5, inplace=False)
+          (4): Conv1d(128, 128, kernel_size=(5,), stride=(1,), padding=(8,), dilation=(2,))
+          (5): Chomp1d()
+          (6): ReLU()
+          (7): Dropout(p=0.5, inplace=False)
+        )
+        (relu): ReLU()
+      )
+      (2): TemporalBlock(
+        (conv1): Conv1d(128, 128, kernel_size=(5,), stride=(1,), padding=(16,), dilation=(4,))
+        (chomp1): Chomp1d()
+        (relu1): ReLU()
+        (dropout1): Dropout(p=0.5, inplace=False)
+        (conv2): Conv1d(128, 128, kernel_size=(5,), stride=(1,), padding=(16,), dilation=(4,))
+        (chomp2): Chomp1d()
+        (relu2): ReLU()
+        (dropout2): Dropout(p=0.5, inplace=False)
+        (net): Sequential(
+          (0): Conv1d(128, 128, kernel_size=(5,), stride=(1,), padding=(16,), dilation=(4,))
+          (1): Chomp1d()
+          (2): ReLU()
+          (3): Dropout(p=0.5, inplace=False)
+          (4): Conv1d(128, 128, kernel_size=(5,), stride=(1,), padding=(16,), dilation=(4,))
+          (5): Chomp1d()
+          (6): ReLU()
+          (7): Dropout(p=0.5, inplace=False)
+        )
+        (relu): ReLU()
+      )
+      (3): TemporalBlock(
+        (conv1): Conv1d(128, 128, kernel_size=(5,), stride=(1,), padding=(32,), dilation=(8,))
+        (chomp1): Chomp1d()
+        (relu1): ReLU()
+        (dropout1): Dropout(p=0.5, inplace=False)
+        (conv2): Conv1d(128, 128, kernel_size=(5,), stride=(1,), padding=(32,), dilation=(8,))
+        (chomp2): Chomp1d()
+        (relu2): ReLU()
+        (dropout2): Dropout(p=0.5, inplace=False)
+        (net): Sequential(
+          (0): Conv1d(128, 128, kernel_size=(5,), stride=(1,), padding=(32,), dilation=(8,))
+          (1): Chomp1d()
+          (2): ReLU()
+          (3): Dropout(p=0.5, inplace=False)
+          (4): Conv1d(128, 128, kernel_size=(5,), stride=(1,), padding=(32,), dilation=(8,))
+          (5): Chomp1d()
+          (6): ReLU()
+          (7): Dropout(p=0.5, inplace=False)
+        )
+        (relu): ReLU()
+      )
+      (4): TemporalBlock(
+        (conv1): Conv1d(128, 128, kernel_size=(5,), stride=(1,), padding=(64,), dilation=(16,))
+        (chomp1): Chomp1d()
+        (relu1): ReLU()
+        (dropout1): Dropout(p=0.5, inplace=False)
+        (conv2): Conv1d(128, 128, kernel_size=(5,), stride=(1,), padding=(64,), dilation=(16,))
+        (chomp2): Chomp1d()
+        (relu2): ReLU()
+        (dropout2): Dropout(p=0.5, inplace=False)
+        (net): Sequential(
+          (0): Conv1d(128, 128, kernel_size=(5,), stride=(1,), padding=(64,), dilation=(16,))
+          (1): Chomp1d()
+          (2): ReLU()
+          (3): Dropout(p=0.5, inplace=False)
+          (4): Conv1d(128, 128, kernel_size=(5,), stride=(1,), padding=(64,), dilation=(16,))
+          (5): Chomp1d()
+          (6): ReLU()
+          (7): Dropout(p=0.5, inplace=False)
+        )
+        (relu): ReLU()
+      )
+    )
+  )
+  (linear): Linear(in_features=128, out_features=1, bias=True)
+)
+[32876:MainThread](2026-04-04 16:42:28,335) INFO - qlib.TCN - [pytorch_tcn.py:128] - model size: 0.8215 MB
+[32876:MainThread](2026-04-04 16:42:28,339) INFO - qlib.TransformerModel - [pytorch_transformer.py:63] - Naive Transformer:
+batch_size : 2048
+device : cuda:0
+C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\nn\modules\transformer.py:385: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.self_attn.batch_first was not True(use batch_first for better inference performance)
+  warnings.warn(
+[32876:MainThread](2026-04-04 16:42:28,351) INFO - qlib.TransformerModel - [pytorch_localformer.py:64] - Naive Transformer:
+batch_size : 2048
+device : cuda:0
+[32876:MainThread](2026-04-04 16:42:28,359) INFO - qlib.GATs - [pytorch_gats.py:63] - GATs pytorch version...
+[32876:MainThread](2026-04-04 16:42:28,360) INFO - qlib.GATs - [pytorch_gats.py:81] - GATs parameters setting:
+d_feat : 158
+hidden_size : 64
+num_layers : 2
+dropout : 0.0
+n_epochs : 200
+lr : 0.001
+metric :
+early_stop : 20
+optimizer : adam
+loss_type : mse
+base_model : GRU
+model_path : None
+device : cuda:0
+use_GPU : True
+seed : 42
+[32876:MainThread](2026-04-04 16:42:28,362) INFO - qlib.GATs - [pytorch_gats.py:127] - model:
+GATModel(
+  (rnn): GRU(158, 64, num_layers=2, batch_first=True)
+  (transformation): Linear(in_features=64, out_features=64, bias=True)
+  (fc): Linear(in_features=64, out_features=64, bias=True)
+  (fc_out): Linear(in_features=64, out_features=1, bias=True)
+  (leaky_relu): LeakyReLU(negative_slope=0.01)
+  (softmax): Softmax(dim=1)
+)
+[32876:MainThread](2026-04-04 16:42:28,362) INFO - qlib.GATs - [pytorch_gats.py:128] - model size: 0.0729 MB
+[32876:MainThread](2026-04-04 16:42:28,366) INFO - qlib.ADARNN - [pytorch_adarnn.py:63] - ADARNN pytorch version...
+[32876:MainThread](2026-04-04 16:42:28,366) INFO - qlib.ADARNN - [pytorch_adarnn.py:87] - ADARNN parameters setting:
+d_feat : 158
+hidden_size : 64
+num_layers : 2
+dropout : 0.0
+n_epochs : 200
+lr : 0.001
+metric : mse
+batch_size : 800
+early_stop : 20
+optimizer : adam
+loss_type : mse
+visible_GPU : 0
+use_GPU : True
+seed : 42
+[32876:MainThread](2026-04-04 16:42:28,373) INFO - qlib.ADARNN - [pytorch_adarnn.py:136] - model:
+AdaRNN(
+  (features): Sequential(
+    (0): GRU(158, 64, batch_first=True)
+    (1): GRU(64, 64, batch_first=True)
+  )
+  (fc_out): Linear(in_features=64, out_features=1, bias=True)
+  (gate): ModuleList(
+    (0-1): 2 x Linear(in_features=7680, out_features=60, bias=True)
+  )
+  (bn_lst): ModuleList(
+    (0-1): 2 x BatchNorm1d(60, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+  )
+  (softmax): Softmax(dim=0)
+)
+[32876:MainThread](2026-04-04 16:42:28,374) INFO - qlib.ADARNN - [pytorch_adarnn.py:137] - model size: 0.9441 MB
+[32876:MainThread](2026-04-04 16:42:28,379) INFO - qlib.ADD - [pytorch_add.py:70] - ADD pytorch version...
+[32876:MainThread](2026-04-04 16:42:28,380) INFO - qlib.ADD - [pytorch_add.py:93] - ADD parameters setting:
+d_feat : 158
+hidden_size : 64
+num_layers : 2
+dropout : 0.0
+dec_dropout : 0.0
+n_epochs : 200
+lr : 0.001
+metric : mse
+batch_size : 800
+early_stop : 20
+optimizer : adam
+base_model : GRU
+model_path : None
+gamma : 0.1
+gamma_clip : 0.4
+mu : 0.05
+device : cuda:0
+use_GPU : True
+seed : 42
+[32876:MainThread](2026-04-04 16:42:28,383) INFO - qlib.ADD - [pytorch_add.py:150] - model:
+ADDModel(
+  (enc_excess): GRU(158, 64, num_layers=2, batch_first=True)
+  (enc_market): GRU(158, 64, num_layers=2, batch_first=True)
+  (dec): Decoder(
+    (rnn): GRU(158, 128, num_layers=2, batch_first=True)
+    (fc): Linear(in_features=128, out_features=158, bias=True)
+  )
+  (pred_excess): Sequential(
+    (0): Linear(in_features=128, out_features=128, bias=True)
+    (1): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (2): Tanh()
+    (3): Linear(in_features=128, out_features=1, bias=True)
+  )
+  (adv_excess): Sequential(
+    (0): Linear(in_features=128, out_features=128, bias=True)
+    (1): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (2): Tanh()
+    (3): Linear(in_features=128, out_features=1, bias=True)
+  )
+  (adv_market): Sequential(
+    (0): Linear(in_features=128, out_features=128, bias=True)
+    (1): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (2): Tanh()
+    (3): Linear(in_features=128, out_features=3, bias=True)
+  )
+  (pred_market): Sequential(
+    (0): Linear(in_features=128, out_features=128, bias=True)
+    (1): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (2): Tanh()
+    (3): Linear(in_features=128, out_features=3, bias=True)
+  )
+  (before_adv_market): RevGrad()
+  (before_adv_excess): RevGrad()
+)
+[32876:MainThread](2026-04-04 16:42:28,384) INFO - qlib.ADD - [pytorch_add.py:151] - model size: 0.4140 MB
+[32876:MainThread](2026-04-04 16:42:28,390) INFO - qlib.SFM - [pytorch_sfm.py:219] - SFM pytorch version...
+[32876:MainThread](2026-04-04 16:42:28,391) INFO - qlib.SFM - [pytorch_sfm.py:239] - SFM parameters setting:
+d_feat : 158
+hidden_size : 64
+output_size : 1
+frequency_dimension : 10
+dropout_W: 0.0
+dropout_U: 0.0
+n_epochs : 200
+lr : 0.001
+metric :
+batch_size : 800
+early_stop : 20
+eval_steps : 5
+optimizer : gd
+loss_type : mse
+device : cuda:0
+use_GPU : True
+seed : 42
+[32876:MainThread](2026-04-04 16:42:28,396) INFO - qlib.SFM - [pytorch_sfm.py:291] - model:
+SFM_Model(
+  (activation): Tanh()
+  (inner_activation): Hardsigmoid()
+  (fc_out): Linear(in_features=1, out_features=1, bias=True)
+)
+[32876:MainThread](2026-04-04 16:42:28,397) INFO - qlib.SFM - [pytorch_sfm.py:292] - model size: 0.0567 MB
+[32876:MainThread](2026-04-04 16:42:28,399) INFO - qlib.TabNet - [pytorch_tabnet.py:78] - TabNet:
+batch_size : 2048
+virtual bs : 128
+device : cuda:0
+pretrain: False
+[32876:MainThread](2026-04-04 16:42:28,429) INFO - qlib.TabNet - [pytorch_tabnet.py:91] - model:
+TabNet(
+  (shared): ModuleList(
+    (0): Linear(in_features=158, out_features=256, bias=True)
+    (1): Linear(in_features=128, out_features=256, bias=True)
+  )
+  (first_step): FeatureTransformer(
+    (shared): ModuleList(
+      (0): GLU(
+        (fc): Linear(in_features=158, out_features=256, bias=True)
+        (bn): GBN(
+          (bn): BatchNorm1d(256, eps=1e-05, momentum=0.01, affine=True, track_running_stats=True)
+        )
+      )
+      (1): GLU(
+        (fc): Linear(in_features=128, out_features=256, bias=True)
+        (bn): GBN(
+          (bn): BatchNorm1d(256, eps=1e-05, momentum=0.01, affine=True, track_running_stats=True)
+        )
+      )
+    )
+    (independ): ModuleList(
+      (0-1): 2 x GLU(
+        (fc): Linear(in_features=128, out_features=256, bias=True)
+        (bn): GBN(
+          (bn): BatchNorm1d(256, eps=1e-05, momentum=0.01, affine=True, track_running_stats=True)
+        )
+      )
+    )
+  )
+  (steps): ModuleList(
+    (0-3): 4 x DecisionStep(
+      (atten_tran): AttentionTransformer(
+        (fc): Linear(in_features=64, out_features=158, bias=True)
+        (bn): GBN(
+          (bn): BatchNorm1d(158, eps=1e-05, momentum=0.01, affine=True, track_running_stats=True)
+        )
+      )
+      (fea_tran): FeatureTransformer(
+        (shared): ModuleList(
+          (0): GLU(
+            (fc): Linear(in_features=158, out_features=256, bias=True)
+            (bn): GBN(
+              (bn): BatchNorm1d(256, eps=1e-05, momentum=0.01, affine=True, track_running_stats=True)
+            )
+          )
+          (1): GLU(
+            (fc): Linear(in_features=128, out_features=256, bias=True)
+            (bn): GBN(
+              (bn): BatchNorm1d(256, eps=1e-05, momentum=0.01, affine=True, track_running_stats=True)
+            )
+          )
+        )
+        (independ): ModuleList(
+          (0-1): 2 x GLU(
+            (fc): Linear(in_features=128, out_features=256, bias=True)
+            (bn): GBN(
+              (bn): BatchNorm1d(256, eps=1e-05, momentum=0.01, affine=True, track_running_stats=True)
+            )
+          )
+        )
+      )
+    )
+  )
+  (fc): Linear(in_features=64, out_features=64, bias=True)
+  (bn): BatchNorm1d(158, eps=1e-05, momentum=0.01, affine=True, track_running_stats=True)
+)
+TabNet_Decoder(
+  (shared): ModuleList(
+    (0): Linear(in_features=64, out_features=316, bias=True)
+    (1): Linear(in_features=158, out_features=316, bias=True)
+  )
+  (steps): ModuleList(
+    (0-4): 5 x DecoderStep(
+      (fea_tran): FeatureTransformer(
+        (shared): ModuleList(
+          (0): GLU(
+            (fc): Linear(in_features=64, out_features=316, bias=True)
+            (bn): GBN(
+              (bn): BatchNorm1d(316, eps=1e-05, momentum=0.01, affine=True, track_running_stats=True)
+            )
+          )
+          (1): GLU(
+            (fc): Linear(in_features=158, out_features=316, bias=True)
+            (bn): GBN(
+              (bn): BatchNorm1d(316, eps=1e-05, momentum=0.01, affine=True, track_running_stats=True)
+            )
+          )
+        )
+        (independ): ModuleList(
+          (0-1): 2 x GLU(
+            (fc): Linear(in_features=158, out_features=316, bias=True)
+            (bn): GBN(
+              (bn): BatchNorm1d(316, eps=1e-05, momentum=0.01, affine=True, track_running_stats=True)
+            )
+          )
+        )
+      )
+      (fc): Linear(in_features=158, out_features=158, bias=True)
+    )
+  )
+)
+[32876:MainThread](2026-04-04 16:42:28,430) INFO - qlib.TabNet - [pytorch_tabnet.py:92] - model size: 1.1182 MB
+[32876:MainThread](2026-04-04 16:42:28,432) INFO - qlib.IGMTF - [pytorch_igmtf.py:62] - IMGTF pytorch version...
+[32876:MainThread](2026-04-04 16:42:28,432) INFO - qlib.IGMTF - [pytorch_igmtf.py:80] - IGMTF parameters setting:
+d_feat : 158
+hidden_size : 64
+num_layers : 2
+dropout : 0.0
+n_epochs : 200
+lr : 0.001
+metric :
+early_stop : 20
+optimizer : adam
+loss_type : mse
+base_model : GRU
+model_path : None
+visible_GPU : 0
+use_GPU : True
+seed : 42
+[32876:MainThread](2026-04-04 16:42:28,434) INFO - qlib.IGMTF - [pytorch_igmtf.py:126] - model:
+IGMTFModel(
+  (rnn): GRU(158, 64, num_layers=2, batch_first=True)
+  (lins): Sequential(
+    (linear0): Linear(in_features=64, out_features=64, bias=True)
+    (leakyrelu0): LeakyReLU(negative_slope=0.01)
+    (linear1): Linear(in_features=64, out_features=64, bias=True)
+    (leakyrelu1): LeakyReLU(negative_slope=0.01)
+  )
+  (fc_output): Linear(in_features=128, out_features=128, bias=True)
+  (project1): Linear(in_features=64, out_features=64, bias=False)
+  (project2): Linear(in_features=64, out_features=64, bias=False)
+  (fc_out_pred): Linear(in_features=128, out_features=1, bias=True)
+  (leaky_relu): LeakyReLU(negative_slope=0.01)
+)
+[32876:MainThread](2026-04-04 16:42:28,434) INFO - qlib.IGMTF - [pytorch_igmtf.py:127] - model size: 0.0964 MB
+[2026-04-04 16:42:28] [INFO] Model pool initialized with 19/20 models: ['LGBM', 'XGB', 'CatBoost', 'HistGB', 'DoubleEnsemble', 'Linear', 'MLP', 'ALSTM', 'LSTM', 'GRU', 'TCN', 'Transformer', 'Localformer', 'GATs', 'AdaRNN', 'ADD', 'SFM', 'TabNet', 'IGMTF']
+
+  ============================================================
+  Alpha158: 8 models | eval=rank_ic_ir_eval
+  ============================================================
+  Model          Status         IC    IC IR   RankIC  RankIC IR     Time
+  ------------------------------------------------------------------------
+Training until validation scores don't improve for 50 rounds
+[20]    train's l2: 0.000611475 valid's l2: 0.000675895
+[40]    train's l2: 0.000604384 valid's l2: 0.000677048
+Early stopping, best iteration is:
+[3]     train's l2: 0.000621997 valid's l2: 0.000674515
+C:\Users\Wilson\.conda\envs\trading\lib\site-packages\mlflow\tracking\_tracking_service\utils.py:184: FutureWarning: The filesystem tracking backend (e.g., './mlruns') is deprecated as of February 2026. Consider transitioning to a database backend (e.g., 'sqlite:///mlflow.db') to take advantage of the latest MLflow features. See https://mlflow.org/docs/latest/self-hosting/migrate-from-file-store for migration guidance.
+  return FileStore(store_uri, store_uri)
+[32876:MainThread](2026-04-04 16:42:32,275) INFO - qlib.workflow - [exp.py:258] - Experiment 670700056316140532 starts running ...
+[32876:MainThread](2026-04-04 16:42:32,396) INFO - qlib.workflow - [recorder.py:345] - Recorder 79071611066841ac8dbd19eb6a73b4d7 starts running under Experiment 670700056316140532 ...
+warning: Not a git repository. Use --no-index to compare two paths outside a working tree
+usage: git diff --no-index [<options>] <path> <path>
+
+Diff output format options
+    -p, --patch           generate patch
+    -s, --no-patch        suppress diff output
+    -u                    generate patch
+    -U, --unified[=<n>]   generate diffs with <n> lines context
+    -W, --[no-]function-context
+                          generate diffs with <n> lines context
+    --raw                 generate the diff in raw format
+    --patch-with-raw      synonym for '-p --raw'
+    --patch-with-stat     synonym for '-p --stat'
+    --numstat             machine friendly --stat
+    --shortstat           output only the last line of --stat
+    -X, --dirstat[=<param1,param2>...]
+                          output the distribution of relative amount of changes for each sub-directory
+    --cumulative          synonym for --dirstat=cumulative
+    --dirstat-by-file[=<param1,param2>...]
+                          synonym for --dirstat=files,param1,param2...
+    --check               warn if changes introduce conflict markers or whitespace errors
+    --summary             condensed summary such as creations, renames and mode changes
+    --name-only           show only names of changed files
+    --name-status         show only names and status of changed files
+    --stat[=<width>[,<name-width>[,<count>]]]
+                          generate diffstat
+    --stat-width <width>  generate diffstat with a given width
+    --stat-name-width <width>
+                          generate diffstat with a given name width
+    --stat-graph-width <width>
+                          generate diffstat with a given graph width
+    --stat-count <count>  generate diffstat with limited lines
+    --[no-]compact-summary
+                          generate compact summary in diffstat
+    --binary              output a binary diff that can be applied
+    --[no-]full-index     show full pre- and post-image object names on the "index" lines
+    --[no-]color[=<when>] show colored diff
+    --ws-error-highlight <kind>
+                          highlight whitespace errors in the 'context', 'old' or 'new' lines in the diff
+    -z                    do not munge pathnames and use NULs as output field terminators in --raw or --numstat
+    --[no-]abbrev[=<n>]   use <n> digits to display object names
+    --src-prefix <prefix> show the given source prefix instead of "a/"
+    --dst-prefix <prefix> show the given destination prefix instead of "b/"
+    --line-prefix <prefix>
+                          prepend an additional prefix to every line of output
+    --no-prefix           do not show any source or destination prefix
+    --default-prefix      use default prefixes a/ and b/
+    --inter-hunk-context <n>
+                          show context between diff hunks up to the specified number of lines
+    --output-indicator-new <char>
+                          specify the character to indicate a new line instead of '+'
+    --output-indicator-old <char>
+                          specify the character to indicate an old line instead of '-'
+    --output-indicator-context <char>
+                          specify the character to indicate a context instead of ' '
+
+Diff rename options
+    -B, --break-rewrites[=<n>[/<m>]]
+                          break complete rewrite changes into pairs of delete and create
+    -M, --find-renames[=<n>]
+                          detect renames
+    -D, --irreversible-delete
+                          omit the preimage for deletes
+    -C, --find-copies[=<n>]
+                          detect copies
+    --[no-]find-copies-harder
+                          use unmodified files as source to find copies
+    --no-renames          disable rename detection
+    --[no-]rename-empty   use empty blobs as rename source
+    --[no-]follow         continue listing the history of a file beyond renames
+    -l <n>                prevent rename/copy detection if the number of rename/copy targets exceeds given limit
+
+Diff algorithm options
+    --minimal             produce the smallest possible diff
+    -w, --ignore-all-space
+                          ignore whitespace when comparing lines
+    -b, --ignore-space-change
+                          ignore changes in amount of whitespace
+    --ignore-space-at-eol ignore changes in whitespace at EOL
+    --ignore-cr-at-eol    ignore carrier-return at the end of line
+    --ignore-blank-lines  ignore changes whose lines are all blank
+    -I, --[no-]ignore-matching-lines <regex>
+                          ignore changes whose all lines match <regex>
+    --[no-]indent-heuristic
+                          heuristic to shift diff hunk boundaries for easy reading
+    --patience            generate diff using the "patience diff" algorithm
+    --histogram           generate diff using the "histogram diff" algorithm
+    --diff-algorithm <algorithm>
+                          choose a diff algorithm
+    --anchored <text>     generate diff using the "anchored diff" algorithm
+    --word-diff[=<mode>]  show word diff, using <mode> to delimit changed words
+    --word-diff-regex <regex>
+                          use <regex> to decide what a word is
+    --color-words[=<regex>]
+                          equivalent to --word-diff=color --word-diff-regex=<regex>
+    --[no-]color-moved[=<mode>]
+                          moved lines of code are colored differently
+    --[no-]color-moved-ws <mode>
+                          how white spaces are ignored in --color-moved
+
+Other diff options
+    --[no-]relative[=<prefix>]
+                          when run from subdir, exclude changes outside and show relative paths
+    -a, --[no-]text       treat all files as text
+    -R                    swap two inputs, reverse the diff
+    --[no-]exit-code      exit with 1 if there were differences, 0 otherwise
+    --[no-]quiet          disable all output of the program
+    --[no-]ext-diff       allow an external diff helper to be executed
+    --[no-]textconv       run external text conversion filters when comparing binary files
+    --ignore-submodules[=<when>]
+                          ignore changes to submodules in the diff generation
+    --submodule[=<format>]
+                          specify how differences in submodules are shown
+    --ita-invisible-in-index
+                          hide 'git add -N' entries from the index
+    --ita-visible-in-index
+                          treat 'git add -N' entries as real in the index
+    -S <string>           look for differences that change the number of occurrences of the specified string
+    -G <regex>            look for differences that change the number of occurrences of the specified regex
+    --pickaxe-all         show all changes in the changeset with -S or -G
+    --pickaxe-regex       treat <string> in -S as extended POSIX regular expression
+    -O <file>             control the order in which files appear in the output
+    --rotate-to <path>    show the change in the specified path first
+    --skip-to <path>      skip the output to the specified path
+    --find-object <object-id>
+                          look for differences that change the number of occurrences of the specified object
+    --diff-filter [(A|C|D|M|R|T|U|X|B)...[*]]
+                          select files by diff type
+    --output <file>       output to a specific file
+
+[32876:MainThread](2026-04-04 16:42:32,429) INFO - qlib.workflow - [recorder.py:378] - Fail to log the uncommitted code of $CWD(E:\CODE\trading) when run git diff.
+fatal: not a git repository (or any of the parent directories): .git
+[32876:MainThread](2026-04-04 16:42:32,458) INFO - qlib.workflow - [recorder.py:378] - Fail to log the uncommitted code of $CWD(E:\CODE\trading) when run git status.
+error: unknown option `cached'
+usage: git diff --no-index [<options>] <path> <path>
+
+Diff output format options
+    -p, --patch           generate patch
+    -s, --no-patch        suppress diff output
+    -u                    generate patch
+    -U, --unified[=<n>]   generate diffs with <n> lines context
+    -W, --[no-]function-context
+                          generate diffs with <n> lines context
+    --raw                 generate the diff in raw format
+    --patch-with-raw      synonym for '-p --raw'
+    --patch-with-stat     synonym for '-p --stat'
+    --numstat             machine friendly --stat
+    --shortstat           output only the last line of --stat
+    -X, --dirstat[=<param1,param2>...]
+                          output the distribution of relative amount of changes for each sub-directory
+    --cumulative          synonym for --dirstat=cumulative
+    --dirstat-by-file[=<param1,param2>...]
+                          synonym for --dirstat=files,param1,param2...
+    --check               warn if changes introduce conflict markers or whitespace errors
+    --summary             condensed summary such as creations, renames and mode changes
+    --name-only           show only names of changed files
+    --name-status         show only names and status of changed files
+    --stat[=<width>[,<name-width>[,<count>]]]
+                          generate diffstat
+    --stat-width <width>  generate diffstat with a given width
+    --stat-name-width <width>
+                          generate diffstat with a given name width
+    --stat-graph-width <width>
+                          generate diffstat with a given graph width
+    --stat-count <count>  generate diffstat with limited lines
+    --[no-]compact-summary
+                          generate compact summary in diffstat
+    --binary              output a binary diff that can be applied
+    --[no-]full-index     show full pre- and post-image object names on the "index" lines
+    --[no-]color[=<when>] show colored diff
+    --ws-error-highlight <kind>
+                          highlight whitespace errors in the 'context', 'old' or 'new' lines in the diff
+    -z                    do not munge pathnames and use NULs as output field terminators in --raw or --numstat
+    --[no-]abbrev[=<n>]   use <n> digits to display object names
+    --src-prefix <prefix> show the given source prefix instead of "a/"
+    --dst-prefix <prefix> show the given destination prefix instead of "b/"
+    --line-prefix <prefix>
+                          prepend an additional prefix to every line of output
+    --no-prefix           do not show any source or destination prefix
+    --default-prefix      use default prefixes a/ and b/
+    --inter-hunk-context <n>
+                          show context between diff hunks up to the specified number of lines
+    --output-indicator-new <char>
+                          specify the character to indicate a new line instead of '+'
+    --output-indicator-old <char>
+                          specify the character to indicate an old line instead of '-'
+    --output-indicator-context <char>
+                          specify the character to indicate a context instead of ' '
+
+Diff rename options
+    -B, --break-rewrites[=<n>[/<m>]]
+                          break complete rewrite changes into pairs of delete and create
+    -M, --find-renames[=<n>]
+                          detect renames
+    -D, --irreversible-delete
+                          omit the preimage for deletes
+    -C, --find-copies[=<n>]
+                          detect copies
+    --[no-]find-copies-harder
+                          use unmodified files as source to find copies
+    --no-renames          disable rename detection
+    --[no-]rename-empty   use empty blobs as rename source
+    --[no-]follow         continue listing the history of a file beyond renames
+    -l <n>                prevent rename/copy detection if the number of rename/copy targets exceeds given limit
+
+Diff algorithm options
+    --minimal             produce the smallest possible diff
+    -w, --ignore-all-space
+                          ignore whitespace when comparing lines
+    -b, --ignore-space-change
+                          ignore changes in amount of whitespace
+    --ignore-space-at-eol ignore changes in whitespace at EOL
+    --ignore-cr-at-eol    ignore carrier-return at the end of line
+    --ignore-blank-lines  ignore changes whose lines are all blank
+    -I, --[no-]ignore-matching-lines <regex>
+                          ignore changes whose all lines match <regex>
+    --[no-]indent-heuristic
+                          heuristic to shift diff hunk boundaries for easy reading
+    --patience            generate diff using the "patience diff" algorithm
+    --histogram           generate diff using the "histogram diff" algorithm
+    --diff-algorithm <algorithm>
+                          choose a diff algorithm
+    --anchored <text>     generate diff using the "anchored diff" algorithm
+    --word-diff[=<mode>]  show word diff, using <mode> to delimit changed words
+    --word-diff-regex <regex>
+                          use <regex> to decide what a word is
+    --color-words[=<regex>]
+                          equivalent to --word-diff=color --word-diff-regex=<regex>
+    --[no-]color-moved[=<mode>]
+                          moved lines of code are colored differently
+    --[no-]color-moved-ws <mode>
+                          how white spaces are ignored in --color-moved
+
+Other diff options
+    --[no-]relative[=<prefix>]
+                          when run from subdir, exclude changes outside and show relative paths
+    -a, --[no-]text       treat all files as text
+    -R                    swap two inputs, reverse the diff
+    --[no-]exit-code      exit with 1 if there were differences, 0 otherwise
+    --[no-]quiet          disable all output of the program
+    --[no-]ext-diff       allow an external diff helper to be executed
+    --[no-]textconv       run external text conversion filters when comparing binary files
+    --ignore-submodules[=<when>]
+                          ignore changes to submodules in the diff generation
+    --submodule[=<format>]
+                          specify how differences in submodules are shown
+    --ita-invisible-in-index
+                          hide 'git add -N' entries from the index
+    --ita-visible-in-index
+                          treat 'git add -N' entries as real in the index
+    -S <string>           look for differences that change the number of occurrences of the specified string
+    -G <regex>            look for differences that change the number of occurrences of the specified regex
+    --pickaxe-all         show all changes in the changeset with -S or -G
+    --pickaxe-regex       treat <string> in -S as extended POSIX regular expression
+    -O <file>             control the order in which files appear in the output
+    --rotate-to <path>    show the change in the specified path first
+    --skip-to <path>      skip the output to the specified path
+    --find-object <object-id>
+                          look for differences that change the number of occurrences of the specified object
+    --diff-filter [(A|C|D|M|R|T|U|X|B)...[*]]
+                          select files by diff type
+    --output <file>       output to a specific file
+
+[32876:MainThread](2026-04-04 16:42:32,489) INFO - qlib.workflow - [recorder.py:378] - Fail to log the uncommitted code of $CWD(E:\CODE\trading) when run git diff --cached.
+  LGBM           OK         0.0045   0.0327  -0.0004    -0.0027     4.5s
+[2026-04-04 16:42:33] [INFO] Training XGBoost...
+[0]     train-rmse:0.02498      valid-rmse:0.02597
+[20]    train-rmse:0.02467      valid-rmse:0.02600
+[40]    train-rmse:0.02450      valid-rmse:0.02602
+[50]    train-rmse:0.02442      valid-rmse:0.02604
+[2026-04-04 16:42:36] [INFO] XGBoost training completed in 3.0s
+  XGB            OK         0.0126   0.0866   0.0125     0.0879     3.6s
+[2026-04-04 16:42:37] [INFO] Training CatBoost...
+0:      learn: 0.0249884        test: 0.0259705 best: 0.0259705 (0)     total: 27.9ms   remaining: 5.55s
+20:     learn: 0.0248498        test: 0.0259771 best: 0.0259705 (0)     total: 267ms    remaining: 2.28s
+40:     learn: 0.0247955        test: 0.0259806 best: 0.0259705 (0)     total: 504ms    remaining: 1.96s
+bestTest = 0.02597045986
+bestIteration = 0
+Shrink model to first 1 iterations.
+[2026-04-04 16:42:39] [INFO] CatBoost training completed in 2.1s
+  CatBoost       OK         0.0051   0.0377   0.0010     0.0070     2.5s
+[2026-04-04 16:42:40] [INFO] Training HistGradientBoosting...
+[2026-04-04 16:42:44] [INFO] HistGradientBoosting training completed in 3.4s
+  HistGB         OK         0.0192   0.1239   0.0045     0.0301     3.9s
+[32876:MainThread](2026-04-04 16:42:45,318) INFO - qlib.DEnsembleModel - [double_ensemble.py:81] - Training sub-model: (1/3)
+[32876:MainThread](2026-04-04 16:42:45,418) INFO - qlib.DEnsembleModel - [double_ensemble.py:112] - Training with early_stopping...
+Training until validation scores don't improve for 50 rounds
+[20]    train's l2: 0.000612222 valid's l2: 0.000675766
+[40]    train's l2: 0.000606338 valid's l2: 0.00067642
+Early stopping, best iteration is:
+[1]     train's l2: 0.000623483 valid's l2: 0.000674644
+[32876:MainThread](2026-04-04 16:42:47,352) INFO - qlib.DEnsembleModel - [double_ensemble.py:88] - Retrieving loss curve and loss values...
+[32876:MainThread](2026-04-04 16:42:47,682) INFO - qlib.DEnsembleModel - [double_ensemble.py:98] - Sample re-weighting...
+  DoubleEnsemble FAIL          N/A      N/A      N/A        N/A     2.8s
+  Linear         FAIL          N/A      N/A      N/A        N/A     0.2s
+[32876:MainThread](2026-04-04 16:42:48,770) INFO - qlib.DNNModelPytorch - [pytorch_nn.py:234] - training...
+[32876:MainThread](2026-04-04 16:42:48,996) INFO - qlib.DNNModelPytorch - [pytorch_nn.py:304] - [Step 20]: train_loss nan, valid_loss nan, train_metric nan, valid_metric nan
+C:\Users\Wilson\.conda\envs\trading\lib\site-packages\torch\optim\lr_scheduler.py:1370: UserWarning: The epoch parameter in `scheduler.step()` was not necessary and is being deprecated where possible. Please use `scheduler.step()` to step the scheduler. During the deprecation, if epoch is different from None, the closed form is used instead of the new chainable form, where available. Please open an issue if you are unable to replicate your use case: https://github.com/pytorch/pytorch/issues/new/choose.
+  warnings.warn(EPOCH_DEPRECATION_WARNING, UserWarning)
+[32876:MainThread](2026-04-04 16:42:49,119) INFO - qlib.DNNModelPytorch - [pytorch_nn.py:304] - [Step 40]: train_loss nan, valid_loss nan, train_metric nan, valid_metric nan
+[32876:MainThread](2026-04-04 16:42:49,241) INFO - qlib.DNNModelPytorch - [pytorch_nn.py:304] - [Step 60]: train_loss nan, valid_loss nan, train_metric nan, valid_metric nan
+[32876:MainThread](2026-04-04 16:42:49,363) INFO - qlib.DNNModelPytorch - [pytorch_nn.py:304] - [Step 80]: train_loss nan, valid_loss nan, train_metric nan, valid_metric nan
+[32876:MainThread](2026-04-04 16:42:49,484) INFO - qlib.DNNModelPytorch - [pytorch_nn.py:304] - [Step 100]: train_loss nan, valid_loss nan, train_metric nan, valid_metric nan
+[32876:MainThread](2026-04-04 16:42:49,607) INFO - qlib.DNNModelPytorch - [pytorch_nn.py:304] - [Step 120]: train_loss nan, valid_loss nan, train_metric nan, valid_metric nan
+[32876:MainThread](2026-04-04 16:42:49,726) INFO - qlib.DNNModelPytorch - [pytorch_nn.py:304] - [Step 140]: train_loss nan, valid_loss nan, train_metric nan, valid_metric nan
+[32876:MainThread](2026-04-04 16:42:49,849) INFO - qlib.DNNModelPytorch - [pytorch_nn.py:304] - [Step 160]: train_loss nan, valid_loss nan, train_metric nan, valid_metric nan
+[32876:MainThread](2026-04-04 16:42:49,969) INFO - qlib.DNNModelPytorch - [pytorch_nn.py:304] - [Step 180]: train_loss nan, valid_loss nan, train_metric nan, valid_metric nan
+[32876:MainThread](2026-04-04 16:42:50,090) INFO - qlib.DNNModelPytorch - [pytorch_nn.py:304] - [Step 200]: train_loss nan, valid_loss nan, train_metric nan, valid_metric nan
+  MLP            FAIL          N/A      N/A      N/A        N/A     2.1s
+[32876:MainThread](2026-04-04 16:43:20,666) INFO - qlib.TabNet - [pytorch_tabnet.py:185] - training...
+[32876:MainThread](2026-04-04 16:43:20,667) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 0
+[32876:MainThread](2026-04-04 16:43:20,667) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[32876:MainThread](2026-04-04 16:43:34,156) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[32876:MainThread](2026-04-04 16:43:40,424) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000634, valid -0.000682
+[32876:MainThread](2026-04-04 16:43:40,439) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 1
+[32876:MainThread](2026-04-04 16:43:40,439) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[32876:MainThread](2026-04-04 16:43:54,353) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[32876:MainThread](2026-04-04 16:44:01,216) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000634, valid -0.000685
+[32876:MainThread](2026-04-04 16:44:01,216) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 2
+[32876:MainThread](2026-04-04 16:44:01,217) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[32876:MainThread](2026-04-04 16:44:15,846) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[32876:MainThread](2026-04-04 16:44:20,935) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000629, valid -0.000681
+[32876:MainThread](2026-04-04 16:44:20,943) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 3
+[32876:MainThread](2026-04-04 16:44:20,943) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[32876:MainThread](2026-04-04 16:44:32,141) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[32876:MainThread](2026-04-04 16:44:37,675) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000635, valid -0.000686
+[32876:MainThread](2026-04-04 16:44:37,676) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 4
+[32876:MainThread](2026-04-04 16:44:37,676) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[32876:MainThread](2026-04-04 16:44:50,291) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[32876:MainThread](2026-04-04 16:44:55,931) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000656, valid -0.000709
+[32876:MainThread](2026-04-04 16:44:55,932) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 5
+[32876:MainThread](2026-04-04 16:44:55,932) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[32876:MainThread](2026-04-04 16:45:09,854) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[32876:MainThread](2026-04-04 16:45:15,285) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000638, valid -0.000688
+[32876:MainThread](2026-04-04 16:45:15,286) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 6
+[32876:MainThread](2026-04-04 16:45:15,286) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[32876:MainThread](2026-04-04 16:45:28,365) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[32876:MainThread](2026-04-04 16:45:33,741) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000688, valid -0.000738
+[32876:MainThread](2026-04-04 16:45:33,742) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 7
+[32876:MainThread](2026-04-04 16:45:33,742) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[32876:MainThread](2026-04-04 16:45:45,156) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[32876:MainThread](2026-04-04 16:45:50,753) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000630, valid -0.000680
+[32876:MainThread](2026-04-04 16:45:50,761) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 8
+[32876:MainThread](2026-04-04 16:45:50,761) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[32876:MainThread](2026-04-04 16:46:02,175) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[32876:MainThread](2026-04-04 16:46:07,524) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000700, valid -0.000736
+[32876:MainThread](2026-04-04 16:46:07,524) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 9
+[32876:MainThread](2026-04-04 16:46:07,525) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[32876:MainThread](2026-04-04 16:46:18,976) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[32876:MainThread](2026-04-04 16:46:24,010) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000636, valid -0.000689
+[32876:MainThread](2026-04-04 16:46:24,010) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 10
+[32876:MainThread](2026-04-04 16:46:24,011) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[32876:MainThread](2026-04-04 16:46:35,630) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[32876:MainThread](2026-04-04 16:46:41,209) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000639, valid -0.000689
+[32876:MainThread](2026-04-04 16:46:41,210) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 11
+[32876:MainThread](2026-04-04 16:46:41,210) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[32876:MainThread](2026-04-04 16:46:52,949) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[32876:MainThread](2026-04-04 16:46:58,298) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000651, valid -0.000704
+[32876:MainThread](2026-04-04 16:46:58,298) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 12
+[32876:MainThread](2026-04-04 16:46:58,299) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[32876:MainThread](2026-04-04 16:47:09,221) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[32876:MainThread](2026-04-04 16:47:15,585) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000630, valid -0.000687
+[32876:MainThread](2026-04-04 16:47:15,586) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 13
+[32876:MainThread](2026-04-04 16:47:15,586) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[32876:MainThread](2026-04-04 16:47:27,619) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[32876:MainThread](2026-04-04 16:47:32,627) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000633, valid -0.000683
+[32876:MainThread](2026-04-04 16:47:32,628) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 14
+[32876:MainThread](2026-04-04 16:47:32,628) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[32876:MainThread](2026-04-04 16:47:44,395) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[32876:MainThread](2026-04-04 16:47:49,885) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000627, valid -0.000683
+[32876:MainThread](2026-04-04 16:47:49,886) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 15
+[32876:MainThread](2026-04-04 16:47:49,886) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[32876:MainThread](2026-04-04 16:48:03,897) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[32876:MainThread](2026-04-04 16:48:09,272) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000628, valid -0.000679
+[32876:MainThread](2026-04-04 16:48:09,285) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 16
+[32876:MainThread](2026-04-04 16:48:09,285) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[32876:MainThread](2026-04-04 16:48:22,453) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[32876:MainThread](2026-04-04 16:48:27,564) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000629, valid -0.000692
+[32876:MainThread](2026-04-04 16:48:27,565) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 17
+[32876:MainThread](2026-04-04 16:48:27,565) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[32876:MainThread](2026-04-04 16:48:39,518) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[32876:MainThread](2026-04-04 16:48:44,448) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000626, valid -0.000677
+[32876:MainThread](2026-04-04 16:48:44,455) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 18
+[32876:MainThread](2026-04-04 16:48:44,455) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[32876:MainThread](2026-04-04 16:48:56,012) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[32876:MainThread](2026-04-04 16:49:01,010) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000627, valid -0.000676
+[32876:MainThread](2026-04-04 16:49:01,018) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 19
+[32876:MainThread](2026-04-04 16:49:01,018) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[32876:MainThread](2026-04-04 16:49:12,635) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[32876:MainThread](2026-04-04 16:49:18,670) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000627, valid -0.000685
+[32876:MainThread](2026-04-04 16:49:18,671) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 20
+[32876:MainThread](2026-04-04 16:49:18,671) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[32876:MainThread](2026-04-04 16:49:30,503) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[32876:MainThread](2026-04-04 16:49:36,930) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000633, valid -0.000689
+[32876:MainThread](2026-04-04 16:49:36,931) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 21
+[32876:MainThread](2026-04-04 16:49:36,931) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[32876:MainThread](2026-04-04 16:49:48,862) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[32876:MainThread](2026-04-04 16:49:55,169) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000625, valid -0.000681
+[32876:MainThread](2026-04-04 16:49:55,169) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 22
+[32876:MainThread](2026-04-04 16:49:55,170) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[32876:MainThread](2026-04-04 16:50:09,130) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[32876:MainThread](2026-04-04 16:50:14,142) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000628, valid -0.000680
+[32876:MainThread](2026-04-04 16:50:14,142) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 23
+[32876:MainThread](2026-04-04 16:50:14,142) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[32876:MainThread](2026-04-04 16:50:28,704) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[32876:MainThread](2026-04-04 16:50:35,405) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000630, valid -0.000684
+[32876:MainThread](2026-04-04 16:50:35,405) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 24
+[32876:MainThread](2026-04-04 16:50:35,406) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[32876:MainThread](2026-04-04 16:50:48,867) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[32876:MainThread](2026-04-04 16:50:54,649) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000632, valid -0.000685
+[32876:MainThread](2026-04-04 16:50:54,649) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 25
+[32876:MainThread](2026-04-04 16:50:54,650) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[32876:MainThread](2026-04-04 16:51:07,527) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[32876:MainThread](2026-04-04 16:51:13,137) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000629, valid -0.000686
+[32876:MainThread](2026-04-04 16:51:13,138) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 26
+[32876:MainThread](2026-04-04 16:51:13,138) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[32876:MainThread](2026-04-04 16:51:25,202) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[32876:MainThread](2026-04-04 16:51:30,681) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000627, valid -0.000681
+[32876:MainThread](2026-04-04 16:51:30,681) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 27
+[32876:MainThread](2026-04-04 16:51:30,682) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[32876:MainThread](2026-04-04 16:51:41,625) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[32876:MainThread](2026-04-04 16:51:46,826) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000629, valid -0.000686
+[32876:MainThread](2026-04-04 16:51:46,826) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 28
+[32876:MainThread](2026-04-04 16:51:46,827) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[32876:MainThread](2026-04-04 16:52:12,040) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[32876:MainThread](2026-04-04 16:52:25,463) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000636, valid -0.000723
+[32876:MainThread](2026-04-04 16:52:25,464) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 29
+[32876:MainThread](2026-04-04 16:52:25,465) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[32876:MainThread](2026-04-04 16:52:54,202) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[32876:MainThread](2026-04-04 16:53:07,617) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000632, valid -0.000689
+[32876:MainThread](2026-04-04 16:53:07,617) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 30
+[32876:MainThread](2026-04-04 16:53:07,618) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[32876:MainThread](2026-04-04 16:53:36,633) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[32876:MainThread](2026-04-04 16:53:42,318) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000629, valid -0.000688
+[32876:MainThread](2026-04-04 16:53:42,318) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 31
+[32876:MainThread](2026-04-04 16:53:42,318) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[32876:MainThread](2026-04-04 16:53:54,747) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[32876:MainThread](2026-04-04 16:53:59,964) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000625, valid -0.000681
+[32876:MainThread](2026-04-04 16:53:59,964) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 32
+[32876:MainThread](2026-04-04 16:53:59,965) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[32876:MainThread](2026-04-04 16:54:11,508) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[32876:MainThread](2026-04-04 16:54:16,852) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000630, valid -0.000683
+[32876:MainThread](2026-04-04 16:54:16,853) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 33
+[32876:MainThread](2026-04-04 16:54:16,853) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[32876:MainThread](2026-04-04 16:54:29,183) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[32876:MainThread](2026-04-04 16:54:34,869) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000630, valid -0.000685
+[32876:MainThread](2026-04-04 16:54:34,870) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 34
+[32876:MainThread](2026-04-04 16:54:34,870) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[32876:MainThread](2026-04-04 16:54:45,880) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[32876:MainThread](2026-04-04 16:54:50,932) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000641, valid -0.000701
+[32876:MainThread](2026-04-04 16:54:50,932) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 35
+[32876:MainThread](2026-04-04 16:54:50,932) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[32876:MainThread](2026-04-04 16:55:01,810) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[32876:MainThread](2026-04-04 16:55:08,754) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000633, valid -0.000692
+[32876:MainThread](2026-04-04 16:55:08,754) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 36
+[32876:MainThread](2026-04-04 16:55:08,755) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[32876:MainThread](2026-04-04 16:55:19,748) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[32876:MainThread](2026-04-04 16:55:24,923) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000627, valid -0.000695
+[32876:MainThread](2026-04-04 16:55:24,923) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 37
+[32876:MainThread](2026-04-04 16:55:24,924) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[32876:MainThread](2026-04-04 16:55:37,884) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[32876:MainThread](2026-04-04 16:55:44,538) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000626, valid -0.000689
+[32876:MainThread](2026-04-04 16:55:44,538) INFO - qlib.TabNet - [pytorch_tabnet.py:189] - epoch: 38
+[32876:MainThread](2026-04-04 16:55:44,539) INFO - qlib.TabNet - [pytorch_tabnet.py:190] - training...
+[32876:MainThread](2026-04-04 16:55:56,287) INFO - qlib.TabNet - [pytorch_tabnet.py:192] - evaluating...
+[32876:MainThread](2026-04-04 16:56:01,480) INFO - qlib.TabNet - [pytorch_tabnet.py:195] - train -0.000626, valid -0.000688
+[32876:MainThread](2026-04-04 16:56:01,480) INFO - qlib.TabNet - [pytorch_tabnet.py:207] - early stop
+[32876:MainThread](2026-04-04 16:56:01,481) INFO - qlib.TabNet - [pytorch_tabnet.py:210] - best score: -0.000676 @ 18
+  TabNet         OK         0.0064   0.0619   0.0042     0.0500   792.5s
+
+  Creating Alpha360 dataset for RNN models...
+[32876:MainThread](2026-04-04 16:56:41,984) INFO - qlib.timer - [log.py:127] - Time cost: 38.834s | Loading data Done
+[32876:MainThread](2026-04-04 16:57:29,582) INFO - qlib.timer - [log.py:127] - Time cost: 47.218s | ProcessInf Done
+C:\Users\Wilson\.conda\envs\trading\lib\site-packages\qlib\data\dataset\processor.py:241: RuntimeWarning: Mean of empty slice
+  self.mean_train = np.nanmean(df[cols].values, axis=0)
+C:\Users\Wilson\.conda\envs\trading\lib\site-packages\numpy\lib\_nanfunctions_impl.py:2019: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+[32876:MainThread](2026-04-04 16:57:31,530) INFO - qlib.timer - [log.py:127] - Time cost: 1.947s | ZScoreNorm Done
+[32876:MainThread](2026-04-04 16:57:33,140) INFO - qlib.timer - [log.py:127] - Time cost: 1.609s | Fillna Done
+[32876:MainThread](2026-04-04 16:57:33,392) INFO - qlib.timer - [log.py:127] - Time cost: 0.117s | DropnaLabel Done
+[32876:MainThread](2026-04-04 16:57:34,424) INFO - qlib.timer - [log.py:127] - Time cost: 1.031s | CSZScoreNorm Done
+[32876:MainThread](2026-04-04 16:57:34,444) INFO - qlib.timer - [log.py:127] - Time cost: 52.460s | fit & process data Done
+[32876:MainThread](2026-04-04 16:57:34,444) INFO - qlib.timer - [log.py:127] - Time cost: 91.295s | Init data Done
+
+  ============================================================
+  Alpha360: 11 models | eval=rank_ic_ir_eval
+  ============================================================
+  Model          Status         IC    IC IR   RankIC  RankIC IR     Time
+  ------------------------------------------------------------------------
+[32876:MainThread](2026-04-04 16:57:36,552) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:255] - training...
+[32876:MainThread](2026-04-04 16:57:36,553) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:259] - Epoch0:
+[32876:MainThread](2026-04-04 16:57:36,553) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:260] - training...
+  ALSTM          FAIL          N/A      N/A      N/A        N/A    20.3s
+[32876:MainThread](2026-04-04 16:57:57,232) INFO - qlib.LSTM - [pytorch_lstm_ts.py:244] - training...
+[32876:MainThread](2026-04-04 16:57:57,233) INFO - qlib.LSTM - [pytorch_lstm_ts.py:248] - Epoch0:
+[32876:MainThread](2026-04-04 16:57:57,233) INFO - qlib.LSTM - [pytorch_lstm_ts.py:249] - training...
+  LSTM           FAIL          N/A      N/A      N/A        N/A    19.3s
+[32876:MainThread](2026-04-04 16:58:16,514) INFO - qlib.GRU - [pytorch_gru_ts.py:249] - training...
+[32876:MainThread](2026-04-04 16:58:16,514) INFO - qlib.GRU - [pytorch_gru_ts.py:253] - Epoch0:
+[32876:MainThread](2026-04-04 16:58:16,515) INFO - qlib.GRU - [pytorch_gru_ts.py:254] - training...
+  GRU            FAIL          N/A      N/A      N/A        N/A    19.4s
+  TCN            FAIL          N/A      N/A      N/A        N/A     2.6s
+  Transformer    FAIL          N/A      N/A      N/A        N/A     2.6s
+  Localformer    FAIL          N/A      N/A      N/A        N/A     2.5s
+  GATs           FAIL          N/A      N/A      N/A        N/A     2.6s
+  AdaRNN         FAIL          N/A      N/A      N/A        N/A     2.2s
+  ADD            FAIL          N/A      N/A      N/A        N/A     0.6s
+  SFM            FAIL          N/A      N/A      N/A        N/A     2.2s
+  IGMTF          FAIL          N/A      N/A      N/A        N/A     2.3s
+  >> Ensemble: XGB(0.97)+CatBoost(0.00)+HistGB(0.00)+TabNet(0.02) (score=0.090023)
+
+  Model artifact saved: ./model.pkl
+
+  ============================================================
+  Training Complete
+  Best model: Ensemble  |  Score: 0.09002328881198761
+  Task type: cross_sectional
+  ============================================================
+
+  Report saved: ./reports\model_scores_20260404_165853.csv
+  Report saved: ./reports\model_scores_20260404_165853.md
+[32876:MainThread](2026-04-04 16:58:53,545) INFO - qlib.timer - [log.py:127] - Time cost: 0.000s | waiting `async_log` Done
