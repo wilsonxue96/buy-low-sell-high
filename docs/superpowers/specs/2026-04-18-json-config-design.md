@@ -279,3 +279,25 @@ class BacktestConfig:
 - 保持现有命令行参数兼容
 - 现有 `run_backtest.py --factor custom` 行为不变
 - 实验报告结构不变
+
+## 实现状态
+
+| 需求 | 状态 | 说明 |
+|------|------|------|
+| R1 JSON 配置文件 | ✅ 已完成 | `configs/best.json` |
+| R2 默认加载 | ✅ 已完成 | `ConfigLoader` 默认路径 |
+| R3 命令行指定 | ✅ 已完成 | `--config` 参数 |
+| R4 自动保存 | ✅ 已完成 | 实验目录 `config.json` |
+| R5 参数校验 | ✅ 已完成 | `ConfigLoader.validate()` |
+| R6 单元测试 | ✅ 已完成 | 19 个测试用例 |
+
+### 提交记录
+
+| 提交 | 描述 |
+|------|------|
+| `45f197b` | feat: BacktestConfig 数据类 |
+| `b420a67` | feat: ConfigLoader 配置加载器 |
+| `bc363f0` | fix: 修复导入问题 |
+| `0045fbd` | feat: configs/best.json 模板 |
+| `ede031c` | feat: run_backtest.py 支持 --config |
+| `d196218` | test: 边界测试 |

@@ -10,18 +10,44 @@ A 股量化信号平台 v4.2，基于 Qlib 的横截面股票排序系统，支�
 
 ### 回测（核心命令）
 ```bash
-# 默认配置（AlphaPulse+QuantEdge 114因子 + LGBM + weekly_top5）
+# 默认加载 configs/best.json 配置
 python run_backtest.py
 
-# 指定因子：alpha158 (158) / custom (114) / custom_combo (272)
-python run_backtest.py --factor alpha158
+# 指定配置文件
+python run_backtest.py --config path/to/config.json
+
+# 保存当前配置为 JSON
+python run_backtest.py --save-config my_config.json
+
+# 命令行参数覆盖配置文件（保持向后兼容）
+python run_backtest.py --factor alpha158 --top-n 10
 python run_backtest.py --factor custom_combo
+```
 
-# 调整持仓数量
-python run_backtest.py --top-n 10
+### 配置文件格式
 
-# 自定义时间范围
-python run_backtest.py --train-start 2020-01-01 --test-end 2024-06-30
+配置文件 `configs/best.json` 结构：
+```json
+{
+  "version": 1,
+  "factor": {"type": "custom", "params": {}},
+  "model": {
+    "type": "lgbm",
+    "params": {
+      "n_estimators": 200,
+      "learning_rate": 0.05,
+      "max_depth": 8
+    }
+  },
+  "strategy": {"type": "weekly_top5", "top_n": 5},
+  "backtest": {
+    "train_start": "2021-01-01",
+    "train_end": "2023-12-31",
+    "test_start": "2024-01-01",
+    "test_end": "2024-12-31",
+    "initial_capital": 10000000
+  }
+}
 ```
 
 ### 测试
@@ -60,27 +86,33 @@ python -m cli.experiment show --run-id run_20260418_120000
 
 | 模块 | 路径 | 说明 |
 |------|------|------|
+| 配置系统 | `trading_system/config_loader.py` | JSON 配置加载与校验 |
+| 配置数据类 | `trading_system/backtest_config.py` | 统一配置数据结构 |
 | 回测引擎 | `trading_system/backtest/engine.py` | T+1、涨跌停、滑点、费用 |
 | 策略 | `trading_system/strategies/weekly_top5.py` | 周频精选5只 |
 | 因子库 | `trading_system/factors/` | AlphaPulse, QuantEdge, RSRS |
 | 模型 | `trading_system/models/ranker.py` | LGBM 回归/排序 |
 
-### 实验存储结构
+### 配置与实验存储结构
 ```
+configs/                       # JSON 配置文件
+├── best.json                  # 最佳配置模板（默认）
+
 experiment_store/
 ├── latest/                    # 最新实验软链接
 ├── reports/                   # 历史报告
 ├── run_YYYYMMDD_HHMMSS/       # 每次实验
-    ├── config.json            # 实验配置
+    ├── config.json            # 实验配置（自动保存）
     ├── model.pkl              # 训练模型
     ├── report.md              # 实验报告
     ├── equity_curve.csv       # 净值曲线
-    ├── trades.csv            # 交易记录
-    ├── charts/              # PNG 图表
-    │   ├── equity_curve.png
-    │   ├── monthly_returns.png
-    │   └── performance_summary.png
-    └── ...
+    ├── trades.csv             # 交易记录
+    ├── signals.csv            # 交易信号
+    ├── factor_list.txt        # 因子列表
+    └── charts/                # PNG 图表
+        ├── equity_curve.png
+        ├── monthly_returns.png
+        └── performance_summary.png
 ```
 
 ### 因子配置
@@ -105,6 +137,7 @@ experiment_store/
 2. **qlib 数据路径**：`C:\Users\Wilson\.qlib\qlib_data\cn_data`
 3. **默认因子配置**：`custom`（AlphaPulse+QuantEdge）表现最佳
 4. **回测区间**：默认 2024-01-01 ~ 2024-12-31
+5. **配置文件**：支持 JSON 格式，默认 `configs/best.json`，支持 `--config` 指定其他文件
 
 ## 回测结果参考
 
