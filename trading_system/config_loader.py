@@ -142,6 +142,12 @@ class ConfigLoader:
                     if field not in backtest:
                         errors.append(f"Missing backtest field: {field}")
 
+                # Validate initial_capital is numeric
+                if "initial_capital" in backtest:
+                    ic = backtest["initial_capital"]
+                    if not isinstance(ic, (int, float)) or (isinstance(ic, float) and ic != ic):
+                        errors.append("initial_capital must be a valid number")
+
         return errors
 
     @staticmethod
