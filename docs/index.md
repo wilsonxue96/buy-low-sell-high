@@ -60,7 +60,8 @@
 | [algorithms/objectives.md](./algorithms/objectives.md) | 优化目标 |
 | [algorithms/metrics.md](./algorithms/metrics.md) | 评估指标 |
 | [algorithms/time-splits.md](./algorithms/time-splits.md) | 时间切分 |
-| [api/config.md](./api/config.md) | 配置系统 |
+| [api/config.md](./api/config.md) | TaskConfig 配置系统 |
+| [api/config-loader.md](./api/config-loader.md) | JSON 配置文件加载器 |
 | [api/pipeline.md](./api/pipeline.md) | Pipeline API |
 | [api/model-trainer.md](./api/model-trainer.md) | 模型训练器 |
 | [api/factor-store.md](./api/factor-store.md) | 因子存储 |

@@ -33,17 +33,38 @@ python -m cli.env
 ### 2. 回测（一条命令完成全流程）
 
 ```bash
-# 使用默认配置（最佳：自定义因子 + LGBM）
+# 使用默认配置（加载 configs/best.json）
 python run_backtest.py
 
-# 使用 Alpha158 因子
-python run_backtest.py --factor alpha158
+# 指定配置文件
+python run_backtest.py --config my_config.json
 
-# 使用组合因子（Alpha158 + 自定义）
-python run_backtest.py --factor custom_combo
+# 保存当前配置
+python run_backtest.py --factor alpha158 --save-config backup.json
 
-# 持仓10只
-python run_backtest.py --factor custom --top-n 10
+# 命令行参数覆盖配置文件
+python run_backtest.py --factor custom_combo --top-n 10
+```
+
+### 配置文件格式
+
+```json
+{
+  "version": 1,
+  "factor": {"type": "custom", "params": {}},
+  "model": {
+    "type": "lgbm",
+    "params": {"n_estimators": 200, "learning_rate": 0.05}
+  },
+  "strategy": {"type": "weekly_top5", "top_n": 5},
+  "backtest": {
+    "train_start": "2021-01-01",
+    "train_end": "2023-12-31",
+    "test_start": "2024-01-01",
+    "test_end": "2024-12-31",
+    "initial_capital": 10000000
+  }
+}
 ```
 
 ### 3. 查看结果
@@ -63,48 +84,50 @@ cat experiment_store/latest/equity_curve.csv
 
 ## 参数说明
 
-### --factor 因子选择
+### 配置文件参数 (`configs/best.json`)
 
-| 选项 | 因子数量 | 说明 |
-|------|---------|------|
-| `alpha158` | 158 | Qlib 标准因子 |
-| `custom` | 114 | AlphaPulse + QuantEdge（默认，最佳） |
-| `custom_combo` | 272 | Alpha158 + 自定义组合 |
+| 参数 | 说明 |
+|------|------|
+| `factor.type` | 因子类型：`alpha158` / `custom` / `custom_combo` |
+| `model.params` | LGBM 超参数 |
+| `strategy.top_n` | 持仓数量 |
+| `backtest.train_start/end` | 训练区间 |
+| `backtest.test_start/end` | 测试区间 |
+| `backtest.initial_capital` | 初始资金 |
 
-### --top-n 持仓数量
+### 命令行参数
 
-默认：5只
-
-### --train-start / --test-end
-
-自定义训练和测试区间
+| 参数 | 说明 |
+|------|------|
+| `--config`, `-c` | 配置文件路径（默认：`configs/best.json`） |
+| `--factor`, `-f` | 覆盖配置的因子类型 |
+| `--top-n`, `-n` | 覆盖配置的持仓数量 |
+| `--train-start/end` | 覆盖配置的区间 |
+| `--save-config` | 保存当前配置到文件 |
 
 ---
 
 ## 存储结构
 
 ```
+configs/                       # JSON 配置文件
+├── best.json                  # 最佳配置模板（默认）
+
 experiment_store/
 ├── latest/                    # 最新实验软链接
 ├── reports/                   # 所有报告（历史报告统一存放）
-│   ├── factor_eval_*.csv
-│   ├── lgbm_comparison_*.csv
-│   └── ...
 └── run_YYYYMMDD_HHMMSS/    # 每次实验
-    ├── config.json           # 实验配置
+    ├── config.json           # 实验配置（自动保存）
     ├── model.pkl            # 训练模型
     ├── factor_list.txt      # 因子列表
     ├── signals.csv          # 调仓信号
-    ├── trades.csv          # 交易记录
+    ├── trades.csv           # 交易记录
     ├── equity_curve.csv     # 净值曲线
-    ├── charts/             # 图表（PNG）
-    │   ├── equity_curve.png      # 净值曲线+回撤
-    │   ├── monthly_returns.png   # 月度收益热力图
-    │   ├── trade_distribution.png # 交易分布
-    │   ├── performance_summary.png # 绩效摘要
-    │   └── signals_timeline.png   # 信号时间线
-    ├── report.md            # 实验报告
-    └── report_summary.json  # JSON摘要
+    ├── charts/              # 图表（PNG）
+    │   ├── equity_curve.png
+    │   ├── monthly_returns.png
+    │   └── performance_summary.png
+    └── report.md            # 实验报告
 ```
 
 ---
@@ -143,9 +166,8 @@ python -m cli.experiment show --run-id run_20260418_120000
 | 文档 | 说明 |
 |------|------|
 | [QUICK_START.md](./QUICK_START.md) | 5分钟快速启动 |
-| [task_strategy_top5.md](./task_strategy_top5.md) | 策略详细需求 |
-| [task_plan.md](./task_plan.md) | 项目计划 |
 | [docs/index.md](./docs/index.md) | 完整文档索引 |
+| [docs/api/config.md](./docs/api/config.md) | 配置系统详解 |
 
 ---
 

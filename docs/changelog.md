@@ -1,10 +1,73 @@
 # 变更日志 (Changelog)
 
-> 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/) | 当前版本: v4.1
+> 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/) | 当前版本: v4.2
 
 ---
 
-## v4.1 (当前版本)
+## v4.2 (当前版本)
+
+> 发布日期: 2026-04-19
+
+### 新增功能
+
+#### 1. JSON 配置文件支持
+
+新增 `trading_system.config_loader` 模块，支持 JSON 配置文件定义完整参数：
+
+```bash
+# 使用默认配置
+python run_backtest.py
+
+# 指定配置文件
+python run_backtest.py --config my_config.json
+
+# 保存当前配置
+python run_backtest.py --save-config backup.json
+```
+
+配置文件结构：
+```json
+{
+  "version": 1,
+  "factor": {"type": "custom", "params": {}},
+  "model": {"type": "lgbm", "params": {"n_estimators": 200}},
+  "strategy": {"type": "weekly_top5", "top_n": 5},
+  "backtest": {
+    "train_start": "2021-01-01",
+    "initial_capital": 10000000
+  }
+}
+```
+
+#### 2. 配置数据类
+
+新增 `trading_system.backtest_config` 模块，提供类型安全的配置访问：
+
+```python
+from trading_system.backtest_config import BacktestConfig
+
+config = BacktestConfig.from_dict(config_dict)
+config_dict = config.to_dict()
+```
+
+### 新增文件
+
+| 文件 | 说明 |
+|------|------|
+| `configs/best.json` | 默认最佳配置模板 |
+| `trading_system/config_loader.py` | 配置加载器 |
+| `trading_system/backtest_config.py` | 配置数据类 |
+| `tests/unit/test_config_loader.py` | 配置加载器测试 (13个) |
+| `tests/unit/test_backtest_config.py` | 配置数据类测试 (6个) |
+
+### 测试
+
+- 新增 19 个单元测试，覆盖正常加载、错误处理、边界情况
+- 集成测试验证配置文件加载和保存功能
+
+---
+
+## v4.1 (上一版本)
 
 > 发布日期: 2026-04-18
 
