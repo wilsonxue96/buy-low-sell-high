@@ -31,6 +31,7 @@ from trading_system.backtest import BacktestEngine, BacktestConfig
 from trading_system.report_generator import generate_experiment_report
 from trading_system.data import load_market_data
 from trading_system.charts import generate_charts
+from trading_system.config_loader import ConfigLoader, ConfigValidationError
 
 # 实验存储路径（统一管理）
 EXPERIMENT_STORE = project_root / "experiment_store"
@@ -131,22 +132,29 @@ def load_factors(factor_type: str, data: pd.DataFrame, start: str, end: str) -> 
         raise ValueError(f"Unknown factor type: {factor_type}")
 
 
-def train_lgbm(X_train, y_train, X_valid, y_valid):
+def train_lgbm(X_train, y_train, X_valid, y_valid, model_params: dict = None):
     """训练 LGBM 模型"""
     from lightgbm import LGBMRegressor
 
-    model = LGBMRegressor(
-        n_estimators=200,
-        learning_rate=0.05,
-        max_depth=8,
-        num_leaves=63,
-        min_child_samples=50,
-        subsample=0.8,
-        colsample_bytree=0.8,
-        random_state=42,
-        n_jobs=-1,
-        verbose=-1,
-    )
+    if model_params is None:
+        model_params = {}
+
+    default_params = {
+        "n_estimators": 200,
+        "learning_rate": 0.05,
+        "max_depth": 8,
+        "num_leaves": 31,
+        "min_child_samples": 20,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "random_state": 42,
+        "n_jobs": -1,
+        "verbose": -1,
+    }
+    # 合并参数
+    params = {**default_params, **model_params}
+
+    model = LGBMRegressor(**params)
     model.fit(X_train, y_train, eval_set=[(X_valid, y_valid)], eval_metric='rmse')
     return model
 
@@ -275,7 +283,51 @@ Examples:
     # 资金
     parser.add_argument("--capital", type=float, default=DEFAULT_CONFIG["initial_capital"])
 
+    # 配置文件
+    parser.add_argument("--config", "-c", type=str, default=None,
+                        help="配置文件路径 (默认: configs/best.json)")
+    parser.add_argument("--save-config", type=str, default=None,
+                        help="保存当前配置到指定路径")
+
     args = parser.parse_args()
+
+    # 加载配置
+    try:
+        if args.config:
+            loader = ConfigLoader(args.config)
+        else:
+            loader = ConfigLoader()  # 默认 configs/best.json
+        config = loader.load()
+    except FileNotFoundError as e:
+        print(f"ERROR: {e}")
+        print("Please specify a config file with --config or create configs/best.json")
+        return 1
+    except ConfigValidationError as e:
+        print(f"ERROR: {e}")
+        return 1
+
+    # 命令行参数覆盖配置
+    if args.factor:
+        config.factor_type = args.factor
+    if args.top_n:
+        config.top_n = args.top_n
+    if args.train_start:
+        config.train_start = args.train_start
+    if args.train_end:
+        config.train_end = args.train_end
+    if args.test_start:
+        config.test_start = args.test_start
+    if args.test_end:
+        config.test_end = args.test_end
+    if args.capital:
+        config.initial_capital = args.capital
+
+    # 保存配置（如果指定）
+    if args.save_config:
+        config_dict = config.to_dict()
+        with open(args.save_config, 'w', encoding='utf-8') as f:
+            json.dump(config_dict, f, indent=2, ensure_ascii=False)
+        print(f"Config saved to {args.save_config}")
 
     # 创建实验目录
     exp_id = f"run_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
@@ -283,29 +335,19 @@ Examples:
     exp_dir.mkdir(parents=True, exist_ok=True)
 
     logger = setup_logger("backtest")
-    log_section(logger, f"Backtest: {args.factor} + {args.model} + {args.strategy}")
+    log_section(logger, f"Backtest: {config.factor_type} + {config.model_type} + {config.strategy_type}")
 
     # 保存实验配置
-    config = {
-        "factor": args.factor,
-        "model": args.model,
-        "strategy": args.strategy,
-        "top_n": args.top_n,
-        "train_start": args.train_start,
-        "train_end": args.train_end,
-        "test_start": args.test_start,
-        "test_end": args.test_end,
-        "initial_capital": args.capital,
-        "run_id": exp_id,
-    }
+    config_dict = config.to_dict()
+    config_dict["run_id"] = exp_id
     with open(exp_dir / "config.json", 'w', encoding='utf-8') as f:
-        json.dump(config, f, indent=2, ensure_ascii=False)
+        json.dump(config_dict, f, indent=2, ensure_ascii=False)
 
     log_result(logger, "Run ID", exp_id)
-    log_result(logger, "Factor", args.factor)
-    log_result(logger, "Model", args.model)
-    log_result(logger, "Strategy", args.strategy)
-    log_result(logger, "Top N", args.top_n)
+    log_result(logger, "Factor", config.factor_type)
+    log_result(logger, "Model", config.model_type)
+    log_result(logger, "Strategy", config.strategy_type)
+    log_result(logger, "Top N", config.top_n)
 
     # 1. 加载数据
     log_section(logger, "Step 1: Loading Data")
@@ -314,13 +356,13 @@ Examples:
     log_result(logger, "Symbols", df['symbol'].nunique())
 
     data = prepare_data_for_factors(df)
-    data = data[(data.index.get_level_values('date') >= args.train_start) &
-                (data.index.get_level_values('date') <= args.test_end)]
+    data = data[(data.index.get_level_values('date') >= config.train_start) &
+                (data.index.get_level_values('date') <= config.test_end)]
 
     # 2. 加载因子
     log_section(logger, "Step 2: Loading Factors")
     try:
-        factors = load_factors(args.factor, data, args.train_start, args.test_end)
+        factors = load_factors(config.factor_type, data, config.train_start, config.test_end)
         log_result(logger, "Features", factors.shape[1])
     except Exception as e:
         log_step(logger, "Error", str(e))
@@ -344,9 +386,9 @@ Examples:
     # 5. 训练模型
     log_section(logger, "Step 5: Training Model")
 
-    train_mask = aligned_factors.index.get_level_values('date') <= args.train_end
-    valid_mask = (aligned_factors.index.get_level_values('date') > args.train_start) & \
-                 (aligned_factors.index.get_level_values('date') <= args.train_end)
+    train_mask = aligned_factors.index.get_level_values('date') <= config.train_end
+    valid_mask = (aligned_factors.index.get_level_values('date') > config.train_start) & \
+                 (aligned_factors.index.get_level_values('date') <= config.train_end)
 
     X_train = aligned_factors[train_mask].dropna()
     y_train = aligned_label.reindex(X_train.index).dropna()
@@ -367,7 +409,7 @@ Examples:
         print("ERROR: No training or validation samples!")
         return 1
 
-    model = train_lgbm(X_train, y_train, X_valid, y_valid)
+    model = train_lgbm(X_train, y_train, X_valid, y_valid, config.model_params)
     log_result(logger, "Model", "LGBM trained")
 
     # 计算验证集 IC
@@ -378,7 +420,7 @@ Examples:
 
     # 6. 生成预测
     log_section(logger, "Step 6: Generating Predictions")
-    test_mask = aligned_factors.index.get_level_values('date') >= args.test_start
+    test_mask = aligned_factors.index.get_level_values('date') >= config.test_start
     X_test = aligned_factors[test_mask].dropna()
     predictions = model.predict(X_test)
     pred_series = pd.Series(predictions, index=X_test.index, name='prediction')
@@ -386,7 +428,7 @@ Examples:
 
     # 7. 生成信号
     log_section(logger, "Step 7: Generating Signals")
-    signals_df = generate_signals_weekly_top5(pred_series, args.top_n)
+    signals_df = generate_signals_weekly_top5(pred_series, config.top_n)
     log_result(logger, "Signals", len(signals_df))
 
     if signals_df.empty:
@@ -397,7 +439,7 @@ Examples:
     log_section(logger, "Step 8: Running Backtest")
     price_data = data.reset_index()
     price_data = price_data.rename(columns={'date': 'datetime'})
-    engine, performance = run_backtest(signals_df, price_data, args.test_start, args.test_end, args.capital)
+    engine, performance = run_backtest(signals_df, price_data, config.test_start, config.test_end, config.initial_capital)
 
     # 9. 显示结果
     log_section(logger, "Performance")
@@ -414,14 +456,14 @@ Examples:
 
     # 生成报告
     report_config = {
-        "strategy": f"{args.strategy}_{args.factor}",
-        "factor_set": args.factor,
-        "model": args.model,
-        "backtest_start": args.test_start,
-        "backtest_end": args.test_end,
-        "initial_capital": args.capital,
+        "strategy": f"{config.strategy_type}_{config.factor_type}",
+        "factor_set": config.factor_type,
+        "model": config.model_type,
+        "backtest_start": config.test_start,
+        "backtest_end": config.test_end,
+        "initial_capital": config.initial_capital,
         "n_features": factors.shape[1],
-        "top_n": args.top_n,
+        "top_n": config.top_n,
     }
     report_path = generate_experiment_report(exp_dir, report_config, backtest_results={"performance": performance})
     log_result(logger, "Report", str(report_path))
