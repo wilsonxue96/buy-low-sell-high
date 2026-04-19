@@ -1,0 +1,26 @@
+{
+  "experiment_dir": "E:\\CODE\\trading\\experiment_store\\run_20260419_093629",
+  "generated_at": "2026-04-19T09:36:34.889540",
+  "config": {
+    "strategy": "weekly_top5_custom",
+    "factor_set": "custom",
+    "model": "lgbm",
+    "backtest_start": "2024-01-01",
+    "backtest_end": "2024-12-31",
+    "initial_capital": 10000000,
+    "n_features": 114,
+    "top_n": 5
+  },
+  "report_path": "E:\\CODE\\trading\\experiment_store\\run_20260419_093629\\report.md",
+  "performance": {
+    "annual_return": 0.6774347254983693,
+    "annual_vol": 0.381656297945394,
+    "sharpe": 1.696381610846631,
+    "max_drawdown": -0.13939006576300625,
+    "win_rate": 0.48132780082987553,
+    "total_return": 0.6399842202455246,
+    "total_trades": 31,
+    "profit_loss_ratio": 1.549282161651402,
+    "final_equity": 16378555.255
+  }
+}

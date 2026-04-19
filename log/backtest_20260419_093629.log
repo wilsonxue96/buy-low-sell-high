@@ -1,0 +1,76 @@
+09:36:29 [INFO] backtest: ============================================================
+Backtest: custom + lgbm + weekly_top5
+============================================================
+09:36:29 [INFO] backtest:      Run ID: run_20260419_093629
+09:36:29 [INFO] backtest:      Factor: custom
+09:36:29 [INFO] backtest:      Model: lgbm
+09:36:29 [INFO] backtest:      Strategy: weekly_top5
+09:36:29 [INFO] backtest:      Top N: 5
+09:36:29 [INFO] backtest: ============================================================
+Step 1: Loading Data
+============================================================
+09:36:30 [INFO] backtest:      Records: 613352
+09:36:30 [INFO] backtest:      Symbols: 280
+09:36:30 [INFO] backtest: ============================================================
+Step 2: Loading Factors
+============================================================
+09:36:32 [INFO] backtest:      Features: 114
+09:36:32 [INFO] backtest: ============================================================
+Step 3: Computing Labels
+============================================================
+09:36:32 [INFO] backtest:      Labels: 261442
+09:36:32 [INFO] backtest: ============================================================
+Step 4: Aligning Data
+============================================================
+09:36:32 [INFO] backtest:      Aligned: 261194
+09:36:32 [INFO] backtest: ============================================================
+Step 5: Training Model
+============================================================
+09:36:32 [INFO] backtest:      Train: 195261
+09:36:32 [INFO] backtest:      Valid: 195261
+09:36:34 [INFO] backtest:      Model: LGBM trained
+09:36:34 [INFO] backtest:      Validation IC: 0.3322
+09:36:34 [INFO] backtest: ============================================================
+Step 6: Generating Predictions
+============================================================
+09:36:34 [INFO] backtest:      Predictions: 65814
+09:36:34 [INFO] backtest: ============================================================
+Step 7: Generating Signals
+============================================================
+09:36:34 [INFO] backtest:      Signals: 245
+09:36:34 [INFO] backtest: ============================================================
+Step 8: Running Backtest
+============================================================
+09:36:34 [INFO] backtest: ============================================================
+Performance
+============================================================
+09:36:34 [INFO] backtest:   --------------+--------
+09:36:34 [INFO] backtest:   Metric        | Value  
+09:36:34 [INFO] backtest:   --------------+--------
+09:36:34 [INFO] backtest:   Annual Return | 67.74% 
+09:36:34 [INFO] backtest:   Sharpe        | 1.70   
+09:36:34 [INFO] backtest:   Max Drawdown  | -13.94%
+09:36:34 [INFO] backtest:   Win Rate      | 48.13% 
+09:36:34 [INFO] backtest:   Total Trades  | 31     
+09:36:34 [INFO] backtest:   --------------+--------
+09:36:34 [INFO] backtest: ============================================================
+Step 9: Saving Results
+============================================================
+09:36:34 [INFO] backtest:      Report: E:\CODE\trading\experiment_store\run_20260419_093629\report.md
+09:36:34 [INFO] backtest: ============================================================
+Step 10: Generating Charts
+============================================================
+09:36:35 [INFO] backtest:      Charts generated: 5
+09:36:35 [INFO] backtest:      equity_curve: equity_curve.png
+09:36:35 [INFO] backtest:      monthly_returns: monthly_returns.png
+09:36:35 [INFO] backtest:      trade_distribution: trade_distribution.png
+09:36:35 [INFO] backtest:      performance_summary: performance_summary.png
+09:36:35 [INFO] backtest:      signals_timeline: signals_timeline.png
+09:36:35 [WARNING] backtest: Cannot create symlink (WinError 1314): [WinError 1314] 客户端没有所需的特权。: 'E:\\CODE\\trading\\experiment_store\\run_20260419_093629' -> 'E:\\CODE\\trading\\experiment_store\\latest'
+09:36:35 [INFO] backtest: Falling back to directory copy
+09:36:35 [INFO] backtest: Copied results to latest (symlink not available)
+09:36:35 [INFO] backtest: ============================================================
+Complete
+============================================================
+09:36:35 [INFO] backtest:      Results: E:\CODE\trading\experiment_store\run_20260419_093629
+09:36:35 [INFO] backtest:      Report: E:\CODE\trading\experiment_store\run_20260419_093629\report.md

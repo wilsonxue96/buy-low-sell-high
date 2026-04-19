@@ -371,7 +371,7 @@ Examples:
 
     # 3. 计算标签
     log_section(logger, "Step 3: Computing Labels")
-    label_series = data['close'].unstack('symbol').pct_change(-5).stack('symbol')
+    label_series = data['close'].unstack('symbol').pct_change(-5, fill_method=None).stack('symbol')
     label_series = label_series.dropna()
     label_series.name = 'label'
     log_result(logger, "Labels", len(label_series))
@@ -507,16 +507,26 @@ Examples:
     # 更新 latest 链接
     latest_link = EXPERIMENT_STORE / "latest"
     try:
-        if latest_link.exists() or latest_link.is_symlink():
+        # 先删除现有的 latest（无论是符号链接还是目录）
+        if latest_link.is_symlink():
             latest_link.unlink()
+        elif latest_link.exists():
+            import shutil
+            # 如果是目录，删除它
+            shutil.rmtree(latest_link)
+        # 创建符号链接
         latest_link.symlink_to(exp_dir, target_is_directory=True)
-    except Exception as e:
-        # Windows 上可能需要不同的处理方式
+        logger.info(f"Updated latest symlink to {exp_dir.name}")
+    except OSError as e:
+        # Windows 上符号链接可能失败（需要管理员权限或开发者模式）
+        # 使用复制替代方案
         import shutil
-        latest_backup = EXPERIMENT_STORE / "latest_backup"
+        logger.warning(f"Cannot create symlink (WinError {e.winerror if hasattr(e, 'winerror') else 'N/A'}): {e}")
+        logger.info("Falling back to directory copy")
         if latest_link.exists():
-            shutil.move(str(latest_link), str(latest_backup))
+            shutil.rmtree(latest_link)
         shutil.copytree(exp_dir, latest_link, dirs_exist_ok=True)
+        logger.info(f"Copied results to latest (symlink not available)")
 
     log_section(logger, "Complete")
     log_result(logger, "Results", str(exp_dir))

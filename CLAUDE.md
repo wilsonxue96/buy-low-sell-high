@@ -17,34 +17,22 @@ python run_backtest.py
 python run_backtest.py --config path/to/config.json
 
 # 保存当前配置为 JSON
-python run_backtest.py --save-config my_config.json
+python run_backtest.py --factor alpha158 --save-config my_config.json
 
-# 命令行参数覆盖配置文件（保持向后兼容）
-python run_backtest.py --factor alpha158 --top-n 10
-python run_backtest.py --factor custom_combo
+# 命令行参数覆盖配置文件
+python run_backtest.py --factor custom_combo --top-n 10
 ```
 
-### 配置文件格式
+### 配置文件格式 (`configs/best.json`)
 
-配置文件 `configs/best.json` 结构：
 ```json
 {
   "version": 1,
-  "factor": {"type": "custom", "params": {}},
-  "model": {
-    "type": "lgbm",
-    "params": {
-      "n_estimators": 200,
-      "learning_rate": 0.05,
-      "max_depth": 8
-    }
-  },
+  "factor": {"type": "custom"},
+  "model": {"type": "lgbm", "params": {"n_estimators": 200}},
   "strategy": {"type": "weekly_top5", "top_n": 5},
   "backtest": {
-    "train_start": "2021-01-01",
-    "train_end": "2023-12-31",
-    "test_start": "2024-01-01",
-    "test_end": "2024-12-31",
+    "train_start": "2021-01-01", "test_end": "2024-12-31",
     "initial_capital": 10000000
   }
 }
@@ -56,14 +44,17 @@ python run_backtest.py --factor custom_combo
 python -m pytest tests/ -v
 
 # 运行单个测试文件
-python -m pytest tests/unit/test_strategies.py -v
+python -m pytest tests/unit/test_config_loader.py -v
 
-# 带详细输出
-python -m pytest tests/ -v --tb=short
+# 运行特定测试
+python -m pytest tests/unit/test_config_loader.py::TestConfigLoader::test_load_valid_config -v
 ```
 
 ### CLI 命令
 ```bash
+# 环境检查
+python -m cli.env
+
 # 因子评估
 python -m cli.factor eval --market csi300
 
@@ -93,26 +84,24 @@ python -m cli.experiment show --run-id run_20260418_120000
 | 因子库 | `trading_system/factors/` | AlphaPulse, QuantEdge, RSRS |
 | 模型 | `trading_system/models/ranker.py` | LGBM 回归/排序 |
 
-### 配置与实验存储结构
-```
-configs/                       # JSON 配置文件
-├── best.json                  # 最佳配置模板（默认）
+### 实验存储结构
 
+```
 experiment_store/
-├── latest/                    # 最新实验软链接
-├── reports/                   # 历史报告
-├── run_YYYYMMDD_HHMMSS/       # 每次实验
-    ├── config.json            # 实验配置（自动保存）
-    ├── model.pkl              # 训练模型
-    ├── report.md              # 实验报告
-    ├── equity_curve.csv       # 净值曲线
-    ├── trades.csv             # 交易记录
-    ├── signals.csv            # 交易信号
+├── latest/                    # 最新实验（符号链接）
+├── reports/                   # 历史报告统一存放
+└── run_YYYYMMDD_HHMMSS/       # 每次实验
+    ├── config.json             # 实验配置（自动保存）
+    ├── model.pkl               # 训练模型
     ├── factor_list.txt        # 因子列表
-    └── charts/                # PNG 图表
-        ├── equity_curve.png
-        ├── monthly_returns.png
-        └── performance_summary.png
+    ├── signals.csv             # 调仓信号
+    ├── trades.csv              # 交易记录
+    ├── equity_curve.csv        # 净值曲线
+    ├── charts/                 # 图表（PNG）
+    │   ├── equity_curve.png
+    │   ├── monthly_returns.png
+    │   └── performance_summary.png
+    └── report.md               # 实验报告
 ```
 
 ### 因子配置
@@ -126,23 +115,22 @@ experiment_store/
 ## 关键路径常量
 
 在 `trading_system/common.py` 中定义：
-- `PROJECT_ROOT` - 项目根目录
-- `EXPERIMENT_STORE` - 实验存储目录
-- `FACTOR_STORE` - 因子存储目录
-- `MODEL_STORE` - 模型存储目录
+- `PROJECT_ROOT` — 项目根目录
+- `EXPERIMENT_STORE` — 实验输出目录（包含 `latest/` 和 `run_YYYYMMDD_HHMMSS/` 子目录）
+- `FACTOR_STORE` — 因子缓存目录
+- `MODEL_STORE` — 模型缓存目录
+- `LOG_DIR` — 日志目录
 
 ## 注意事项
 
-1. **Windows 环境**：`conda activate trading` 环境名
-2. **qlib 数据路径**：`C:\Users\Wilson\.qlib\qlib_data\cn_data`
-3. **默认因子配置**：`custom`（AlphaPulse+QuantEdge）表现最佳
-4. **回测区间**：默认 2024-01-01 ~ 2024-12-31
-5. **配置文件**：支持 JSON 格式，默认 `configs/best.json`，支持 `--config` 指定其他文件
+1. **环境**：`conda activate trading`
+2. **qlib 数据**：`C:\Users\Wilson\.qlib\qlib_data\cn_data`
+3. **快速参考**：[QUICK_START.md](./QUICK_START.md) — 5分钟上手指南
 
-## 回测结果参考
+## 回测结果（2024年测试集）
 
 | 配置 | 年化收益 | Sharpe | 最大回撤 |
 |------|----------|--------|----------|
-| alpha158 | 12.28% | 0.17 | -35.08% |
-| custom | 30.83% | 0.70 | -20.86% |
-| custom_combo | 37.47% | 0.86 | -20.95% |
+| **custom** | **67.79%** | **1.67** | **-14.17%** |
+
+推荐使用 `--factor custom`（默认配置）。

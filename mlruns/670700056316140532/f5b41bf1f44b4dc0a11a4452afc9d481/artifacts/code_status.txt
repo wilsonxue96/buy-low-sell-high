@@ -1,0 +1,207 @@
+On branch main
+Your branch is ahead of 'origin/main' by 10 commits.
+  (use "git push" to publish your local commits)
+
+Changes not staged for commit:
+  (use "git add/rm <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   CLAUDE.md
+	modified:   QUICK_START.md
+	modified:   README.md
+	modified:   docs/algorithms/models.md
+	modified:   docs/algorithms/objectives.md
+	modified:   docs/factors/index.md
+	modified:   docs/getting-started/environment.md
+	modified:   docs/getting-started/faq.md
+	modified:   docs/index.md
+	modified:   docs/pipeline/02-factors.md
+	modified:   docs/pipeline/06-training.md
+	modified:   docs/pipeline/overview.md
+	deleted:    factor_store/latest/dropped.csv
+	modified:   factor_store/latest/factor_list.txt
+	modified:   factor_store/latest/metadata.json
+	modified:   factor_store/latest/metrics.csv
+	deleted:    factor_store/latest/selected.csv
+	modified:   model_store/latest/metadata.json
+	modified:   raw_stock_data/000100.csv
+	modified:   raw_stock_data/000338.csv
+	modified:   raw_stock_data/000408.csv
+	modified:   raw_stock_data/000425.csv
+	modified:   raw_stock_data/000538.csv
+	modified:   raw_stock_data/000596.csv
+	modified:   raw_stock_data/000661.csv
+	modified:   raw_stock_data/000725.csv
+	modified:   raw_stock_data/000776.csv
+	modified:   raw_stock_data/000895.csv
+	modified:   raw_stock_data/000963.csv
+	modified:   raw_stock_data/000977.csv
+	modified:   raw_stock_data/001979.csv
+	modified:   raw_stock_data/002001.csv
+	modified:   raw_stock_data/002142.csv
+	modified:   raw_stock_data/002179.csv
+	modified:   raw_stock_data/002230.csv
+	modified:   raw_stock_data/002236.csv
+	modified:   raw_stock_data/002252.csv
+	modified:   raw_stock_data/002304.csv
+	modified:   raw_stock_data/002311.csv
+	modified:   raw_stock_data/002352.csv
+	modified:   raw_stock_data/002371.csv
+	modified:   raw_stock_data/002415.csv
+	modified:   raw_stock_data/002460.csv
+	modified:   raw_stock_data/002466.csv
+	modified:   raw_stock_data/002594.csv
+	modified:   raw_stock_data/002600.csv
+	modified:   raw_stock_data/002625.csv
+	modified:   raw_stock_data/002709.csv
+	modified:   raw_stock_data/002736.csv
+	modified:   raw_stock_data/002916.csv
+	modified:   raw_stock_data/003816.csv
+	modified:   raw_stock_data/300014.csv
+	modified:   raw_stock_data/300059.csv
+	modified:   raw_stock_data/300122.csv
+	modified:   raw_stock_data/300251.csv
+	modified:   raw_stock_data/300308.csv
+	modified:   raw_stock_data/300442.csv
+	modified:   raw_stock_data/300502.csv
+	modified:   raw_stock_data/300628.csv
+	modified:   raw_stock_data/300760.csv
+	modified:   raw_stock_data/301236.csv
+	modified:   raw_stock_data/302132.csv
+	modified:   raw_stock_data/600019.csv
+	modified:   raw_stock_data/600025.csv
+	modified:   raw_stock_data/600026.csv
+	modified:   raw_stock_data/600039.csv
+	modified:   raw_stock_data/600050.csv
+	modified:   raw_stock_data/600089.csv
+	modified:   raw_stock_data/600115.csv
+	modified:   raw_stock_data/600150.csv
+	modified:   raw_stock_data/600233.csv
+	modified:   raw_stock_data/600346.csv
+	modified:   raw_stock_data/600415.csv
+	modified:   raw_stock_data/600426.csv
+	modified:   raw_stock_data/600436.csv
+	modified:   raw_stock_data/600482.csv
+	modified:   raw_stock_data/600489.csv
+	modified:   raw_stock_data/600515.csv
+	modified:   raw_stock_data/600522.csv
+	modified:   raw_stock_data/600547.csv
+	modified:   raw_stock_data/600570.csv
+	modified:   raw_stock_data/600600.csv
+	modified:   raw_stock_data/600674.csv
+	modified:   raw_stock_data/600690.csv
+	modified:   raw_stock_data/600803.csv
+	modified:   raw_stock_data/600809.csv
+	modified:   raw_stock_data/600845.csv
+	modified:   raw_stock_data/600875.csv
+	modified:   raw_stock_data/600886.csv
+	modified:   raw_stock_data/600926.csv
+	modified:   raw_stock_data/600930.csv
+	modified:   raw_stock_data/600938.csv
+	modified:   raw_stock_data/601009.csv
+	modified:   raw_stock_data/601012.csv
+	modified:   raw_stock_data/601018.csv
+	modified:   raw_stock_data/601058.csv
+	modified:   raw_stock_data/601059.csv
+	modified:   raw_stock_data/601077.csv
+	modified:   raw_stock_data/601088.csv
+	modified:   raw_stock_data/601111.csv
+	modified:   raw_stock_data/601136.csv
+	modified:   raw_stock_data/601138.csv
+	modified:   raw_stock_data/601225.csv
+	modified:   raw_stock_data/601229.csv
+	modified:   raw_stock_data/601236.csv
+	modified:   raw_stock_data/601238.csv
+	modified:   raw_stock_data/601298.csv
+	modified:   raw_stock_data/601318.csv
+	modified:   raw_stock_data/601319.csv
+	modified:   raw_stock_data/601377.csv
+	modified:   raw_stock_data/601618.csv
+	modified:   raw_stock_data/601628.csv
+	modified:   raw_stock_data/601658.csv
+	modified:   raw_stock_data/601669.csv
+	modified:   raw_stock_data/601688.csv
+	modified:   raw_stock_data/601689.csv
+	modified:   raw_stock_data/601698.csv
+	modified:   raw_stock_data/601728.csv
+	modified:   raw_stock_data/601766.csv
+	modified:   raw_stock_data/601800.csv
+	modified:   raw_stock_data/601808.csv
+	modified:   raw_stock_data/601868.csv
+	modified:   raw_stock_data/601872.csv
+	modified:   raw_stock_data/601881.csv
+	modified:   raw_stock_data/601898.csv
+	modified:   raw_stock_data/601899.csv
+	modified:   raw_stock_data/601939.csv
+	modified:   raw_stock_data/601988.csv
+	modified:   raw_stock_data/603260.csv
+	modified:   raw_stock_data/603296.csv
+	modified:   raw_stock_data/603369.csv
+	modified:   raw_stock_data/603893.csv
+	modified:   raw_stock_data/605117.csv
+	modified:   raw_stock_data/688012.csv
+	modified:   raw_stock_data/688111.csv
+	modified:   raw_stock_data/688169.csv
+	modified:   raw_stock_data/688256.csv
+	modified:   raw_stock_data/688271.csv
+	deleted:    task_plan.md
+	deleted:    task_strategy_top5.md
+	modified:   tests/unit/__pycache__/test_custom_factors.cpython-310-pytest-9.0.2.pyc
+	modified:   trading_system/__pycache__/__init__.cpython-310.pyc
+	modified:   trading_system/__pycache__/common.cpython-310.pyc
+	modified:   trading_system/__pycache__/factor_eval.cpython-310.pyc
+	modified:   trading_system/__pycache__/pipeline.cpython-310.pyc
+	modified:   trading_system/factors/__pycache__/__init__.cpython-310.pyc
+	modified:   trading_system/factors/__pycache__/custom_factors.cpython-310.pyc
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	__pycache__/evaluate_factors.cpython-310.pyc
+	__pycache__/run_backtest.cpython-311.pyc
+	cli/__pycache__/experiment.cpython-310.pyc
+	experiment_store/reports/factor_eval_20260419_092706.csv
+	experiment_store/run_20260419_082507/
+	experiment_store/run_20260419_082523/
+	experiment_store/run_20260419_091313/
+	experiment_store/run_20260419_091441/
+	experiment_store/run_20260419_091852/
+	factor_store/run_20260419_082042/
+	factor_store/run_20260419_092253/
+	factor_store/run_20260419_092706/
+	log/backtest_20260419_082507.log
+	log/backtest_20260419_082523.log
+	log/backtest_20260419_091313.log
+	log/backtest_20260419_091441.log
+	log/backtest_20260419_091852.log
+	log/factor_eval_20260419_092302.log
+	mlruns/670700056316140532/f5b41bf1f44b4dc0a11a4452afc9d481/
+	model_store/run_20260419_082043/
+	model_store/run_20260419_092253/
+	tests/integration/__pycache__/test_factor_evaluation_label.cpython-310-pytest-9.0.2.pyc
+	tests/integration/__pycache__/test_full_pipeline.cpython-310-pytest-9.0.2.pyc
+	tests/unit/__pycache__/test_backtest.cpython-310-pytest-9.0.2.pyc
+	tests/unit/__pycache__/test_backtest_config.cpython-310-pytest-9.0.2.pyc
+	tests/unit/__pycache__/test_backtest_config.cpython-311-pytest-9.0.2.pyc
+	tests/unit/__pycache__/test_config_loader.cpython-310-pytest-9.0.2.pyc
+	tests/unit/__pycache__/test_config_loader.cpython-311-pytest-9.0.2.pyc
+	tests/unit/__pycache__/test_experiment_cli.cpython-310-pytest-9.0.2.pyc
+	tests/unit/__pycache__/test_strategies.cpython-310-pytest-9.0.2.pyc
+	trading_system/__pycache__/backtest_config.cpython-310.pyc
+	trading_system/__pycache__/backtest_config.cpython-311.pyc
+	trading_system/__pycache__/charts.cpython-310.pyc
+	trading_system/__pycache__/config_loader.cpython-310.pyc
+	trading_system/__pycache__/config_loader.cpython-311.pyc
+	trading_system/__pycache__/data.cpython-310.pyc
+	trading_system/__pycache__/report_generator.cpython-310.pyc
+	trading_system/backtest/__pycache__/__init__.cpython-310.pyc
+	trading_system/backtest/__pycache__/cost.cpython-310.pyc
+	trading_system/backtest/__pycache__/engine.cpython-310.pyc
+	trading_system/backtest/__pycache__/recorder.cpython-310.pyc
+	trading_system/factors/__pycache__/alpha_pulse.cpython-310.pyc
+	trading_system/factors/__pycache__/new_factor_groups.cpython-310.pyc
+	trading_system/factors/__pycache__/quant_edge.cpython-310.pyc
+	trading_system/strategies/__pycache__/__init__.cpython-310.pyc
+	trading_system/strategies/__pycache__/base.cpython-310.pyc
+	trading_system/strategies/__pycache__/registry.cpython-310.pyc
+	trading_system/strategies/__pycache__/weekly_top5.cpython-310.pyc
+
+no changes added to commit (use "git add" and/or "git commit -a")

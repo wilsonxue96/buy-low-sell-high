@@ -1,6 +1,6 @@
 {
-  "experiment_dir": "E:\\CODE\\trading\\experiment_store\\run_20260418_194955",
-  "generated_at": "2026-04-18T19:50:01.225654",
+  "experiment_dir": "E:\\CODE\\trading\\experiment_store\\run_20260419_113850",
+  "generated_at": "2026-04-19T11:39:04.145995",
   "config": {
     "strategy": "weekly_top5_custom",
     "factor_set": "custom",
@@ -11,16 +11,16 @@
     "n_features": 114,
     "top_n": 5
   },
-  "report_path": "E:\\CODE\\trading\\experiment_store\\run_20260418_194955\\report.md",
+  "report_path": "E:\\CODE\\trading\\experiment_store\\run_20260419_113850\\report.md",
   "performance": {
-    "annual_return": 0.3043788082157268,
-    "annual_vol": 0.3916347120798011,
-    "sharpe": 0.700598797176636,
-    "max_drawdown": -0.20782377477179637,
-    "win_rate": 0.46473029045643155,
-    "total_return": 0.28933647751846836,
-    "total_trades": 25,
-    "profit_loss_ratio": 1.2097456669898448,
-    "final_equity": 12876627.3446
+    "annual_return": 1.2056598863515244,
+    "annual_vol": 0.558507798714651,
+    "sharpe": 2.105001736873122,
+    "max_drawdown": -0.18583525367079662,
+    "win_rate": 0.5020746887966805,
+    "total_return": 1.1308006213167778,
+    "total_trades": 59,
+    "profit_loss_ratio": 2.2917300403465113,
+    "final_equity": 21280347.846
   }
 }
