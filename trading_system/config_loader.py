@@ -6,10 +6,10 @@ and validating them against the expected schema.
 
 import json
 import os
-from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Optional
 
+from .backtest_config import BacktestConfig
 
 # Valid configuration options
 VALID_FACTOR_TYPES = {"alpha158", "custom", "custom_combo"}
@@ -22,41 +22,6 @@ class ConfigValidationError(Exception):
     """Exception raised when configuration validation fails."""
 
     pass
-
-
-@dataclass
-class BacktestConfig:
-    """Configuration container for backtest parameters.
-
-    Attributes:
-        factor_type: Type of factor to use (alpha158, custom, custom_combo)
-        factor_params: Additional parameters for factor
-        model_type: Type of model to use (lgbm)
-        model_params: Additional parameters for model
-        strategy_type: Type of strategy to use (weekly_top5)
-        top_n: Number of top stocks to hold
-        train_start: Training period start date
-        train_end: Training period end date
-        test_start: Test period start date
-        test_end: Test period end date
-        initial_capital: Initial capital for backtest
-        commission_rate: Commission rate for trades
-        slippage: Slippage rate for trades
-    """
-
-    factor_type: str
-    factor_params: dict
-    model_type: str
-    model_params: dict
-    strategy_type: str
-    top_n: int
-    train_start: str
-    train_end: str
-    test_start: str
-    test_end: str
-    initial_capital: float
-    commission_rate: float
-    slippage: float
 
 
 class ConfigLoader:
@@ -186,35 +151,10 @@ class ConfigLoader:
         Returns:
             Dictionary containing default configuration template.
         """
-        return {
-            "version": 1,
-            "factor": {
-                "type": "custom",
-                "params": {},
-            },
-            "model": {
-                "type": "lgbm",
-                "params": {
-                    "n_estimators": 200,
-                    "learning_rate": 0.05,
-                    "max_depth": 6,
-                    "num_leaves": 31,
-                },
-            },
-            "strategy": {
-                "type": "weekly_top5",
-                "top_n": 5,
-            },
-            "backtest": {
-                "train_start": "2021-01-01",
-                "train_end": "2023-12-31",
-                "test_start": "2024-01-01",
-                "test_end": "2024-12-31",
-                "initial_capital": 10000000,
-                "commission_rate": 0.0003,
-                "slippage": 0.0001,
-            },
-        }
+        from .backtest_config import BacktestConfig
+        template = BacktestConfig.get_default_template()
+        template["version"] = 1
+        return template
 
     @staticmethod
     def save_template(path: str) -> None:
