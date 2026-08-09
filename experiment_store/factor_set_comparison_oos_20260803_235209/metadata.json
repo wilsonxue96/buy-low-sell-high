@@ -1,0 +1,13 @@
+{
+  "factor_sets": [
+    "alpha158"
+  ],
+  "requested_start": "2021-01-01",
+  "requested_end": "2026-07-31",
+  "actual_start": "2021-01-04",
+  "actual_end": "2026-04-03",
+  "forward_return_horizon": 5,
+  "n_common_samples": 337692,
+  "n_common_trading_days": 1271,
+  "label": "close[t+horizon] / close[t] - 1"
+}

@@ -9,18 +9,45 @@
 """
 
 import os
+import tempfile
 from pathlib import Path
 from typing import Dict, Any
+
+# Matplotlib otherwise attempts to create its cache under the user's home
+# directory, which may be read-only in batch or container environments.
+_MPL_CACHE_DIR = Path(tempfile.gettempdir()) / "buy-low-sell-high-matplotlib"
+_MPL_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+os.environ.setdefault("MPLCONFIGDIR", str(_MPL_CACHE_DIR))
+os.environ.setdefault("XDG_CACHE_HOME", str(_MPL_CACHE_DIR))
 
 import matplotlib
 matplotlib.use('Agg')  # 非交互式后端
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
+from matplotlib import font_manager
 import numpy as np
 import pandas as pd
 
-# 设置中文字体
-plt.rcParams['font.sans-serif'] = ['SimHei', 'Microsoft YaHei', 'Arial Unicode MS']
+
+def _configure_chinese_font() -> str:
+    """Select an installed CJK font without emitting Matplotlib findfont warnings."""
+    candidates = (
+        "Noto Sans CJK SC",
+        "Microsoft YaHei",
+        "SimHei",
+        "PingFang SC",
+        "WenQuanYi Zen Hei",
+    )
+    available_fonts = {font.name for font in font_manager.fontManager.ttflist}
+    selected_font = next(
+        (font_name for font_name in candidates if font_name in available_fonts),
+        "DejaVu Sans",
+    )
+    plt.rcParams['font.sans-serif'] = [selected_font]
+    return selected_font
+
+
+_configure_chinese_font()
 plt.rcParams['axes.unicode_minus'] = False
 
 

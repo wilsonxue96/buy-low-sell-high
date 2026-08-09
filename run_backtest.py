@@ -80,7 +80,11 @@ def load_factor_alpha158(data: pd.DataFrame, start: str, end: str) -> pd.DataFra
     )
     dataset = create_alpha158_dataset(task)
     df_all = dataset.prepare("train", col_set=["feature"])
-    return df_all["feature"]
+    features = df_all["feature"].copy()
+    features = features.dropna(how="all", axis=1)
+    if isinstance(features.index, pd.MultiIndex):
+        features.index = features.index.set_names(["date", "symbol"])
+    return features.sort_index()
 
 
 def load_factor_custom(data: pd.DataFrame) -> pd.DataFrame:

@@ -22,7 +22,7 @@ echo "Log file: $LOG_FILE"
 echo ""
 
 # Run training and capture output
-conda activate trading && cd "$(dirname "$0")" && \
+conda activate trade && cd "$(dirname "$0")" && \
     python -m cli.train compare --gpu --report 2>&1 | tee "$LOG_FILE"
 
 EXIT_CODE=$PIPESTATUS[0]

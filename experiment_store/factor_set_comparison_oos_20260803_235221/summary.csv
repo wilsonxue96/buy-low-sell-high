@@ -1,0 +1,2 @@
+factor_set,n_factors,mean_rank_ic,mean_rank_ic_ir,positive_rank_ic_factors,rank_ic_ir_ge_0_1,top_factor,top_factor_rank_ic,top_factor_rank_ic_ir,report_path
+custom,122,-0.003677,-0.038455,46,29,MOM5,0.025889,0.210337,/home/wilson/workspace/buy-low-sell-high/experiment_store/factor_set_comparison_oos_20260803_235221/custom/factor_eval_20260803_235223.md

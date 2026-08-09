@@ -1,0 +1,74 @@
+12:52:39 [INFO] backtest: ============================================================
+Backtest: custom_combo + lgbm + weekly_top5
+============================================================
+12:52:39 [INFO] backtest:      Run ID: run_20260805_125239
+12:52:39 [INFO] backtest:      Factor: custom_combo
+12:52:39 [INFO] backtest:      Model: lgbm
+12:52:39 [INFO] backtest:      Strategy: weekly_top5
+12:52:39 [INFO] backtest:      Top N: 5
+12:52:39 [INFO] backtest: ============================================================
+Step 1: Loading Data
+============================================================
+12:52:40 [INFO] backtest:      Records: 685191
+12:52:40 [INFO] backtest:      Symbols: 311
+12:52:40 [INFO] backtest: ============================================================
+Step 2: Loading Factors
+============================================================
+12:52:56 [INFO] backtest:      Features: 279
+12:52:56 [INFO] backtest: ============================================================
+Step 3: Computing Labels
+============================================================
+12:52:56 [INFO] backtest:      Labels: 281775
+12:52:56 [INFO] backtest: ============================================================
+Step 4: Aligning Data
+============================================================
+12:52:56 [INFO] backtest:      Aligned: 254321
+12:52:56 [INFO] backtest: ============================================================
+Step 5: Training Model
+============================================================
+12:52:57 [INFO] backtest:      Train: 187822
+12:52:57 [INFO] backtest:      Valid: 187822
+12:53:06 [INFO] backtest:      Model: LGBM trained
+12:53:06 [INFO] backtest:      Validation IC: 0.3815
+12:53:06 [INFO] backtest: ============================================================
+Step 6: Generating Predictions
+============================================================
+12:53:06 [INFO] backtest:      Predictions: 63897
+12:53:06 [INFO] backtest: ============================================================
+Step 7: Generating Signals
+============================================================
+12:53:06 [INFO] backtest:      Signals: 245
+12:53:06 [INFO] backtest: ============================================================
+Step 8: Running Backtest
+============================================================
+12:53:06 [INFO] backtest: ============================================================
+Performance
+============================================================
+12:53:06 [INFO] backtest:   --------------+--------
+12:53:06 [INFO] backtest:   Metric        | Value  
+12:53:06 [INFO] backtest:   --------------+--------
+12:53:06 [INFO] backtest:   Annual Return | 28.12% 
+12:53:06 [INFO] backtest:   Sharpe        | 0.73   
+12:53:06 [INFO] backtest:   Max Drawdown  | -16.09%
+12:53:06 [INFO] backtest:   Win Rate      | 47.72% 
+12:53:06 [INFO] backtest:   Total Trades  | 26     
+12:53:06 [INFO] backtest:   --------------+--------
+12:53:06 [INFO] backtest: ============================================================
+Step 9: Saving Results
+============================================================
+12:53:07 [INFO] backtest:      Report: /home/wilson/workspace/buy-low-sell-high/experiment_store/run_20260805_125239/report.md
+12:53:07 [INFO] backtest: ============================================================
+Step 10: Generating Charts
+============================================================
+12:53:07 [INFO] backtest:      Charts generated: 5
+12:53:07 [INFO] backtest:      equity_curve: equity_curve.png
+12:53:07 [INFO] backtest:      monthly_returns: monthly_returns.png
+12:53:07 [INFO] backtest:      trade_distribution: trade_distribution.png
+12:53:07 [INFO] backtest:      performance_summary: performance_summary.png
+12:53:07 [INFO] backtest:      signals_timeline: signals_timeline.png
+12:53:07 [INFO] backtest: Updated latest symlink to run_20260805_125239
+12:53:07 [INFO] backtest: ============================================================
+Complete
+============================================================
+12:53:07 [INFO] backtest:      Results: /home/wilson/workspace/buy-low-sell-high/experiment_store/run_20260805_125239
+12:53:07 [INFO] backtest:      Report: /home/wilson/workspace/buy-low-sell-high/experiment_store/run_20260805_125239/report.md

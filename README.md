@@ -8,7 +8,7 @@
 
 ```bash
 # 1. 环境检查
-conda activate trading
+conda activate trade
 python -m cli.env
 
 # 2. 一键回测（推荐）

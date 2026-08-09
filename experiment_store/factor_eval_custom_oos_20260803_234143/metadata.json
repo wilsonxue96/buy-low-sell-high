@@ -1,0 +1,10 @@
+{
+  "factor_set": "custom (AlphaPulse + QuantEdge)",
+  "evaluation_start": "2021-01-01",
+  "evaluation_end": "2021-12-31",
+  "forward_return_horizon": 5,
+  "n_factors": 122,
+  "n_samples": 67617,
+  "n_trading_days": 243,
+  "label": "close[t+horizon] / close[t] - 1"
+}

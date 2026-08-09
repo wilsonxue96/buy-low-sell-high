@@ -1,0 +1,3 @@
+factor_set,n_features,n_oof_days,rank_ic_mean,rank_ic_ir,delta_rank_ic,delta_ci_low,delta_ci_high,positive_folds,n_folds,seed_std,worst_year_delta,decision
+alpha158,157,1207,0.03217845561875152,0.2072387402212222,0.0,0.0,0.0,0,5,,0.0,baseline
+all_custom,130,1207,0.03631026221720971,0.24835495581858233,0.004131806598458189,-0.00828734379715332,0.01698285583128204,2,5,,-0.018421746956578465,preliminary_p1

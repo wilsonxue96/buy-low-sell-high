@@ -2,11 +2,11 @@
 
 ## Conda 环境
 
-**环境名**：`trading`
+**环境名**：`trade`
 
 ```bash
-conda create -n trading python=3.9
-conda activate trading
+conda create -n trade python=3.9
+conda activate trade
 ```
 
 ## 核心依赖
@@ -31,7 +31,7 @@ Qlib 数据路径：`C:\Users\Wilson\.qlib\qlib_data\cn_data`
 ## 验证环境
 
 ```bash
-conda activate trading
+conda activate trade
 python -m cli.env
 ```
 

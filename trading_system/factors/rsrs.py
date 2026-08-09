@@ -32,6 +32,8 @@ Usage:
 import numpy as np
 import pandas as pd
 
+from .ops import group_rolling, group_rolling_pair
+
 
 class RSRSFactorGenerator:
     """Compute RSRS factor family from raw OHLCV data."""
@@ -84,7 +86,7 @@ class RSRSFactorGenerator:
         results["RSRS_RIGHT_20_500"] = z_20_500 * beta_20 * r2_20
 
         df = pd.DataFrame(results, index=self.high.index)
-        return df
+        return df.replace([np.inf, -np.inf], np.nan)
 
     def compute_interactions(self, other_factors: pd.DataFrame) -> pd.DataFrame:
         """Compute interaction factors between RSRS and existing factors.
@@ -147,18 +149,11 @@ class RSRSFactorGenerator:
         h = self.high.astype(np.float64)
         l = self.low.astype(np.float64)
 
-        # Rolling mean (skip NaN)
-        h_mean = h.rolling(n, min_periods=n).mean()
-        l_mean = l.rolling(n, min_periods=n).mean()
-
-        # Rolling variance
-        h_var = h.rolling(n, min_periods=n).var()
-        l_var = l.rolling(n, min_periods=n).var()
-
-        # Rolling covariance: cov(x,y) = E[(x-mx)(y-my)]
-        dev_h = h - h_mean
-        dev_l = l - l_mean
-        cov_hl = (dev_h * dev_l).rolling(n, min_periods=n).sum() / (n - 1)
+        # All rolling statistics must be per instrument.  A plain rolling on
+        # the (date, instrument) panel would mix adjacent stocks.
+        h_var = group_rolling(h, n, "var")
+        l_var = group_rolling(l, n, "var")
+        cov_hl = group_rolling_pair(h, l, n, "cov")
 
         # Beta
         beta = cov_hl / l_var.replace(0, np.nan)
@@ -190,14 +185,10 @@ class RSRSFactorGenerator:
         # pandas groupby.rolling is the vectorized approach
         b = beta_series.astype(np.float64)
 
-        def _zscore_group(s):
-            mean_hist = s.rolling(m, min_periods=int(m * 0.5)).mean()
-            std_hist = s.rolling(m, min_periods=int(m * 0.5)).std()
-            return (s - mean_hist) / std_hist.replace(0, np.nan)
-
-        # Use groupby on instrument level (level 1 of MultiIndex)
-        z = b.groupby(level=1, group_keys=False).apply(_zscore_group)
-
-        # Reorder to match original index
-        z = z.reindex(b.index)
-        return z
+        # A z-score with only half of its requested history creates an
+        # apparently valid value immediately after the short beta warm-up.
+        # Keep the full M-day warm-up auditable and consistent with the other
+        # rolling factors.
+        mean_hist = group_rolling(b, m, "mean", min_periods=m)
+        std_hist = group_rolling(b, m, "std", min_periods=m)
+        return (b - mean_hist) / std_hist.replace(0, np.nan)

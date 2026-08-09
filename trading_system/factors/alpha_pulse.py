@@ -23,6 +23,8 @@ Usage:
 import numpy as np
 import pandas as pd
 
+from .ops import group_pct_change, group_rolling, group_rolling_pair, group_shift
+
 
 class AlphaPulseGenerator:
     """Compute AlphaPulse factors from raw price/volume data."""
@@ -47,13 +49,20 @@ class AlphaPulseGenerator:
         self.turnover = price_df.get("turnover") if use_turnover else None
         self.outstanding_share = price_df.get("outstanding_share") if use_turnover else None
 
-    def compute_all(self, flip_negative: bool = True, include_rsrs: bool = False) -> pd.DataFrame:
+    def compute_all(
+        self,
+        flip_negative: bool = False,
+        include_rsrs: bool = False,
+        include_experimental: bool = True,
+    ) -> pd.DataFrame:
         """Compute ALL custom factors, return joined DataFrame.
 
         Args:
             flip_negative: If True, flip factors that are consistently negative
                           (MOM, MADIST, RS, VOLAT) to make them positive alpha.
             include_rsrs: If True, include RSRS factor family.
+            include_experimental: If False, omit legacy factors whose formula
+                                  depends on unsupported intraday assumptions.
         """
         results = {}
         results.update(self._momentum_factors())
@@ -69,6 +78,12 @@ class AlphaPulseGenerator:
             results.update(self._turnover_factors())
 
         df = pd.DataFrame(results, index=self.close.index)
+
+        # GOLDEN_REV uses an unsupported fixed 0.618 split despite daily OHLC
+        # data containing no 10:00 observation.  Keep it available for legacy
+        # callers, but exclude it from audited research libraries explicitly.
+        if not include_experimental:
+            df = df.drop(columns=["GOLDEN_REV"], errors="ignore")
 
         # RSRS factor family (optional, computed on the full dataset)
         if include_rsrs:
@@ -87,7 +102,7 @@ class AlphaPulseGenerator:
         if flip_negative:
             df = self._flip_negative_factors(df)
 
-        return df
+        return df.replace([np.inf, -np.inf], np.nan)
 
     # ========================================================================
     # 1. Momentum Factors
@@ -96,11 +111,11 @@ class AlphaPulseGenerator:
     def _momentum_factors(self) -> dict:
         factors = {}
         for window in [3, 5, 10, 20]:
-            factors[f"MOM{window}"] = self.close.pct_change(window)
+            factors[f"MOM{window}"] = group_pct_change(self.close, window)
 
         # Acceleration: short momentum - long momentum
-        factors["MOM_ACC_5_20"] = self.close.pct_change(5) - self.close.pct_change(20)
-        factors["MOM_ACC_3_10"] = self.close.pct_change(3) - self.close.pct_change(10)
+        factors["MOM_ACC_5_20"] = group_pct_change(self.close, 5) - group_pct_change(self.close, 20)
+        factors["MOM_ACC_3_10"] = group_pct_change(self.close, 3) - group_pct_change(self.close, 10)
 
         return factors
 
@@ -110,24 +125,24 @@ class AlphaPulseGenerator:
 
     def _volatility_factors(self) -> dict:
         factors = {}
-        daily_ret = self.close.pct_change()
+        daily_ret = group_pct_change(self.close)
 
         for window in [5, 10, 20]:
             # Realized volatility
-            factors[f"VOLAT{window}"] = daily_ret.rolling(window).std()
+            factors[f"VOLAT{window}"] = group_rolling(daily_ret, window, "std")
 
             # Downside volatility (only negative returns)
             neg_ret = daily_ret.copy()
             neg_ret[neg_ret > 0] = 0
-            factors[f"DOWNVOL{window}"] = neg_ret.rolling(window).std()
+            factors[f"DOWNVOL{window}"] = group_rolling(neg_ret, window, "std")
 
             # Amplitude (high-low range) mean
-            amplitude = (self.high - self.low) / self.close.shift(1)
-            factors[f"AMPRANGE{window}"] = amplitude.rolling(window).mean()
+            amplitude = (self.high - self.low) / group_shift(self.close).replace(0, np.nan)
+            factors[f"AMPRANGE{window}"] = group_rolling(amplitude, window, "mean")
 
             # Downside/total vol ratio
-            total_vol = daily_ret.rolling(window).std()
-            downside_vol = neg_ret.rolling(window).std()
+            total_vol = group_rolling(daily_ret, window, "std")
+            downside_vol = group_rolling(neg_ret, window, "std")
             factors[f"DOWNRATIO{window}"] = downside_vol / total_vol.replace(0, np.nan)
 
         return factors
@@ -138,27 +153,32 @@ class AlphaPulseGenerator:
 
     def _volume_price_factors(self) -> dict:
         factors = {}
-        daily_ret = self.close.pct_change()
+        daily_ret = group_pct_change(self.close)
 
         # Price change * volume change (signed)
-        vol_change = self.volume.pct_change()
-        factors["PV_COOP"] = daily_ret.rolling(5).mean() * vol_change.rolling(5).mean()
+        vol_change = group_pct_change(self.volume)
+        factors["PV_COOP"] = group_rolling(daily_ret, 5, "mean") * group_rolling(vol_change, 5, "mean")
 
         for window in [5, 10, 20]:
             # Volume-price correlation
-            factors[f"VPCORR{window}"] = daily_ret.rolling(window).corr(self.volume.pct_change().rolling(window).mean().replace(0, np.nan))
+            factors[f"VPCORR{window}"] = group_rolling_pair(
+                daily_ret,
+                vol_change.replace(0, np.nan),
+                window,
+                "corr",
+            )
 
             # Volume Z-score
-            vol_mean = self.volume.rolling(window).mean()
-            vol_std = self.volume.rolling(window).std()
+            vol_mean = group_rolling(self.volume, window, "mean")
+            vol_std = group_rolling(self.volume, window, "std")
             factors[f"VOLZ{window}"] = (self.volume - vol_mean) / vol_std.replace(0, np.nan)
 
             # Turnover rate approximation (volume proxy)
-            factors[f"VOLMA{window}"] = vol_change.rolling(window).mean()
+            factors[f"VOLMA{window}"] = group_rolling(vol_change, window, "mean")
 
         # 放量上涨 / 缩量上涨: rising price with increasing/decreasing volume
-        price_up = daily_ret.rolling(5).mean() > 0
-        vol_up = vol_change.rolling(5).mean() > 0
+        price_up = group_rolling(daily_ret, 5, "mean") > 0
+        vol_up = group_rolling(vol_change, 5, "mean") > 0
         factors["VOL_UP_PRICE_UP"] = (price_up & vol_up).astype(float)
         factors["VOL_DOWN_PRICE_UP"] = (price_up & ~vol_up).astype(float)
 
@@ -170,11 +190,11 @@ class AlphaPulseGenerator:
 
     def _relative_strength_factors(self) -> dict:
         factors = {}
-        daily_ret = self.close.pct_change()
+        daily_ret = group_pct_change(self.close)
 
         for window in [5, 10, 20]:
             # Individual return - cross-sectional median return (approx: 0 for z-score)
-            factors[f"RS{window}"] = daily_ret.rolling(window).sum()
+            factors[f"RS{window}"] = group_rolling(daily_ret, window, "sum")
 
             # Cross-sectional rank of return (computed per-date below)
             pass
@@ -211,22 +231,22 @@ class AlphaPulseGenerator:
         factors = {}
 
         for window in [5, 10, 20, 60]:
-            ma = self.close.rolling(window).mean()
-            factors[f"MADIST{window}"] = self.close / ma - 1  # deviation from MA
+            ma = group_rolling(self.close, window, "mean")
+            factors[f"MADIST{window}"] = self.close / ma.replace(0, np.nan) - 1  # deviation from MA
 
         # MA ratio: MA5 / MA20 - 1 (golden cross / death cross signal)
-        ma5 = self.close.rolling(5).mean()
-        ma20 = self.close.rolling(20).mean()
-        factors["MA5_MA20"] = ma5 / ma20 - 1
+        ma5 = group_rolling(self.close, 5, "mean")
+        ma20 = group_rolling(self.close, 20, "mean")
+        factors["MA5_MA20"] = ma5 / ma20.replace(0, np.nan) - 1
 
         # MA10 / MA60
-        ma10 = self.close.rolling(10).mean()
-        ma60 = self.close.rolling(60).mean()
-        factors["MA10_MA60"] = ma10 / ma60 - 1
+        ma10 = group_rolling(self.close, 10, "mean")
+        ma60 = group_rolling(self.close, 60, "mean")
+        factors["MA10_MA60"] = ma10 / ma60.replace(0, np.nan) - 1
 
         # Price position relative to MA bands
-        factors["CLOSE_ABOVE_MA5"] = (self.close > self.close.rolling(5).mean()).astype(float)
-        factors["CLOSE_ABOVE_MA20"] = (self.close > self.close.rolling(20).mean()).astype(float)
+        factors["CLOSE_ABOVE_MA5"] = (self.close > ma5).astype(float)
+        factors["CLOSE_ABOVE_MA20"] = (self.close > ma20).astype(float)
 
         return factors
 
@@ -250,15 +270,15 @@ class AlphaPulseGenerator:
         
         # Overnight return: close(t-1) -> open(t)
         # Note: For first day of a stock, use previous close for calculation
-        on_ret = self.open / self.close.shift(1) - 1
+        on_ret = self.open / group_shift(self.close).replace(0, np.nan) - 1
         factors["ON_RET"] = on_ret
         
         # Intraday return: open(t) -> close(t)
-        id_ret = self.close / self.open - 1
+        id_ret = self.close / self.open.replace(0, np.nan) - 1
         factors["ID_RET"] = id_ret
         
         # Full day return (for reference)
-        full_ret = self.close / self.close.shift(1) - 1
+        full_ret = self.close / group_shift(self.close).replace(0, np.nan) - 1
         
         # Gold split reversal factor (昼夜分离反转因子)
         # Core logic: Intraday reversal is stronger in the afternoon (10:00-end)
@@ -280,31 +300,33 @@ class AlphaPulseGenerator:
         
         # Ratio of overnight vs intraday return
         # Positive = more overnight movement
-        factors["ON_ID_RATIO"] = on_ret / (np.abs(id_ret) + 1e-10)
+        factors["ON_ID_RATIO"] = on_ret / np.abs(id_ret).replace(0, np.nan)
         
         # Combined overnight + intraday factor (neutralized)
-        factors["DAY_SPLIT"] = on_ret + id_ret  # Same as full return but for clarity
+        factors["DAY_SPLIT"] = (1 + on_ret) * (1 + id_ret) - 1
         
         # Rolling statistics of overnight returns
         for window in [5, 10, 20]:
             # Mean overnight return (momentum of overnight)
-            factors[f"ON_MEAN{window}"] = on_ret.rolling(window).mean()
+            factors[f"ON_MEAN{window}"] = group_rolling(on_ret, window, "mean")
             
             # Std of overnight return (overnight volatility)
-            factors[f"ON_STD{window}"] = on_ret.rolling(window).std()
+            factors[f"ON_STD{window}"] = group_rolling(on_ret, window, "std")
             
             # Sum of overnight returns (cumulative overnight)
-            factors[f"ON_SUM{window}"] = on_ret.rolling(window).sum()
+            factors[f"ON_SUM{window}"] = group_rolling(on_ret, window, "sum")
             
             # Mean absolute overnight return (overnight activity)
-            factors[f"ON_ABS_MEAN{window}"] = np.abs(on_ret).rolling(window).mean()
+            factors[f"ON_ABS_MEAN{window}"] = group_rolling(np.abs(on_ret), window, "mean")
         
         # Interaction: overnight return * intraday return
         # Negative interaction suggests mean reversion
         factors["ON_ID_INTERACT"] = on_ret * id_ret
         
         # Gap up/down detection (significant overnight moves)
-        on_ret_zscore = (on_ret - on_ret.rolling(20).mean()) / (on_ret.rolling(20).std() + 1e-10)
+        on_ret_zscore = (on_ret - group_rolling(on_ret, 20, "mean")) / group_rolling(
+            on_ret, 20, "std"
+        ).replace(0, np.nan)
         factors["ON_GAP_ZSCORE"] = on_ret_zscore
         
         return factors
@@ -340,45 +362,47 @@ class AlphaPulseGenerator:
         
         # Rolling mean turnover (liquidity level)
         for window in [5, 10, 20, 60]:
-            factors[f"TURN_MA{window}"] = self.turnover.rolling(window).mean()
+            factors[f"TURN_MA{window}"] = group_rolling(self.turnover, window, "mean")
         
         # Rolling std of turnover (speculative intensity)
         for window in [5, 10, 20]:
-            factors[f"TURN_STD{window}"] = self.turnover.rolling(window).std()
+            factors[f"TURN_STD{window}"] = group_rolling(self.turnover, window, "std")
         
         # Turnover z-score (deviation from recent average)
         for window in [10, 20]:
-            turn_ma = self.turnover.rolling(window).mean()
-            turn_std = self.turnover.rolling(window).std()
-            factors[f"TURN_Z{window}"] = (self.turnover - turn_ma) / (turn_std + 1e-10)
+            turn_ma = group_rolling(self.turnover, window, "mean")
+            turn_std = group_rolling(self.turnover, window, "std")
+            factors[f"TURN_Z{window}"] = (self.turnover - turn_ma) / turn_std.replace(0, np.nan)
         
         # Turnover change rate (momentum of trading activity)
         for window in [5, 10, 20]:
-            factors[f"TURN_CHG{window}"] = self.turnover / (self.turnover.shift(window) + 1e-10) - 1
+            factors[f"TURN_CHG{window}"] = self.turnover / group_shift(
+                self.turnover, window
+            ).replace(0, np.nan) - 1
         
         # Turnover rank within day (cross-sectional)
         # This is computed in post-processing, not here
         
         # Amount per share (trading activity normalized by shares)
         if self.amount is not None and self.outstanding_share is not None:
-            amount_per_share = self.amount / (self.outstanding_share + 1e-10)
+            amount_per_share = self.amount / self.outstanding_share.replace(0, np.nan)
             factors["AMT_PER_SHARE"] = amount_per_share
             
             # Amount per share z-score
             for window in [10, 20]:
-                amt_ma = amount_per_share.rolling(window).mean()
-                amt_std = amount_per_share.rolling(window).std()
-                factors[f"AMT_PS_Z{window}"] = (amount_per_share - amt_ma) / (amt_std + 1e-10)
+                amt_ma = group_rolling(amount_per_share, window, "mean")
+                amt_std = group_rolling(amount_per_share, window, "std")
+                factors[f"AMT_PS_Z{window}"] = (amount_per_share - amt_ma) / amt_std.replace(0, np.nan)
         
         # Volume normalized by outstanding shares
         if self.volume is not None and self.outstanding_share is not None:
-            vol_per_share = self.volume / (self.outstanding_share + 1e-10)
+            vol_per_share = self.volume / self.outstanding_share.replace(0, np.nan)
             factors["VOL_PER_SHARE"] = vol_per_share
             
             for window in [10, 20]:
-                vol_ma = vol_per_share.rolling(window).mean()
-                vol_std = vol_per_share.rolling(window).std()
-                factors[f"VOL_PS_Z{window}"] = (vol_per_share - vol_ma) / (vol_std + 1e-10)
+                vol_ma = group_rolling(vol_per_share, window, "mean")
+                vol_std = group_rolling(vol_per_share, window, "std")
+                factors[f"VOL_PS_Z{window}"] = (vol_per_share - vol_ma) / vol_std.replace(0, np.nan)
         
         # Turnover relative to market (requires cross-sectional calculation, skip here)
         # This would be: TURN / cross-sectional mean of TURN
@@ -387,14 +411,10 @@ class AlphaPulseGenerator:
         for threshold in [0.10, 0.20, 0.30]:  # 10%, 20%, 30% daily turnover
             factors[f"TURN_ABV_{int(threshold*100)}"] = (self.turnover > threshold).astype(float)
         
-        # Turnover quintile (approximation using rolling quintile)
-        for window in [20]:
-            try:
-                factors[f"TURN_Q{window}"] = self.turnover.rolling(window).apply(
-                    lambda x: pd.qcut(x, 5, labels=False, duplicates='drop').mean() if len(x) >= 5 else np.nan
-                , raw=False)
-            except:
-                pass
+        # A rolling qcut of the whole window is both computationally expensive
+        # and not a well-defined cross-sectional turnover rank.  It is omitted
+        # from the corrected research library; use a date-wise rank when a
+        # turnover percentile is needed.
         
         return factors
 
@@ -420,30 +440,32 @@ class AlphaPulseGenerator:
         
         for window in [10, 20, 60]:
             # Price position within N-day range (0 = at low, 1 = at high)
-            high_max = self.high.rolling(window).max()
-            low_min = self.low.rolling(window).min()
+            high_max = group_rolling(self.high, window, "max")
+            low_min = group_rolling(self.low, window, "min")
             price_range = high_max - low_min
-            factors[f"PRICE_POS_{window}"] = (self.close - low_min) / (price_range + 1e-10)
+            factors[f"PRICE_POS_{window}"] = (self.close - low_min) / price_range.replace(0, np.nan)
             
             # Distance from N-day high (negative = below high)
-            factors[f"DIST_HIGH_{window}"] = self.close / high_max - 1
+            factors[f"DIST_HIGH_{window}"] = self.close / high_max.replace(0, np.nan) - 1
             
             # Distance from N-day low (positive = above low)
-            factors[f"DIST_LOW_{window}"] = self.close / low_min - 1
+            factors[f"DIST_LOW_{window}"] = self.close / low_min.replace(0, np.nan) - 1
             
             # High-low ratio (volatility proxy)
-            factors[f"HL_RATIO_{window}"] = (self.high - self.low).rolling(window).mean() / \
-                                            self.close.rolling(window).mean()
+            factors[f"HL_RATIO_{window}"] = group_rolling(
+                self.high - self.low, window, "mean"
+            ) / group_rolling(self.close, window, "mean").replace(0, np.nan)
         
         # Intraday range (high-low)/close
-        factors["INTRADAY_RANGE"] = (self.high - self.low) / self.close
+        factors["INTRADAY_RANGE"] = (self.high - self.low) / self.close.replace(0, np.nan)
         
         # Price efficiency: how much of the range is utilized
         # High efficiency = price moved to extremes, low = stayed in middle
         for window in [10, 20]:
-            range_util = (self.close - self.low.rolling(window).min()) / \
-                        (self.high.rolling(window).max() - self.low.rolling(window).min() + 1e-10)
-            factors[f"PRICE_EFF_{window}"] = range_util.rolling(window).std()
+            rolling_low = group_rolling(self.low, window, "min")
+            rolling_high = group_rolling(self.high, window, "max")
+            range_util = (self.close - rolling_low) / (rolling_high - rolling_low).replace(0, np.nan)
+            factors[f"PRICE_EFF_{window}"] = group_rolling(range_util, window, "std")
         
         return factors
 

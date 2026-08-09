@@ -53,7 +53,7 @@ python run_backtest.py --train-start 2022-01-01
 ### Q: Conda 环境名称？
 
 ```bash
-conda activate trading
+conda activate trade
 ```
 
 ## 更多信息

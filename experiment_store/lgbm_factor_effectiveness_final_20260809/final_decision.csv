@@ -1,0 +1,4 @@
+factor_set,n_features,baseline_rank_ic_mean,candidate_rank_ic_mean,delta_rank_ic,delta_ci_low,delta_ci_high,positive_folds,n_folds,seed_std,worst_year_delta,decision,reason
+alpha158_pulse,257,0.0332757021,0.0401933311,0.0069176290,0.0001058921,0.0137510097,4,5,0.0008076992,-0.0018627469,research,"Passes mean/CI/fold/seed gates, but the gain is concentrated in one outer year"
+alpha158_quant_edge,187,0.0333358424,0.0410853668,0.0077495244,-0.0016674791,0.0174864204,3,5,0.0010906344,-0.0017842835,research,"Bootstrap lower bound crosses zero and only 3 of 5 folds are positive"
+alpha158_all_custom,287,0.0333359262,0.0422407853,0.0089048591,-0.0013153625,0.0195667232,4,5,0.0008723363,-0.0073100420,research,"Bootstrap lower bound crosses zero; 2025 is negative and the gain is fold-concentrated"

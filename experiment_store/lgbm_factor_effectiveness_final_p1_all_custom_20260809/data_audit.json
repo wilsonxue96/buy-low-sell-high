@@ -1,0 +1,76 @@
+{
+  "data_start": "2016-01-04",
+  "data_end": "2025-12-31",
+  "n_symbols": 304,
+  "n_days": 2430,
+  "rows": 644196,
+  "panel_hash": "a002eaf7991fb15a52d7ec5bc9e35fa487ae76dd135d8ba5b3224c63ccad63d5",
+  "universe_hash": "3d6a40b35a586f0b88a6672da7747662257cfecb6650496b125dfc05ca4d70c9",
+  "columns": [
+    "open",
+    "close",
+    "high",
+    "low",
+    "volume",
+    "amount",
+    "turnover",
+    "outstanding_share"
+  ],
+  "missing_ratio": {
+    "open": 0.0,
+    "close": 0.0,
+    "high": 0.0,
+    "low": 0.0,
+    "volume": 0.0,
+    "amount": 0.0,
+    "turnover": 0.0,
+    "outstanding_share": 0.0
+  },
+  "zero_ratio": {
+    "open": 0.0,
+    "close": 0.0,
+    "high": 0.0,
+    "low": 0.0,
+    "volume": 0.0,
+    "amount": 0.0,
+    "turnover": 0.0,
+    "outstanding_share": 0.0
+  },
+  "infinite_ratio": {
+    "open": 0.0,
+    "close": 0.0,
+    "high": 0.0,
+    "low": 0.0,
+    "volume": 0.0,
+    "amount": 0.0,
+    "turnover": 0.0,
+    "outstanding_share": 0.0
+  },
+  "daily_symbol_count": {
+    "min": 201,
+    "median": 273.0,
+    "max": 304
+  },
+  "universe": "static_universe_requires_point_in_time_membership_audit",
+  "universe_definition": "symbol_union_in_the_supplied_local_panel",
+  "universe_definition_file": null,
+  "point_in_time_membership": false,
+  "adjustment": "not_recorded_in_local_panel",
+  "data_updated_at": null,
+  "factor_coverage": {
+    "alpha158": {
+      "n_features": 157,
+      "valid_ratio_mean": 0.9923105074572429,
+      "first_valid_date": "2016-01-04",
+      "last_valid_date": "2025-12-31"
+    },
+    "all_custom": {
+      "n_features": 130,
+      "valid_ratio_mean": 0.9917763919915438,
+      "first_valid_date": "2016-01-04",
+      "last_valid_date": "2025-12-31"
+    }
+  },
+  "common_sample_rows": 581591,
+  "common_sample_ratio_of_labels": 0.9049521065046773
+}

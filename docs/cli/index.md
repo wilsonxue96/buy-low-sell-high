@@ -7,7 +7,7 @@ A 股量化信号系统的命令行接口（CLI）提供了一套完整的工具
 所有 CLI 命令均通过 `python -m cli.<module>` 格式调用：
 
 ```bash
-conda activate trading
+conda activate trade
 ```
 
 ## 子命令概览

@@ -9,7 +9,7 @@
 ## 第一步：环境检查
 
 ```bash
-conda activate trading
+conda activate trade
 python -m cli.env
 ```
 

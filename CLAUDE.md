@@ -123,7 +123,7 @@ experiment_store/
 
 ## 注意事项
 
-1. **环境**：`conda activate trading`
+1. **环境**：`conda activate trade`
 2. **qlib 数据**：`C:\Users\Wilson\.qlib\qlib_data\cn_data`
 3. **快速参考**：[QUICK_START.md](./QUICK_START.md) — 5分钟上手指南
 

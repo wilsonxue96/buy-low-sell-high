@@ -1,0 +1,858 @@
+============================================================
+  Model Comparison
+============================================================
+[65:MainThread](2026-08-02 09:06:29,233) INFO - qlib.Initialization - [config.py:452] - default_conf: client.
+[65:MainThread](2026-08-02 09:06:29,234) INFO - qlib.Initialization - [__init__.py:75] - qlib successfully initialized based on client settings.
+[65:MainThread](2026-08-02 09:06:29,234) INFO - qlib.Initialization - [__init__.py:77] - data_path={'__DEFAULT_FREQ': PosixPath('/home/wilson/.qlib/qlib_data/cn_data')}
+
+============================================================
+  FACTOR SOURCE RESOLUTION
+============================================================
+  [Pipeline] Loaded 5 factors from factor_store
+  [Pipeline] Training with SELECTED FACTORS: 5
+  [Pipeline] Factor source: factor_store (selected)
+[65:MainThread](2026-08-02 09:06:46,827) INFO - qlib.timer - [log.py:127] - Time cost: 17.590s | Loading data Done
+[65:MainThread](2026-08-02 09:06:46,887) INFO - qlib.timer - [log.py:127] - Time cost: 0.060s | DropnaLabel Done
+[65:MainThread](2026-08-02 09:06:46,887) INFO - qlib.timer - [log.py:127] - Time cost: 0.060s | fit & process data Done
+[65:MainThread](2026-08-02 09:06:46,887) INFO - qlib.timer - [log.py:127] - Time cost: 17.651s | Init data Done
+  [Pipeline] Factor source: selected (5 factors in factor_store)
+  [Pipeline] Note: Training uses all Alpha158 features; selected factors tracked for reference
+
+============================================================
+  PREPROCESSING
+============================================================
+  [Pipeline] Preprocessing: winsorize=True, zscore=True, neutralize_mcap=True, neutral_ind=True
+/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/numpy/lib/_nanfunctions_impl.py:1231: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+  [Pipeline] Preprocessed: NaN=0.63%, Inf=0.0000%
+  [Pipeline] Segment train: 158 features preprocessed
+  [Pipeline] Preprocessing: winsorize=True, zscore=True, neutralize_mcap=True, neutral_ind=True
+/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/numpy/lib/_nanfunctions_impl.py:1231: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+  [Pipeline] Preprocessed: NaN=0.63%, Inf=0.0000%
+  [Pipeline] Segment valid: 158 features preprocessed
+  [Pipeline] Preprocessing: winsorize=True, zscore=True, neutralize_mcap=True, neutral_ind=True
+/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/numpy/lib/_nanfunctions_impl.py:1231: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+  [Pipeline] Preprocessed: NaN=0.63%, Inf=0.0000%
+  [Pipeline] Segment test: 158 features preprocessed
+
+  Train data: 447,805 samples x 158 features
+[2026-08-02 09:11:21] [INFO] Initializing CPU model pool (20 models)...
+[2026-08-02 09:11:21] [INFO]   Detected feature dimension: 158
+[65:MainThread](2026-08-02 09:11:21,574) INFO - qlib.DEnsembleModel - [double_ensemble.py:57] - Double Ensemble Model...
+[65:MainThread](2026-08-02 09:11:21,575) INFO - qlib.DNNModelPytorch - [pytorch_nn.py:82] - DNN pytorch version...
+[65:MainThread](2026-08-02 09:11:21,575) INFO - qlib.DNNModelPytorch - [pytorch_nn.py:104] - DNN parameters setting:
+lr : 0.001
+max_steps : 100
+batch_size : 4096
+early_stop_rounds : 15
+eval_steps : 20
+optimizer : adam
+loss_type : mse
+seed : 42
+device : cpu
+use_GPU : False
+weight_decay : 0.0
+enable data parall : False
+pt_model_uri: qlib.contrib.model.pytorch_nn.Net
+pt_model_kwargs: {'input_dim': 158, 'layers': (256, 128)}
+[65:MainThread](2026-08-02 09:11:21,577) INFO - qlib.DNNModelPytorch - [pytorch_nn.py:138] - model:
+Net(
+  (dnn_layers): ModuleList(
+    (0): Dropout(p=0.05, inplace=False)
+    (1): Sequential(
+      (0): Linear(in_features=158, out_features=256, bias=True)
+      (1): BatchNorm1d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): LeakyReLU(negative_slope=0.1)
+    )
+    (2): Sequential(
+      (0): Linear(in_features=256, out_features=128, bias=True)
+      (1): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): LeakyReLU(negative_slope=0.1)
+    )
+    (3): Dropout(p=0.05, inplace=False)
+    (4): Linear(in_features=128, out_features=1, bias=True)
+  )
+)
+[65:MainThread](2026-08-02 09:11:21,577) INFO - qlib.DNNModelPytorch - [pytorch_nn.py:139] - model size: 0.0710 MB
+/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/torch/optim/lr_scheduler.py:62: UserWarning: The verbose parameter is deprecated. Please use get_last_lr() to access the learning rate.
+  warnings.warn(
+[65:MainThread](2026-08-02 09:11:21,970) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:63] - ALSTM pytorch version...
+[65:MainThread](2026-08-02 09:11:21,970) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:81] - ALSTM parameters setting:
+d_feat : 360
+hidden_size : 64
+num_layers : 2
+dropout : 0.0
+n_epochs : 50
+lr : 0.001
+metric : 
+batch_size : 2048
+early_stop : 15
+optimizer : adam
+loss_type : mse
+device : cpu
+n_jobs : 1
+use_GPU : False
+seed : 42
+[65:MainThread](2026-08-02 09:11:21,971) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:126] - model:
+ALSTMModel(
+  (net): Sequential(
+    (fc_in): Linear(in_features=360, out_features=64, bias=True)
+    (act): Tanh()
+  )
+  (rnn): GRU(64, 64, num_layers=2, batch_first=True)
+  (fc_out): Linear(in_features=128, out_features=1, bias=True)
+  (att_net): Sequential(
+    (att_fc_in): Linear(in_features=64, out_features=32, bias=True)
+    (att_dropout): Dropout(p=0.0, inplace=False)
+    (att_act): Tanh()
+    (att_fc_out): Linear(in_features=32, out_features=1, bias=False)
+    (att_softmax): Softmax(dim=1)
+  )
+)
+[65:MainThread](2026-08-02 09:11:21,971) INFO - qlib.ALSTM - [pytorch_alstm_ts.py:127] - model size: 0.0718 MB
+[65:MainThread](2026-08-02 09:11:21,971) INFO - qlib.LSTM - [pytorch_lstm_ts.py:60] - LSTM pytorch version...
+[65:MainThread](2026-08-02 09:11:21,972) INFO - qlib.LSTM - [pytorch_lstm_ts.py:78] - LSTM parameters setting:
+d_feat : 360
+hidden_size : 64
+num_layers : 2
+dropout : 0.0
+n_epochs : 50
+lr : 0.001
+metric : 
+batch_size : 2048
+early_stop : 15
+optimizer : adam
+loss_type : mse
+device : cpu
+n_jobs : 1
+use_GPU : False
+seed : 42
+[65:MainThread](2026-08-02 09:11:21,973) INFO - qlib.GRU - [pytorch_gru_ts.py:61] - GRU pytorch version...
+[65:MainThread](2026-08-02 09:11:21,973) INFO - qlib.GRU - [pytorch_gru_ts.py:79] - GRU parameters setting:
+d_feat : 360
+hidden_size : 64
+num_layers : 2
+dropout : 0.0
+n_epochs : 50
+lr : 0.001
+metric : 
+batch_size : 2048
+early_stop : 15
+optimizer : adam
+loss_type : mse
+device : cpu
+n_jobs : 1
+use_GPU : False
+seed : 42
+[65:MainThread](2026-08-02 09:11:21,973) INFO - qlib.GRU - [pytorch_gru_ts.py:124] - model:
+GRUModel(
+  (rnn): GRU(360, 64, num_layers=2, batch_first=True)
+  (fc_out): Linear(in_features=64, out_features=1, bias=True)
+)
+[65:MainThread](2026-08-02 09:11:21,974) INFO - qlib.GRU - [pytorch_gru_ts.py:125] - model size: 0.1019 MB
+[65:MainThread](2026-08-02 09:11:21,974) INFO - qlib.TCN - [pytorch_tcn.py:63] - TCN pytorch version...
+[65:MainThread](2026-08-02 09:11:21,974) INFO - qlib.TCN - [pytorch_tcn.py:81] - TCN parameters setting:
+d_feat : 360
+n_chans : 64
+kernel_size : 5
+num_layers : 3
+dropout : 0.3
+n_epochs : 50
+lr : 0.001
+metric : 
+batch_size : 2048
+early_stop : 15
+optimizer : adam
+loss_type : mse
+visible_GPU : 0
+use_GPU : False
+seed : 42
+/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/torch/nn/utils/weight_norm.py:143: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+[65:MainThread](2026-08-02 09:11:21,978) INFO - qlib.TCN - [pytorch_tcn.py:127] - model:
+TCNModel(
+  (tcn): TemporalConvNet(
+    (network): Sequential(
+      (0): TemporalBlock(
+        (conv1): Conv1d(360, 64, kernel_size=(5,), stride=(1,), padding=(4,))
+        (chomp1): Chomp1d()
+        (relu1): ReLU()
+        (dropout1): Dropout(p=0.3, inplace=False)
+        (conv2): Conv1d(64, 64, kernel_size=(5,), stride=(1,), padding=(4,))
+        (chomp2): Chomp1d()
+        (relu2): ReLU()
+        (dropout2): Dropout(p=0.3, inplace=False)
+        (net): Sequential(
+          (0): Conv1d(360, 64, kernel_size=(5,), stride=(1,), padding=(4,))
+          (1): Chomp1d()
+          (2): ReLU()
+          (3): Dropout(p=0.3, inplace=False)
+          (4): Conv1d(64, 64, kernel_size=(5,), stride=(1,), padding=(4,))
+          (5): Chomp1d()
+          (6): ReLU()
+          (7): Dropout(p=0.3, inplace=False)
+        )
+        (downsample): Conv1d(360, 64, kernel_size=(1,), stride=(1,))
+        (relu): ReLU()
+      )
+      (1): TemporalBlock(
+        (conv1): Conv1d(64, 64, kernel_size=(5,), stride=(1,), padding=(8,), dilation=(2,))
+        (chomp1): Chomp1d()
+        (relu1): ReLU()
+        (dropout1): Dropout(p=0.3, inplace=False)
+        (conv2): Conv1d(64, 64, kernel_size=(5,), stride=(1,), padding=(8,), dilation=(2,))
+        (chomp2): Chomp1d()
+        (relu2): ReLU()
+        (dropout2): Dropout(p=0.3, inplace=False)
+        (net): Sequential(
+          (0): Conv1d(64, 64, kernel_size=(5,), stride=(1,), padding=(8,), dilation=(2,))
+          (1): Chomp1d()
+          (2): ReLU()
+          (3): Dropout(p=0.3, inplace=False)
+          (4): Conv1d(64, 64, kernel_size=(5,), stride=(1,), padding=(8,), dilation=(2,))
+          (5): Chomp1d()
+          (6): ReLU()
+          (7): Dropout(p=0.3, inplace=False)
+        )
+        (relu): ReLU()
+      )
+      (2): TemporalBlock(
+        (conv1): Conv1d(64, 64, kernel_size=(5,), stride=(1,), padding=(16,), dilation=(4,))
+        (chomp1): Chomp1d()
+        (relu1): ReLU()
+        (dropout1): Dropout(p=0.3, inplace=False)
+        (conv2): Conv1d(64, 64, kernel_size=(5,), stride=(1,), padding=(16,), dilation=(4,))
+        (chomp2): Chomp1d()
+        (relu2): ReLU()
+        (dropout2): Dropout(p=0.3, inplace=False)
+        (net): Sequential(
+          (0): Conv1d(64, 64, kernel_size=(5,), stride=(1,), padding=(16,), dilation=(4,))
+          (1): Chomp1d()
+          (2): ReLU()
+          (3): Dropout(p=0.3, inplace=False)
+          (4): Conv1d(64, 64, kernel_size=(5,), stride=(1,), padding=(16,), dilation=(4,))
+          (5): Chomp1d()
+          (6): ReLU()
+          (7): Dropout(p=0.3, inplace=False)
+        )
+        (relu): ReLU()
+      )
+    )
+  )
+  (linear): Linear(in_features=64, out_features=1, bias=True)
+)
+[65:MainThread](2026-08-02 09:11:21,978) INFO - qlib.TCN - [pytorch_tcn.py:128] - model size: 0.2303 MB
+[65:MainThread](2026-08-02 09:11:21,979) INFO - qlib.TransformerModel - [pytorch_transformer.py:63] - Naive Transformer:
+batch_size : 2048
+device : cpu
+/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/torch/nn/modules/transformer.py:379: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.self_attn.batch_first was not True(use batch_first for better inference performance)
+  warnings.warn(
+[65:MainThread](2026-08-02 09:11:21,984) INFO - qlib.TransformerModel - [pytorch_localformer.py:64] - Naive Transformer:
+batch_size : 2048
+device : cpu
+[65:MainThread](2026-08-02 09:11:21,987) INFO - qlib.GATs - [pytorch_gats.py:63] - GATs pytorch version...
+[65:MainThread](2026-08-02 09:11:21,988) INFO - qlib.GATs - [pytorch_gats.py:81] - GATs parameters setting:
+d_feat : 360
+hidden_size : 64
+num_layers : 2
+dropout : 0.0
+n_epochs : 50
+lr : 0.001
+metric : 
+early_stop : 15
+optimizer : adam
+loss_type : mse
+base_model : GRU
+model_path : None
+device : cpu
+use_GPU : False
+seed : 42
+[65:MainThread](2026-08-02 09:11:21,988) INFO - qlib.GATs - [pytorch_gats.py:127] - model:
+GATModel(
+  (rnn): GRU(360, 64, num_layers=2, batch_first=True)
+  (transformation): Linear(in_features=64, out_features=64, bias=True)
+  (fc): Linear(in_features=64, out_features=64, bias=True)
+  (fc_out): Linear(in_features=64, out_features=1, bias=True)
+  (leaky_relu): LeakyReLU(negative_slope=0.01)
+  (softmax): Softmax(dim=1)
+)
+[65:MainThread](2026-08-02 09:11:21,989) INFO - qlib.GATs - [pytorch_gats.py:128] - model size: 0.1099 MB
+[65:MainThread](2026-08-02 09:11:21,989) INFO - qlib.ADARNN - [pytorch_adarnn.py:63] - ADARNN pytorch version...
+[65:MainThread](2026-08-02 09:11:21,989) INFO - qlib.ADARNN - [pytorch_adarnn.py:87] - ADARNN parameters setting:
+d_feat : 360
+hidden_size : 64
+num_layers : 2
+dropout : 0.0
+n_epochs : 50
+lr : 0.001
+metric : mse
+batch_size : 2048
+early_stop : 15
+optimizer : adam
+loss_type : mse
+visible_GPU : 0
+use_GPU : False
+seed : 42
+[65:MainThread](2026-08-02 09:11:21,995) INFO - qlib.ADARNN - [pytorch_adarnn.py:136] - model:
+AdaRNN(
+  (features): Sequential(
+    (0): GRU(360, 64, batch_first=True)
+    (1): GRU(64, 64, batch_first=True)
+  )
+  (fc_out): Linear(in_features=64, out_features=1, bias=True)
+  (gate): ModuleList(
+    (0-1): 2 x Linear(in_features=7680, out_features=60, bias=True)
+  )
+  (bn_lst): ModuleList(
+    (0-1): 2 x BatchNorm1d(60, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+  )
+  (softmax): Softmax(dim=0)
+)
+[65:MainThread](2026-08-02 09:11:21,995) INFO - qlib.ADARNN - [pytorch_adarnn.py:137] - model size: 0.9811 MB
+[65:MainThread](2026-08-02 09:11:21,995) INFO - qlib.ADD - [pytorch_add.py:70] - ADD pytorch version...
+[65:MainThread](2026-08-02 09:11:21,995) INFO - qlib.ADD - [pytorch_add.py:93] - ADD parameters setting:
+d_feat : 360
+hidden_size : 64
+num_layers : 2
+dropout : 0.0
+dec_dropout : 0.0
+n_epochs : 50
+lr : 0.001
+metric : mse
+batch_size : 2048
+early_stop : 15
+optimizer : adam
+base_model : GRU
+model_path : None
+gamma : 0.1
+gamma_clip : 0.4
+mu : 0.05
+device : cpu
+use_GPU : False
+seed : 42
+[65:MainThread](2026-08-02 09:11:21,998) INFO - qlib.ADD - [pytorch_add.py:150] - model:
+ADDModel(
+  (enc_excess): GRU(360, 64, num_layers=2, batch_first=True)
+  (enc_market): GRU(360, 64, num_layers=2, batch_first=True)
+  (dec): Decoder(
+    (rnn): GRU(360, 128, num_layers=2, batch_first=True)
+    (fc): Linear(in_features=128, out_features=360, bias=True)
+  )
+  (pred_excess): Sequential(
+    (0): Linear(in_features=128, out_features=128, bias=True)
+    (1): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (2): Tanh()
+    (3): Linear(in_features=128, out_features=1, bias=True)
+  )
+  (adv_excess): Sequential(
+    (0): Linear(in_features=128, out_features=128, bias=True)
+    (1): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (2): Tanh()
+    (3): Linear(in_features=128, out_features=1, bias=True)
+  )
+  (adv_market): Sequential(
+    (0): Linear(in_features=128, out_features=128, bias=True)
+    (1): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (2): Tanh()
+    (3): Linear(in_features=128, out_features=3, bias=True)
+  )
+  (pred_market): Sequential(
+    (0): Linear(in_features=128, out_features=128, bias=True)
+    (1): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (2): Tanh()
+    (3): Linear(in_features=128, out_features=3, bias=True)
+  )
+  (before_adv_market): RevGrad()
+  (before_adv_excess): RevGrad()
+)
+[65:MainThread](2026-08-02 09:11:21,998) INFO - qlib.ADD - [pytorch_add.py:151] - model size: 0.5868 MB
+[65:MainThread](2026-08-02 09:11:21,998) INFO - qlib.SFM - [pytorch_sfm.py:219] - SFM pytorch version...
+[65:MainThread](2026-08-02 09:11:21,998) INFO - qlib.SFM - [pytorch_sfm.py:239] - SFM parameters setting:
+d_feat : 360
+hidden_size : 64
+output_size : 1
+frequency_dimension : 10
+dropout_W: 0.0
+dropout_U: 0.0
+n_epochs : 50
+lr : 0.001
+metric : 
+batch_size : 2048
+early_stop : 15
+eval_steps : 5
+optimizer : gd
+loss_type : mse
+device : cpu
+use_GPU : False
+seed : 42
+[65:MainThread](2026-08-02 09:11:22,001) INFO - qlib.SFM - [pytorch_sfm.py:291] - model:
+SFM_Model(
+  (activation): Tanh()
+  (inner_activation): Hardsigmoid()
+  (fc_out): Linear(in_features=1, out_features=1, bias=True)
+)
+[65:MainThread](2026-08-02 09:11:22,002) INFO - qlib.SFM - [pytorch_sfm.py:292] - model size: 0.1079 MB
+[2026-08-02 09:11:22] [WARN]   TabNet skipped: [Errno 30] Read-only file system: '/home/wilson/tmp/tmpw2iljmmw'
+[65:MainThread](2026-08-02 09:11:22,002) INFO - qlib.IGMTF - [pytorch_igmtf.py:62] - IMGTF pytorch version...
+[65:MainThread](2026-08-02 09:11:22,003) INFO - qlib.IGMTF - [pytorch_igmtf.py:80] - IGMTF parameters setting:
+d_feat : 360
+hidden_size : 64
+num_layers : 2
+dropout : 0.0
+n_epochs : 50
+lr : 0.001
+metric : 
+early_stop : 15
+optimizer : adam
+loss_type : mse
+base_model : GRU
+model_path : None
+visible_GPU : 0
+use_GPU : False
+seed : 42
+[65:MainThread](2026-08-02 09:11:22,004) INFO - qlib.IGMTF - [pytorch_igmtf.py:126] - model:
+IGMTFModel(
+  (rnn): GRU(360, 64, num_layers=2, batch_first=True)
+  (lins): Sequential(
+    (linear0): Linear(in_features=64, out_features=64, bias=True)
+    (leakyrelu0): LeakyReLU(negative_slope=0.01)
+    (linear1): Linear(in_features=64, out_features=64, bias=True)
+    (leakyrelu1): LeakyReLU(negative_slope=0.01)
+  )
+  (fc_output): Linear(in_features=128, out_features=128, bias=True)
+  (project1): Linear(in_features=64, out_features=64, bias=False)
+  (project2): Linear(in_features=64, out_features=64, bias=False)
+  (fc_out_pred): Linear(in_features=128, out_features=1, bias=True)
+  (leaky_relu): LeakyReLU(negative_slope=0.01)
+)
+[65:MainThread](2026-08-02 09:11:22,005) INFO - qlib.IGMTF - [pytorch_igmtf.py:127] - model size: 0.1334 MB
+[2026-08-02 09:11:22] [INFO] Model pool initialized with 18/20 models: ['LGBM', 'XGB', 'CatBoost', 'HistGB', 'DoubleEnsemble', 'Linear', 'MLP', 'ALSTM', 'LSTM', 'GRU', 'TCN', 'Transformer', 'Localformer', 'GATs', 'AdaRNN', 'ADD', 'SFM', 'IGMTF']
+
+  ============================================================
+  Alpha158: 7 models | eval=rank_ic_ir_eval
+  ============================================================
+  Model          Status         IC    IC IR   RankIC  RankIC IR     Time
+  ------------------------------------------------------------------------
+Training until validation scores don't improve for 50 rounds
+[20]	train's l2: 0.000611475	valid's l2: 0.000675895
+[40]	train's l2: 0.000604384	valid's l2: 0.000677048
+Early stopping, best iteration is:
+[3]	train's l2: 0.000621997	valid's l2: 0.000674515
+[65:MainThread](2026-08-02 09:11:25,878) WARNING - qlib.workflow - [expm.py:231] - No valid experiment found. Create a new experiment with name Experiment.
+Traceback (most recent call last):
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/workflow/expm.py", line 389, in _get_exp
+    exp = self.client.get_experiment_by_name(experiment_name)
+          ^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/workflow/expm.py", line 327, in client
+    return mlflow.tracking.MlflowClient(tracking_uri=self.uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/mlflow/tracking/client.py", line 254, in __init__
+    self._tracking_client = TrackingServiceClient(final_tracking_uri)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/mlflow/tracking/_tracking_service/client.py", line 98, in __init__
+    self.store
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/mlflow/tracking/_tracking_service/client.py", line 102, in store
+    return utils._get_store(self.tracking_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/mlflow/tracking/_tracking_service/utils.py", line 270, in _get_store
+    return _tracking_store_registry.get_store(store_uri, artifact_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/mlflow/tracking/_tracking_service/registry.py", line 45, in get_store
+    return self._get_store_with_resolved_uri(resolved_store_uri, artifact_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/mlflow/tracking/_tracking_service/registry.py", line 56, in _get_store_with_resolved_uri
+    return builder(store_uri=resolved_store_uri, artifact_uri=artifact_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/mlflow/tracking/_tracking_service/utils.py", line 184, in _get_file_store
+    return FileStore(store_uri, store_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/mlflow/store/tracking/file_store.py", line 225, in __init__
+    raise MlflowException(
+mlflow.exceptions.MlflowException: The filesystem tracking backend (e.g., './mlruns') is in maintenance mode and will not receive further updates. Please migrate to a database backend (e.g., 'sqlite:///mlflow.db') to access the latest MLflow features. The `mlflow migrate-filestore` tool migrates your existing data losslessly. See https://mlflow.org/docs/latest/self-hosting/migrate-from-file-store for migration guidance. If the filesystem backend is required for your workflow, set `MLFLOW_ALLOW_FILE_STORE=true` to opt out of this exception.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/workflow/expm.py", line 225, in _get_or_create_exp
+    self._get_exp(experiment_id=experiment_id, experiment_name=experiment_name),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/workflow/expm.py", line 395, in _get_exp
+    raise ValueError(
+ValueError: No valid experiment has been found, please make sure the input experiment name is correct.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/wilson/workspace/buy-low-sell-high/trading_system/pipeline.py", line 502, in _train_model_group
+    model.fit(dataset)
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/contrib/model/gbdt.py", line 90, in fit
+    R.log_metrics(**{name.replace("@", "_"): m}, step=epoch)
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/workflow/__init__.py", line 590, in log_metrics
+    self.get_exp(start=True).get_recorder(start=True).log_metrics(step, **kwargs)
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/workflow/__init__.py", line 318, in get_exp
+    return self.exp_manager.get_exp(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/workflow/expm.py", line 209, in get_exp
+    exp, _ = self._get_or_create_exp(experiment_id=experiment_id, experiment_name=experiment_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/workflow/expm.py", line 238, in _get_or_create_exp
+    return self.create_exp(experiment_name), True
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/workflow/expm.py", line 362, in create_exp
+    raise e
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/workflow/expm.py", line 358, in create_exp
+    experiment_id = self.client.create_experiment(experiment_name)
+                    ^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/workflow/expm.py", line 327, in client
+    return mlflow.tracking.MlflowClient(tracking_uri=self.uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/mlflow/tracking/client.py", line 254, in __init__
+    self._tracking_client = TrackingServiceClient(final_tracking_uri)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/mlflow/tracking/_tracking_service/client.py", line 98, in __init__
+    self.store
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/mlflow/tracking/_tracking_service/client.py", line 102, in store
+    return utils._get_store(self.tracking_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/mlflow/tracking/_tracking_service/utils.py", line 270, in _get_store
+    return _tracking_store_registry.get_store(store_uri, artifact_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/mlflow/tracking/_tracking_service/registry.py", line 45, in get_store
+    return self._get_store_with_resolved_uri(resolved_store_uri, artifact_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/mlflow/tracking/_tracking_service/registry.py", line 56, in _get_store_with_resolved_uri
+    return builder(store_uri=resolved_store_uri, artifact_uri=artifact_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/mlflow/tracking/_tracking_service/utils.py", line 184, in _get_file_store
+    return FileStore(store_uri, store_uri)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/mlflow/store/tracking/file_store.py", line 225, in __init__
+    raise MlflowException(
+mlflow.exceptions.MlflowException: The filesystem tracking backend (e.g., './mlruns') is in maintenance mode and will not receive further updates. Please migrate to a database backend (e.g., 'sqlite:///mlflow.db') to access the latest MLflow features. The `mlflow migrate-filestore` tool migrates your existing data losslessly. See https://mlflow.org/docs/latest/self-hosting/migrate-from-file-store for migration guidance. If the filesystem backend is required for your workflow, set `MLFLOW_ALLOW_FILE_STORE=true` to opt out of this exception.
+  >>> LGBM ERROR: The filesystem tracking backend (e.g., './mlruns') is in maintenance mode and will not receive further updates. Please migrate to a database backend (e.g., 'sqlite:///mlflow.db') to access the latest MLflow features. The `mlflow migrate-filestore` tool migrates your existing data losslessly. See https://mlflow.org/docs/latest/self-hosting/migrate-from-file-store for migration guidance. If the filesystem backend is required for your workflow, set `MLFLOW_ALLOW_FILE_STORE=true` to opt out of this exception.
+  LGBM           FAIL          N/A      N/A      N/A        N/A     3.9s
+[2026-08-02 09:11:25] [INFO] Training XGBoost...
+[0]	train-rmse:0.02498	valid-rmse:0.02597
+[20]	train-rmse:0.02467	valid-rmse:0.02600
+[40]	train-rmse:0.02450	valid-rmse:0.02603
+[50]	train-rmse:0.02442	valid-rmse:0.02605
+[2026-08-02 09:11:30] [INFO] XGBoost training completed in 4.9s
+  XGB            OK         0.0152   0.1035   0.0149     0.1078     5.3s
+[2026-08-02 09:11:31] [INFO] Training CatBoost...
+0:	learn: 0.0249895	test: 0.0259690	best: 0.0259690 (0)	total: 131ms	remaining: 26.1s
+20:	learn: 0.0248577	test: 0.0259764	best: 0.0259690 (0)	total: 618ms	remaining: 5.26s
+40:	learn: 0.0248071	test: 0.0259832	best: 0.0259690 (0)	total: 1.09s	remaining: 4.24s
+Stopped by overfitting detector  (50 iterations wait)
+
+bestTest = 0.02596895955
+bestIteration = 0
+
+Shrink model to first 1 iterations.
+[2026-08-02 09:11:33] [INFO] CatBoost training completed in 2.0s
+  CatBoost       OK         0.0021   0.0178   0.0013     0.0096     2.4s
+[2026-08-02 09:11:34] [INFO] Training HistGradientBoosting...
+joblib.externals.loky.process_executor._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/joblib/_utils.py", line 109, in __call__
+    return self.func(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/joblib/parallel.py", line 607, in __call__
+    return [func(*args, **kwargs) for func, args, kwargs in self.items]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/joblib/parallel.py", line 607, in <listcomp>
+    return [func(*args, **kwargs) for func, args, kwargs in self.items]
+            ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/sklearn/utils/parallel.py", line 184, in __call__
+    return self.function(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/sklearn/ensemble/_hist_gradient_boosting/binning.py", line 82, in _find_binning_thresholds
+    bin_thresholds = sliding_window_view(distinct_values, 2).mean(axis=1)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/numpy/lib/_stride_tricks_impl.py", line 341, in sliding_window_view
+    raise ValueError(
+ValueError: window shape cannot be larger than input array shape
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/wilson/workspace/buy-low-sell-high/trading_system/pipeline.py", line 502, in _train_model_group
+    model.fit(dataset)
+  File "/home/wilson/workspace/buy-low-sell-high/trading_system/model_trainer.py", line 167, in fit
+    self.model.fit(x_vals, y_vals)
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/sklearn/base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py", line 603, in fit
+    X_binned_train = self._bin_data(
+                     ^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py", line 1122, in _bin_data
+    X_binned = self._bin_mapper.fit_transform(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/sklearn/utils/_set_output.py", line 319, in wrapped
+    data_to_wrap = f(self, X, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/sklearn/base.py", line 969, in fit_transform
+    return self.fit(X, **fit_params).transform(X)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/sklearn/ensemble/_hist_gradient_boosting/binning.py", line 287, in fit
+    non_cat_thresholds = Parallel(n_jobs=self.n_threads, backend="threading")(
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/sklearn/utils/parallel.py", line 91, in __call__
+    return super().__call__(iterable_with_config_and_warning_filters)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/joblib/parallel.py", line 2072, in __call__
+    return output if self.return_generator else list(output)
+                                                ^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/joblib/parallel.py", line 1682, in _get_outputs
+    yield from self._retrieve()
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/joblib/parallel.py", line 1784, in _retrieve
+    self._raise_error_fast()
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/joblib/parallel.py", line 1859, in _raise_error_fast
+    error_job.get_result(self.timeout)
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/joblib/parallel.py", line 758, in get_result
+    return self._return_or_raise()
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/joblib/parallel.py", line 773, in _return_or_raise
+    raise self._result
+ValueError: window shape cannot be larger than input array shape
+  >>> HistGB ERROR: window shape cannot be larger than input array shape
+  HistGB         FAIL          N/A      N/A      N/A        N/A     0.5s
+[65:MainThread](2026-08-02 09:11:35,326) INFO - qlib.DEnsembleModel - [double_ensemble.py:81] - Training sub-model: (1/3)
+[65:MainThread](2026-08-02 09:11:35,395) INFO - qlib.DEnsembleModel - [double_ensemble.py:112] - Training with early_stopping...
+Training until validation scores don't improve for 50 rounds
+[20]	train's l2: 0.000612222	valid's l2: 0.000675766
+[40]	train's l2: 0.000606338	valid's l2: 0.00067642
+Early stopping, best iteration is:
+[1]	train's l2: 0.000623483	valid's l2: 0.000674644
+[65:MainThread](2026-08-02 09:11:36,991) INFO - qlib.DEnsembleModel - [double_ensemble.py:88] - Retrieving loss curve and loss values...
+[65:MainThread](2026-08-02 09:11:37,191) INFO - qlib.DEnsembleModel - [double_ensemble.py:98] - Sample re-weighting...
+Traceback (most recent call last):
+  File "/home/wilson/workspace/buy-low-sell-high/trading_system/pipeline.py", line 502, in _train_model_group
+    model.fit(dataset)
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/contrib/model/double_ensemble.py", line 99, in fit
+    weights = self.sample_reweight(loss_curve, loss_values, k + 1)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/contrib/model/double_ensemble.py", line 172, in sample_reweight
+    weights[h["bins"] == b] = 1.0 / (self.decay**k_th * h_avg[b] + 0.1)
+                                     ~~~~~~~~~~^^~~~~
+TypeError: unsupported operand type(s) for ** or pow(): 'NoneType' and 'int'
+  >>> DoubleEnsemble ERROR: unsupported operand type(s) for ** or pow(): 'NoneType' and 'int'
+  DoubleEnsemble FAIL          N/A      N/A      N/A        N/A     2.1s
+Traceback (most recent call last):
+  File "/home/wilson/workspace/buy-low-sell-high/trading_system/pipeline.py", line 502, in _train_model_group
+    model.fit(dataset)
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/contrib/model/linear.py", line 68, in fit
+    raise ValueError("Empty data from dataset, please check your dataset config.")
+ValueError: Empty data from dataset, please check your dataset config.
+  >>> Linear ERROR: Empty data from dataset, please check your dataset config.
+  Linear         FAIL          N/A      N/A      N/A        N/A     0.1s
+Traceback (most recent call last):
+  File "/home/wilson/workspace/buy-low-sell-high/trading_system/pipeline.py", line 502, in _train_model_group
+    model.fit(dataset)
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/contrib/model/pytorch_nn.py", line 229, in fit
+    save_path = get_or_create_path(save_path)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/utils/file.py", line 39, in get_or_create_path
+    _, path = tempfile.mkstemp(dir=temp_dir)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/tempfile.py", line 358, in mkstemp
+    return _mkstemp_inner(dir, prefix, suffix, flags, output_type)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/tempfile.py", line 257, in _mkstemp_inner
+    fd = _os.open(file, flags, 0o600)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 30] Read-only file system: '/home/wilson/tmp/tmprg_lmhbr'
+  >>> MLP ERROR: [Errno 30] Read-only file system: '/home/wilson/tmp/tmprg_lmhbr'
+  MLP            FAIL          N/A      N/A      N/A        N/A     0.3s
+
+  Creating Alpha360 dataset for RNN models...
+[65:MainThread](2026-08-02 09:12:11,641) INFO - qlib.timer - [log.py:127] - Time cost: 33.889s | Loading data Done
+[65:MainThread](2026-08-02 09:12:42,452) INFO - qlib.timer - [log.py:127] - Time cost: 30.254s | ProcessInf Done
+/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/data/dataset/processor.py:241: RuntimeWarning: Mean of empty slice
+  self.mean_train = np.nanmean(df[cols].values, axis=0)
+/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/numpy/lib/_nanfunctions_impl.py:2035: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+[65:MainThread](2026-08-02 09:12:44,025) INFO - qlib.timer - [log.py:127] - Time cost: 1.573s | ZScoreNorm Done
+[65:MainThread](2026-08-02 09:12:45,233) INFO - qlib.timer - [log.py:127] - Time cost: 1.207s | Fillna Done
+[65:MainThread](2026-08-02 09:12:45,392) INFO - qlib.timer - [log.py:127] - Time cost: 0.077s | DropnaLabel Done
+[65:MainThread](2026-08-02 09:12:46,198) INFO - qlib.timer - [log.py:127] - Time cost: 0.805s | CSZScoreNorm Done
+[65:MainThread](2026-08-02 09:12:46,199) INFO - qlib.timer - [log.py:127] - Time cost: 34.558s | fit & process data Done
+[65:MainThread](2026-08-02 09:12:46,200) INFO - qlib.timer - [log.py:127] - Time cost: 68.448s | Init data Done
+
+  ============================================================
+  Alpha360: 11 models | eval=rank_ic_ir_eval
+  ============================================================
+  Model          Status         IC    IC IR   RankIC  RankIC IR     Time
+  ------------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/wilson/workspace/buy-low-sell-high/trading_system/pipeline.py", line 502, in _train_model_group
+    model.fit(dataset)
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/contrib/model/pytorch_alstm_ts.py", line 245, in fit
+    save_path = get_or_create_path(save_path)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/utils/file.py", line 39, in get_or_create_path
+    _, path = tempfile.mkstemp(dir=temp_dir)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/tempfile.py", line 358, in mkstemp
+    return _mkstemp_inner(dir, prefix, suffix, flags, output_type)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/tempfile.py", line 257, in _mkstemp_inner
+    fd = _os.open(file, flags, 0o600)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 30] Read-only file system: '/home/wilson/tmp/tmpqq2nvb7t'
+  >>> ALSTM ERROR: [Errno 30] Read-only file system: '/home/wilson/tmp/tmpqq2nvb7t'
+  ALSTM          FAIL          N/A      N/A      N/A        N/A     1.3s
+Traceback (most recent call last):
+  File "/home/wilson/workspace/buy-low-sell-high/trading_system/pipeline.py", line 502, in _train_model_group
+    model.fit(dataset)
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/contrib/model/pytorch_lstm_ts.py", line 234, in fit
+    save_path = get_or_create_path(save_path)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/utils/file.py", line 39, in get_or_create_path
+    _, path = tempfile.mkstemp(dir=temp_dir)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/tempfile.py", line 358, in mkstemp
+    return _mkstemp_inner(dir, prefix, suffix, flags, output_type)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/tempfile.py", line 257, in _mkstemp_inner
+    fd = _os.open(file, flags, 0o600)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 30] Read-only file system: '/home/wilson/tmp/tmpykojsu5d'
+  >>> LSTM ERROR: [Errno 30] Read-only file system: '/home/wilson/tmp/tmpykojsu5d'
+  LSTM           FAIL          N/A      N/A      N/A        N/A     1.3s
+Traceback (most recent call last):
+  File "/home/wilson/workspace/buy-low-sell-high/trading_system/pipeline.py", line 502, in _train_model_group
+    model.fit(dataset)
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/contrib/model/pytorch_gru_ts.py", line 239, in fit
+    save_path = get_or_create_path(save_path)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/utils/file.py", line 39, in get_or_create_path
+    _, path = tempfile.mkstemp(dir=temp_dir)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/tempfile.py", line 358, in mkstemp
+    return _mkstemp_inner(dir, prefix, suffix, flags, output_type)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/tempfile.py", line 257, in _mkstemp_inner
+    fd = _os.open(file, flags, 0o600)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 30] Read-only file system: '/home/wilson/tmp/tmp36hey5g7'
+  >>> GRU ERROR: [Errno 30] Read-only file system: '/home/wilson/tmp/tmp36hey5g7'
+  GRU            FAIL          N/A      N/A      N/A        N/A     1.3s
+Traceback (most recent call last):
+  File "/home/wilson/workspace/buy-low-sell-high/trading_system/pipeline.py", line 502, in _train_model_group
+    model.fit(dataset)
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/contrib/model/pytorch_tcn.py", line 228, in fit
+    x_train, y_train = df_train["feature"], df_train["label"]
+                       ~~~~~~~~^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/data/dataset/__init__.py", line 621, in __getitem__
+    indices = self._get_indices(*self._get_row_col(idx))
+                                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/data/dataset/__init__.py", line 594, in _get_row_col
+    raise NotImplementedError(f"This type of input is not supported")
+NotImplementedError: This type of input is not supported
+  >>> TCN ERROR: This type of input is not supported
+  TCN            FAIL          N/A      N/A      N/A        N/A     1.5s
+Traceback (most recent call last):
+  File "/home/wilson/workspace/buy-low-sell-high/trading_system/pipeline.py", line 502, in _train_model_group
+    model.fit(dataset)
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/contrib/model/pytorch_transformer.py", line 171, in fit
+    x_train, y_train = df_train["feature"], df_train["label"]
+                       ~~~~~~~~^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/data/dataset/__init__.py", line 621, in __getitem__
+    indices = self._get_indices(*self._get_row_col(idx))
+                                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/data/dataset/__init__.py", line 594, in _get_row_col
+    raise NotImplementedError(f"This type of input is not supported")
+NotImplementedError: This type of input is not supported
+  >>> Transformer ERROR: This type of input is not supported
+  Transformer    FAIL          N/A      N/A      N/A        N/A     1.5s
+Traceback (most recent call last):
+  File "/home/wilson/workspace/buy-low-sell-high/trading_system/pipeline.py", line 502, in _train_model_group
+    model.fit(dataset)
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/contrib/model/pytorch_localformer.py", line 172, in fit
+    x_train, y_train = df_train["feature"], df_train["label"]
+                       ~~~~~~~~^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/data/dataset/__init__.py", line 621, in __getitem__
+    indices = self._get_indices(*self._get_row_col(idx))
+                                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/data/dataset/__init__.py", line 594, in _get_row_col
+    raise NotImplementedError(f"This type of input is not supported")
+NotImplementedError: This type of input is not supported
+  >>> Localformer ERROR: This type of input is not supported
+  Localformer    FAIL          N/A      N/A      N/A        N/A     1.5s
+Traceback (most recent call last):
+  File "/home/wilson/workspace/buy-low-sell-high/trading_system/pipeline.py", line 502, in _train_model_group
+    model.fit(dataset)
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/contrib/model/pytorch_gats.py", line 238, in fit
+    x_train, y_train = df_train["feature"], df_train["label"]
+                       ~~~~~~~~^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/data/dataset/__init__.py", line 621, in __getitem__
+    indices = self._get_indices(*self._get_row_col(idx))
+                                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/data/dataset/__init__.py", line 594, in _get_row_col
+    raise NotImplementedError(f"This type of input is not supported")
+NotImplementedError: This type of input is not supported
+  >>> GATs ERROR: This type of input is not supported
+  GATs           FAIL          N/A      N/A      N/A        N/A     1.5s
+Traceback (most recent call last):
+  File "/home/wilson/workspace/buy-low-sell-high/trading_system/pipeline.py", line 502, in _train_model_group
+    model.fit(dataset)
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/contrib/model/pytorch_adarnn.py", line 254, in fit
+    days = df_train.index.get_level_values(level=0).unique()
+           ^^^^^^^^^^^^^^
+AttributeError: 'TSDataSampler' object has no attribute 'index'
+  >>> AdaRNN ERROR: 'TSDataSampler' object has no attribute 'index'
+  AdaRNN         FAIL          N/A      N/A      N/A        N/A     1.3s
+Traceback (most recent call last):
+  File "/home/wilson/workspace/buy-low-sell-high/trading_system/pipeline.py", line 502, in _train_model_group
+    model.fit(dataset)
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/contrib/model/pytorch_add.py", line 374, in fit
+    self.fit_thresh(label_train)
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/contrib/model/pytorch_add.py", line 360, in fit_thresh
+    market_label = train_label.groupby("datetime", group_keys=False).mean().squeeze()
+                   ^^^^^^^^^^^^^^^^^^^
+AttributeError: 'TSDataSampler' object has no attribute 'groupby'
+  >>> ADD ERROR: 'TSDataSampler' object has no attribute 'groupby'
+  ADD            FAIL          N/A      N/A      N/A        N/A     0.4s
+Traceback (most recent call last):
+  File "/home/wilson/workspace/buy-low-sell-high/trading_system/pipeline.py", line 502, in _train_model_group
+    model.fit(dataset)
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/contrib/model/pytorch_sfm.py", line 373, in fit
+    x_train, y_train = df_train["feature"], df_train["label"]
+                       ~~~~~~~~^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/data/dataset/__init__.py", line 621, in __getitem__
+    indices = self._get_indices(*self._get_row_col(idx))
+                                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/data/dataset/__init__.py", line 594, in _get_row_col
+    raise NotImplementedError(f"This type of input is not supported")
+NotImplementedError: This type of input is not supported
+  >>> SFM ERROR: This type of input is not supported
+  SFM            FAIL          N/A      N/A      N/A        N/A     1.3s
+Traceback (most recent call last):
+  File "/home/wilson/workspace/buy-low-sell-high/trading_system/pipeline.py", line 502, in _train_model_group
+    model.fit(dataset)
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/contrib/model/pytorch_igmtf.py", line 262, in fit
+    x_train, y_train = df_train["feature"], df_train["label"]
+                       ~~~~~~~~^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/data/dataset/__init__.py", line 621, in __getitem__
+    indices = self._get_indices(*self._get_row_col(idx))
+                                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/wilson/miniconda3/envs/trade/lib/python3.11/site-packages/qlib/data/dataset/__init__.py", line 594, in _get_row_col
+    raise NotImplementedError(f"This type of input is not supported")
+NotImplementedError: This type of input is not supported
+  >>> IGMTF ERROR: This type of input is not supported
+  IGMTF          FAIL          N/A      N/A      N/A        N/A     1.3s
+  >> Ensemble: XGB(1.00)+CatBoost(0.00) (score=0.107816)
+
+  Model artifact saved: ./model.pkl
+
+  ============================================================
+  Training Complete
+  Best model: XGB  |  Score: 0.1078174398890383
+  Task type: cross_sectional
+  ============================================================

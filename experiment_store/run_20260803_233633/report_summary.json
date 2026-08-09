@@ -1,0 +1,26 @@
+{
+  "experiment_dir": "/home/wilson/workspace/buy-low-sell-high/experiment_store/run_20260803_233633",
+  "generated_at": "2026-08-03T23:36:46.101604",
+  "config": {
+    "strategy": "weekly_top5_custom",
+    "factor_set": "custom",
+    "model": "lgbm",
+    "backtest_start": "2021-01-01",
+    "backtest_end": "2026-07-31",
+    "initial_capital": 10000000,
+    "n_features": 122,
+    "top_n": 5
+  },
+  "report_path": "/home/wilson/workspace/buy-low-sell-high/experiment_store/run_20260803_233633/report.md",
+  "performance": {
+    "annual_return": -0.0074656831174675364,
+    "annual_vol": 0.22860475568474675,
+    "sharpe": -0.16388846769720708,
+    "max_drawdown": -0.37248278599965867,
+    "win_rate": 0.4822222222222222,
+    "total_return": -0.03934964639999994,
+    "total_trades": 35,
+    "profit_loss_ratio": 1.1338847814655544,
+    "final_equity": 9606503.536
+  }
+}

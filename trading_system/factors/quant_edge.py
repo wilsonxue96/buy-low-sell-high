@@ -19,6 +19,8 @@ import numpy as np
 import pandas as pd
 from typing import Optional, Dict
 
+from .ops import align_date_series, group_pct_change, group_rolling, group_rolling_pair, group_shift
+
 
 class QuantEdgeGenerator:
     """
@@ -32,9 +34,10 @@ class QuantEdgeGenerator:
     """
     
     def __init__(
-        self, 
+        self,
         price_df: pd.DataFrame, 
-        market_index: Optional[pd.DataFrame] = None,
+        market_index: Optional[pd.Series | pd.DataFrame] = None,
+        industry: Optional[pd.Series] = None,
         use_turnover: bool = True
     ):
         self.price_df = price_df
@@ -47,6 +50,7 @@ class QuantEdgeGenerator:
         self.turnover = price_df.get("turnover")
         self.outstanding_share = price_df.get("outstanding_share")
         self.market_index = market_index
+        self.industry = industry
         self.use_turnover = use_turnover and self.turnover is not None
     
     def compute_all(self) -> pd.DataFrame:
@@ -86,7 +90,7 @@ class QuantEdgeGenerator:
         results.update(self._investment_factors())
         
         df = pd.DataFrame(results, index=self.close.index)
-        return df
+        return df.replace([np.inf, -np.inf], np.nan)
     
     # ========================================================================
     # Part A: Residual Factors
@@ -95,9 +99,29 @@ class QuantEdgeGenerator:
     def _get_market_return(self) -> Optional[pd.Series]:
         """Get market return for residual calculation."""
         if self.market_index is not None:
-            mkt = self.market_index["close"].pct_change() if "close" in self.market_index.columns else None
-            return mkt
+            if isinstance(self.market_index, pd.Series):
+                close = self.market_index
+            elif "close" in self.market_index.columns:
+                close = self.market_index["close"]
+            else:
+                return None
+            if isinstance(close.index, pd.MultiIndex):
+                date = close.index.names.index("date") if "date" in close.index.names else (
+                    close.index.names.index("datetime") if "datetime" in close.index.names else 0
+                )
+                close = close.groupby(level=date).mean()
+            return close.sort_index().pct_change(fill_method=None)
         return None
+
+    def _daily_return(self) -> pd.Series:
+        """Daily close-to-close return computed independently per instrument."""
+        return group_pct_change(self.close)
+
+    def _market_on_panel(self, daily_ret: pd.Series) -> Optional[pd.Series]:
+        market = self._get_market_return()
+        if market is None:
+            return None
+        return align_date_series(market, daily_ret.index)
     
     def _residual_reversal_factors(self) -> dict:
         """
@@ -105,24 +129,17 @@ class QuantEdgeGenerator:
         Compute rolling residual returns after removing market exposure.
         """
         factors = {}
-        daily_ret = self.close.pct_change()
-        mkt_ret = self._get_market_return()
-        
+        daily_ret = self._daily_return()
+        aligned_mkt = self._market_on_panel(daily_ret)
+        if aligned_mkt is None:
+            return factors
+
         for window in [3, 5, 10]:
-            # Simple market residual: return - beta * market_return
-            # Using rolling window to estimate beta
-            if mkt_ret is not None:
-                # Align market return with stock
-                aligned_mkt = mkt_ret.reindex(daily_ret.index, level=0)
-                # Rolling covariance and variance
-                cov = daily_ret.rolling(window).cov(aligned_mkt)
-                var = aligned_mkt.rolling(window).var()
-                beta = cov / (var + 1e-10)
-                residual = daily_ret - beta * aligned_mkt
-                factors[f"RES_REV_{window}"] = residual.rolling(3).mean()
-            else:
-                # Simplified: deviation from rolling mean (reversal)
-                factors[f"RES_REV_{window}"] = -daily_ret.rolling(window).mean()
+            cov = group_rolling_pair(daily_ret, aligned_mkt, window, "cov")
+            var = group_rolling(aligned_mkt, window, "var")
+            beta = cov / var.replace(0, np.nan)
+            residual = daily_ret - beta * aligned_mkt
+            factors[f"RES_REV_{window}"] = -group_rolling(residual, window, "mean")
         
         return factors
     
@@ -131,19 +148,17 @@ class QuantEdgeGenerator:
         A2: Residual Momentum factors.
         """
         factors = {}
-        daily_ret = self.close.pct_change()
-        mkt_ret = self._get_market_return()
-        
+        daily_ret = self._daily_return()
+        aligned_mkt = self._market_on_panel(daily_ret)
+        if aligned_mkt is None:
+            return factors
+
         for window in [10, 20, 60]:
-            if mkt_ret is not None:
-                aligned_mkt = mkt_ret.reindex(daily_ret.index, level=0)
-                cov = daily_ret.rolling(window).cov(aligned_mkt)
-                var = aligned_mkt.rolling(window).var()
-                beta = cov / (var + 1e-10)
-                residual = daily_ret - beta * aligned_mkt
-                factors[f"RES_MOM_{window}"] = residual.rolling(window).sum()
-            else:
-                factors[f"RES_MOM_{window}"] = daily_ret.rolling(window).sum()
+            cov = group_rolling_pair(daily_ret, aligned_mkt, window, "cov")
+            var = group_rolling(aligned_mkt, window, "var")
+            beta = cov / var.replace(0, np.nan)
+            residual = daily_ret - beta * aligned_mkt
+            factors[f"RES_MOM_{window}"] = group_rolling(residual, window, "sum")
         
         return factors
     
@@ -153,50 +168,47 @@ class QuantEdgeGenerator:
         Skip 1-day or 5-days to avoid short-term reversal effects.
         """
         factors = {}
-        daily_ret = self.close.pct_change()
-        mkt_ret = self._get_market_return()
+        daily_ret = self._daily_return()
+        aligned_mkt = self._market_on_panel(daily_ret)
+        if aligned_mkt is None:
+            return factors
         
         # RES_MOM_SKIP1_20: skip 1 day, then 20-day momentum
-        if mkt_ret is not None:
-            aligned_mkt = mkt_ret.reindex(daily_ret.index, level=0)
-            cov = daily_ret.rolling(20).cov(aligned_mkt)
-            var = aligned_mkt.rolling(20).var()
-            beta = cov / (var + 1e-10)
-            residual = daily_ret - beta * aligned_mkt
-            # Skip 1 day
-            residual_skipped = residual.shift(1)
-            factors["RES_MOM_SKIP1_20"] = residual_skipped.rolling(20).sum()
-        else:
-            factors["RES_MOM_SKIP1_20"] = daily_ret.shift(1).rolling(20).sum()
+        cov = group_rolling_pair(daily_ret, aligned_mkt, 20, "cov")
+        var = group_rolling(aligned_mkt, 20, "var")
+        beta = cov / var.replace(0, np.nan)
+        residual = daily_ret - beta * aligned_mkt
+        residual_skipped = group_shift(residual, 1)
+        factors["RES_MOM_SKIP1_20"] = group_rolling(residual_skipped, 20, "sum")
         
         # RES_MOM_SKIP5_60: skip 5 days, then 60-day momentum
-        if mkt_ret is not None:
-            aligned_mkt = mkt_ret.reindex(daily_ret.index, level=0)
-            cov = daily_ret.rolling(60).cov(aligned_mkt)
-            var = aligned_mkt.rolling(60).var()
-            beta = cov / (var + 1e-10)
-            residual = daily_ret - beta * aligned_mkt
-            residual_skipped = residual.shift(5)
-            factors["RES_MOM_SKIP5_60"] = residual_skipped.rolling(60).sum()
-        else:
-            factors["RES_MOM_SKIP5_60"] = daily_ret.shift(5).rolling(60).sum()
+        cov = group_rolling_pair(daily_ret, aligned_mkt, 60, "cov")
+        var = group_rolling(aligned_mkt, 60, "var")
+        beta = cov / var.replace(0, np.nan)
+        residual = daily_ret - beta * aligned_mkt
+        residual_skipped = group_shift(residual, 5)
+        factors["RES_MOM_SKIP5_60"] = group_rolling(residual_skipped, 60, "sum")
         
         return factors
     
     def _industry_neutral_reversal(self) -> dict:
         """
         A4: Industry neutral reversal.
-        Note: Without industry classification, use cross-sectional median as proxy.
+        The factor is omitted unless point-in-time industry classification is supplied.
         """
         factors = {}
-        daily_ret = self.close.pct_change()
-        
+        # A market median is not an industry classification.  Do not emit a
+        # misleadingly named factor unless point-in-time industry data is supplied.
+        if self.industry is None:
+            return factors
+
+        daily_ret = self._daily_return()
+        industry = self.industry.reindex(daily_ret.index)
         for window in [5, 10]:
-            # Cross-sectional median neutralized return
-            # For each date, subtract the cross-sectional median
-            cs_median = daily_ret.groupby(level=0).transform('median')
-            neutral_ret = daily_ret - cs_median
-            factors[f"IND_NEUTRAL_REV_{window}"] = -neutral_ret.rolling(window).mean()
+            neutral_ret = daily_ret - daily_ret.groupby(
+                [daily_ret.index.get_level_values(0), industry.to_numpy()]
+            ).transform("mean")
+            factors[f"IND_NEUTRAL_REV_{window}"] = -group_rolling(neutral_ret, window, "mean")
         
         return factors
     
@@ -210,7 +222,7 @@ class QuantEdgeGenerator:
         AMIHUD = mean(abs(ret) / amount, N)
         """
         factors = {}
-        daily_ret = self.close.pct_change()
+        daily_ret = self._daily_return()
         
         if self.amount is None:
             return factors
@@ -219,7 +231,7 @@ class QuantEdgeGenerator:
         amount_safe = self.amount.replace(0, np.nan)
         
         for window in [5, 10, 20]:
-            illiq = (np.abs(daily_ret) / amount_safe).rolling(window).mean()
+            illiq = group_rolling(np.abs(daily_ret) / amount_safe, window, "mean")
             factors[f"AMIHUD_{window}"] = illiq
         
         return factors
@@ -229,7 +241,7 @@ class QuantEdgeGenerator:
         B2: Standardized illiquidity (z-score of Amihud).
         """
         factors = {}
-        daily_ret = self.close.pct_change()
+        daily_ret = self._daily_return()
         
         if self.amount is None:
             return factors
@@ -238,9 +250,9 @@ class QuantEdgeGenerator:
         illiq_raw = np.abs(daily_ret) / amount_safe
         
         for window in [20, 60]:
-            illiq_mean = illiq_raw.rolling(window).mean()
-            illiq_std = illiq_raw.rolling(window).std()
-            factors[f"ILLIQ_Z_{window}"] = (illiq_raw - illiq_mean) / (illiq_std + 1e-10)
+            illiq_mean = group_rolling(illiq_raw, window, "mean")
+            illiq_std = group_rolling(illiq_raw, window, "std")
+            factors[f"ILLIQ_Z_{window}"] = (illiq_raw - illiq_mean) / illiq_std.replace(0, np.nan)
         
         return factors
     
@@ -255,12 +267,12 @@ class QuantEdgeGenerator:
         
         for window in [20]:
             # Log of rolling mean amount
-            factors[f"LOG_AMOUNT_{window}"] = np.log(self.amount.rolling(window).mean() + 1)
+            factors[f"LOG_AMOUNT_{window}"] = np.log(group_rolling(self.amount, window, "mean") + 1)
             
             # Dollar volume (amount = price * volume)
             if self.close is not None:
                 dollar_vol = self.amount  # already in dollar terms
-                factors[f"DOLLAR_VOL_{window}"] = dollar_vol.rolling(window).mean()
+                factors[f"DOLLAR_VOL_{window}"] = group_rolling(dollar_vol, window, "mean")
         
         return factors
     
@@ -275,18 +287,19 @@ class QuantEdgeGenerator:
         
         for window in [20]:
             # Coefficient of variation (CV) of turnover
-            turn_mean = self.turnover.rolling(window).mean()
-            turn_std = self.turnover.rolling(window).std()
-            factors[f"CV_TURN_{window}"] = turn_std / (turn_mean + 1e-10)
+            turn_mean = group_rolling(self.turnover, window, "mean")
+            turn_std = group_rolling(self.turnover, window, "std")
+            factors[f"CV_TURN_{window}"] = turn_std / turn_mean.replace(0, np.nan)
             
             # Turnover persistence: autocorrelation of turnover changes
-            turn_change = self.turnover.pct_change()
-            # Lag 1 autocorrelation
-            turn_lag = turn_change.shift(1)
-            valid = turn_change.notna() & turn_lag.notna()
-            if valid.sum() > window:
-                persistence = turn_change.rolling(window).corr(turn_lag)
-                factors[f"TURN_PERSIST_{window}"] = persistence
+            turn_change = group_pct_change(self.turnover)
+            turn_lag = group_shift(turn_change, 1)
+            factors[f"TURN_PERSIST_{window}"] = group_rolling_pair(
+                turn_change,
+                turn_lag,
+                window,
+                "corr",
+            )
         
         return factors
     
@@ -295,25 +308,30 @@ class QuantEdgeGenerator:
         B5: Price impact and divergence factors.
         """
         factors = {}
-        daily_ret = self.close.pct_change()
+        daily_ret = self._daily_return()
         
         if self.turnover is None:
             return factors
         
         for window in [5, 20]:
             # Turnover divergence: return vs turnover change
-            turn_change = self.turnover.pct_change(window)
+            turn_change = group_pct_change(self.turnover, window)
             # Positive divergence: price up but turnover down (potential reversal)
-            factors[f"TURN_DIVERGENCE_{window}"] = daily_ret.rolling(window).mean() - turn_change.rolling(window).mean()
+            factors[f"TURN_DIVERGENCE_{window}"] = (
+                group_rolling(daily_ret, window, "mean")
+                - group_rolling(turn_change, window, "mean")
+            )
             
             # Illiquidity x return interaction
             amount_safe = self.amount.replace(0, np.nan) if self.amount is not None else None
             if amount_safe is not None:
-                illiq = (np.abs(daily_ret) / amount_safe).rolling(window).mean()
-                factors[f"ILLIQ_X_RET_{window}"] = illiq * daily_ret.rolling(window).mean()
+                illiq = group_rolling(np.abs(daily_ret) / amount_safe, window, "mean")
+                factors[f"ILLIQ_X_RET_{window}"] = illiq * group_rolling(daily_ret, window, "mean")
             
             # Turnover reversal pressure
-            factors[f"TURN_REV_PRESSURE_{window}"] = -self.turnover.pct_change(window) * daily_ret.rolling(window).mean()
+            factors[f"TURN_REV_PRESSURE_{window}"] = (
+                -group_pct_change(self.turnover, window) * group_rolling(daily_ret, window, "mean")
+            )
         
         return factors
     
@@ -327,21 +345,18 @@ class QuantEdgeGenerator:
         IVOL = std(residual returns after removing market component)
         """
         factors = {}
-        daily_ret = self.close.pct_change()
-        mkt_ret = self._get_market_return()
-        
+        daily_ret = self._daily_return()
+        aligned_mkt = self._market_on_panel(daily_ret)
+
         for window in [20, 60]:
-            if mkt_ret is not None:
-                aligned_mkt = mkt_ret.reindex(daily_ret.index, level=0)
-                cov = daily_ret.rolling(window).cov(aligned_mkt)
-                var = aligned_mkt.rolling(window).var()
-                beta = cov / (var + 1e-10)
-                residual = daily_ret - beta * aligned_mkt
-                factors[f"IVOL_{window}"] = residual.rolling(window).std()
-            else:
-                # Fallback: rolling std of return
-                factors[f"IVOL_{window}"] = daily_ret.rolling(window).std()
-        
+            if aligned_mkt is None:
+                continue
+            cov = group_rolling_pair(daily_ret, aligned_mkt, window, "cov")
+            var = group_rolling(aligned_mkt, window, "var")
+            beta = cov / var.replace(0, np.nan)
+            residual = daily_ret - beta * aligned_mkt
+            factors[f"IVOL_{window}"] = group_rolling(residual, window, "std")
+
         return factors
     
     def _residual_volatility(self) -> dict:
@@ -349,13 +364,17 @@ class QuantEdgeGenerator:
         C2: Residual volatility (similar to IVOL but uses different window).
         """
         factors = {}
-        daily_ret = self.close.pct_change()
+        daily_ret = self._daily_return()
+        aligned_mkt = self._market_on_panel(daily_ret)
+        if aligned_mkt is None:
+            return factors
         
         for window in [20, 60]:
-            # Deviation from rolling mean
-            rolling_mean = daily_ret.rolling(window).mean()
-            residual = daily_ret - rolling_mean
-            factors[f"RESID_VOL_{window}"] = residual.rolling(window).std()
+            cov = group_rolling_pair(daily_ret, aligned_mkt, window, "cov")
+            var = group_rolling(aligned_mkt, window, "var")
+            beta = cov / var.replace(0, np.nan)
+            residual = daily_ret - beta * aligned_mkt
+            factors[f"RESID_VOL_{window}"] = group_rolling(residual, window, "std")
         
         return factors
     
@@ -364,18 +383,16 @@ class QuantEdgeGenerator:
         C3: Beta factors.
         """
         factors = {}
-        daily_ret = self.close.pct_change()
-        mkt_ret = self._get_market_return()
+        daily_ret = self._daily_return()
+        aligned_mkt = self._market_on_panel(daily_ret)
         
-        if mkt_ret is None:
+        if aligned_mkt is None:
             return factors
         
-        aligned_mkt = mkt_ret.reindex(daily_ret.index, level=0)
-        
         for window in [60, 120]:
-            cov = daily_ret.rolling(window).cov(aligned_mkt)
-            var = aligned_mkt.rolling(window).var()
-            factors[f"BETA_{window}"] = cov / (var + 1e-10)
+            cov = group_rolling_pair(daily_ret, aligned_mkt, window, "cov")
+            var = group_rolling(aligned_mkt, window, "var")
+            factors[f"BETA_{window}"] = cov / var.replace(0, np.nan)
         
         return factors
     
@@ -384,12 +401,11 @@ class QuantEdgeGenerator:
         C4: Downside risk factors.
         """
         factors = {}
-        daily_ret = self.close.pct_change()
-        mkt_ret = self._get_market_return()
+        daily_ret = self._daily_return()
+        aligned_mkt = self._market_on_panel(daily_ret)
         
         # Downside beta vs market
-        if mkt_ret is not None:
-            aligned_mkt = mkt_ret.reindex(daily_ret.index, level=0)
+        if aligned_mkt is not None:
             down_mkt = aligned_mkt.copy()
             down_mkt[down_mkt > 0] = 0  # Only negative market returns
             
@@ -397,9 +413,9 @@ class QuantEdgeGenerator:
             down_stock[down_stock > 0] = 0  # Only negative stock returns
             
             for window in [60]:
-                cov = down_stock.rolling(window).cov(down_mkt)
-                var = down_mkt.rolling(window).var()
-                factors[f"DOWNSIDE_BETA_{window}"] = cov / (var + 1e-10)
+                cov = group_rolling_pair(down_stock, down_mkt, window, "cov")
+                var = group_rolling(down_mkt, window, "var")
+                factors[f"DOWNSIDE_BETA_{window}"] = cov / var.replace(0, np.nan)
         
         # Semi-volatility (downside vs upside)
         for window in [20]:
@@ -408,8 +424,8 @@ class QuantEdgeGenerator:
             pos_ret = daily_ret.copy()
             pos_ret[pos_ret < 0] = 0
             
-            factors[f"SEMI_VOL_DOWN_{window}"] = neg_ret.rolling(window).std()
-            factors[f"SEMI_VOL_UP_{window}"] = pos_ret.rolling(window).std()
+            factors[f"SEMI_VOL_DOWN_{window}"] = group_rolling(neg_ret, window, "std")
+            factors[f"SEMI_VOL_UP_{window}"] = group_rolling(pos_ret, window, "std")
         
         return factors
     
@@ -418,18 +434,18 @@ class QuantEdgeGenerator:
         C5: Volatility skewness / asymmetric risk.
         """
         factors = {}
-        daily_ret = self.close.pct_change()
+        daily_ret = self._daily_return()
         
         for window in [20, 60]:
             # Return skewness
-            factors[f"SKEW_RET_{window}"] = daily_ret.rolling(window).skew()
+            factors[f"SKEW_RET_{window}"] = group_rolling(daily_ret, window, "skew")
             
             # Coskew proxy: interaction of return with variance
-            rolling_mean = daily_ret.rolling(window).mean()
-            rolling_var = daily_ret.rolling(window).var()
+            rolling_mean = group_rolling(daily_ret, window, "mean")
+            rolling_var = group_rolling(daily_ret, window, "var")
             # Third moment normalized
-            coskew = ((daily_ret - rolling_mean) ** 3).rolling(window).mean()
-            factors[f"COSKEW_PROXY_{window}"] = coskew / (rolling_var ** 1.5 + 1e-10)
+            coskew = group_rolling((daily_ret - rolling_mean) ** 3, window, "mean")
+            factors[f"COSKEW_PROXY_{window}"] = coskew / (rolling_var ** 1.5).replace(0, np.nan)
         
         return factors
     
@@ -443,10 +459,10 @@ class QuantEdgeGenerator:
         MAXRET = max daily return in window (proxy for lottery-like behavior)
         """
         factors = {}
-        daily_ret = self.close.pct_change()
+        daily_ret = self._daily_return()
         
         for window in [5, 20]:
-            factors[f"MAXRET_{window}"] = daily_ret.rolling(window).max()
+            factors[f"MAXRET_{window}"] = group_rolling(daily_ret, window, "max")
         
         return factors
     
@@ -456,11 +472,11 @@ class QuantEdgeGenerator:
         STR = sum of squared returns (tells us how "dramatic" price movements were)
         """
         factors = {}
-        daily_ret = self.close.pct_change()
+        daily_ret = self._daily_return()
         
         for window in [20, 60]:
             # Sum of squared returns
-            factors[f"STR_{window}"] = (daily_ret ** 2).rolling(window).sum()
+            factors[f"STR_{window}"] = group_rolling(daily_ret ** 2, window, "sum")
         
         return factors
     
@@ -475,9 +491,9 @@ class QuantEdgeGenerator:
             return factors
         
         for window in [20, 60]:
-            vol_mean = self.volume.rolling(window).mean()
-            vol_std = self.volume.rolling(window).std()
-            factors[f"STV_{window}"] = vol_std / (vol_mean + 1e-10)
+            vol_mean = group_rolling(self.volume, window, "mean")
+            vol_std = group_rolling(self.volume, window, "std")
+            factors[f"STV_{window}"] = vol_std / vol_mean.replace(0, np.nan)
         
         return factors
     
@@ -487,13 +503,13 @@ class QuantEdgeGenerator:
         Combines max return, volatility, and skewness into a "lottery" proxy.
         """
         factors = {}
-        daily_ret = self.close.pct_change()
+        daily_ret = self._daily_return()
         
         for window in [20]:
             # Expected maximum return proxy
-            max_ret = daily_ret.rolling(window).max()
-            vol = daily_ret.rolling(window).std()
-            skew = daily_ret.rolling(window).skew()
+            max_ret = group_rolling(daily_ret, window, "max")
+            vol = group_rolling(daily_ret, window, "std")
+            skew = group_rolling(daily_ret, window, "skew")
             
             # Lottery score: high max, high vol, negative skew = lottery-like
             # Normalize components
@@ -506,10 +522,10 @@ class QuantEdgeGenerator:
         D5: Return skewness factors.
         """
         factors = {}
-        daily_ret = self.close.pct_change()
+        daily_ret = self._daily_return()
         
         for window in [20, 60]:
-            factors[f"RET_SKEW_{window}"] = daily_ret.rolling(window).skew()
+            factors[f"RET_SKEW_{window}"] = group_rolling(daily_ret, window, "skew")
         
         return factors
     
@@ -566,46 +582,38 @@ class ResidualFactorCalculator:
     
     def compute_beta(self, window: int = 20) -> pd.Series:
         """Compute rolling beta vs market."""
-        daily_ret = self.close.pct_change()
-        
+        daily_ret = group_pct_change(self.close)
         if self.market_index is None:
-            # Use cross-sectional mean as market proxy
-            market = daily_ret.groupby(level=0).transform('mean')
-        else:
-            market = self.market_index
-        
-        aligned_mkt = market.reindex(daily_ret.index, level=0)
-        cov = daily_ret.rolling(window).cov(aligned_mkt)
-        var = aligned_mkt.rolling(window).var()
-        beta = cov / (var + 1e-10)
+            raise ValueError("market_index is required for residual beta")
+        aligned_mkt = align_date_series(self.market_index, daily_ret.index)
+        cov = group_rolling_pair(daily_ret, aligned_mkt, window, "cov")
+        var = group_rolling(aligned_mkt, window, "var")
+        beta = cov / var.replace(0, np.nan)
         return beta
     
     def residual_return(self, window: int = 20) -> pd.Series:
         """Compute residual returns after removing market exposure."""
-        daily_ret = self.close.pct_change()
+        daily_ret = group_pct_change(self.close)
         beta = self.compute_beta(window)
-        market = daily_ret.groupby(level=0).transform('mean') if self.market_index is None else self.market_index
-        aligned_mkt = market.reindex(daily_ret.index, level=0)
+        aligned_mkt = align_date_series(self.market_index, daily_ret.index)  # type: ignore[arg-type]
         return daily_ret - beta * aligned_mkt
     
     def residual_momentum(self, window: int = 20) -> pd.Series:
         """Compute residual momentum."""
         residual = self.residual_return(window)
-        return residual.rolling(window).sum()
+        return group_rolling(residual, window, "sum")
     
     def industry_neutral_residual(self, industry分类: Optional[pd.Series] = None) -> pd.Series:
         """
         Compute industry-neutral residual.
         
-        If industry classification is not provided, use cross-sectional median.
+        Industry classification is required; a market median is not an industry proxy.
         """
-        daily_ret = self.close.pct_change()
-        
         if industry分类 is None:
-            # Use cross-sectional median as industry proxy
-            cs_median = daily_ret.groupby(level=0).transform('median')
-            return daily_ret - cs_median
-        else:
-            # Subtract industry mean return
-            industry_ret = daily_ret.groupby([daily_ret.index.get_level_values(0), industry分类]).transform('mean')
-            return daily_ret - industry_ret
+            raise ValueError("industry classification is required for industry neutralization")
+        daily_ret = group_pct_change(self.close)
+        industry = industry分类.reindex(daily_ret.index)
+        industry_ret = daily_ret.groupby(
+            [daily_ret.index.get_level_values(0), industry.to_numpy()]
+        ).transform("mean")
+        return daily_ret - industry_ret
