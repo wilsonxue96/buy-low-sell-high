@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-10-01 最终策略选择记录
+
+- 项目负责人选择 T3 `C1_BREACH_ONLY_GUARD` 作为最终策略架构。
+- 保留 Round 3 S8 FAIL 及未启用状态：冻结实现存在收盘 breach 检测后同收盘成交的时序问题。
+- Stage-1 风险控制活动例外记为 TRUE；严格 2–4 单/月目标仍为 FAIL。
+- 未更新生产 alias。完整决策见[最终策略选择记录](strategy/final-stage-selection.md)。
+
 ## v4.2 (当前版本)
 
 > 发布日期: 2026-04-19

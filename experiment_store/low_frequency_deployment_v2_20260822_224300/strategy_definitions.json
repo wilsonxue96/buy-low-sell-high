@@ -1,0 +1,12 @@
+{
+  "R0": "Weekly S3 reference",
+  "R1": "Biweekly Top5",
+  "R2": "Four-week Top5",
+  "R3": "Biweekly two-cohort overlapping Top5",
+  "allowed_structures": [
+    "R0_WEEKLY_S3",
+    "R1_BIWEEKLY_TOP5",
+    "R2_FOUR_WEEK_TOP5",
+    "R3_BIWEEKLY_OVERLAPPING_TOP5"
+  ]
+}

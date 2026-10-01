@@ -4,8 +4,141 @@ from __future__ import annotations
 
 import re
 from dataclasses import asdict, dataclass
+from typing import Iterable
 
 import pandas as pd
+
+from ..contracts.artifacts import FactorDefinition, FactorLibrarySpec
+from ..contracts.ids import stable_id
+
+
+class FactorRegistryError(ValueError):
+    """Raised when factor definitions are missing or conflict."""
+
+
+class FactorRegistry:
+    """In-memory registry for versioned factor definitions.
+
+    The registry deliberately stores definitions, not computed DataFrames.
+    Matrix generation belongs to the future FeatureProvider and must reference
+    a DataSnapshot explicitly.
+    """
+
+    def __init__(self, definitions: Iterable[FactorDefinition] = ()) -> None:
+        self._definitions: dict[str, FactorDefinition] = {}
+        self._names: dict[str, str] = {}
+        for definition in definitions:
+            self.register(definition)
+
+    def register(self, definition: FactorDefinition, *, replace: bool = False) -> str:
+        """Register one definition and return its factor ID."""
+        if not definition.factor_id:
+            raise FactorRegistryError("factor_id cannot be empty")
+        existing = self._definitions.get(definition.factor_id)
+        if existing is not None and existing != definition and not replace:
+            raise FactorRegistryError(f"factor ID already registered: {definition.factor_id}")
+        existing_name_id = self._names.get(definition.name)
+        if existing_name_id and existing_name_id != definition.factor_id and not replace:
+            raise FactorRegistryError(
+                f"factor name has another version registered: {definition.name}"
+            )
+        self._definitions[definition.factor_id] = definition
+        self._names[definition.name] = definition.factor_id
+        return definition.factor_id
+
+    def get(self, factor_id: str) -> FactorDefinition:
+        """Return a definition or fail fast."""
+        try:
+            return self._definitions[factor_id]
+        except KeyError as exc:
+            raise FactorRegistryError(f"unknown factor ID: {factor_id}") from exc
+
+    def list(self, *, family: str | None = None, source: str | None = None) -> list[FactorDefinition]:
+        """List registered definitions in deterministic order."""
+        definitions = self._definitions.values()
+        if family is not None:
+            definitions = [item for item in definitions if item.family == family]
+        if source is not None:
+            definitions = [item for item in definitions if item.source == source]
+        return sorted(definitions, key=lambda item: (item.family, item.name, item.factor_id))
+
+    def resolve_library(self, spec: FactorLibrarySpec) -> tuple[FactorDefinition, ...]:
+        """Resolve and validate every factor referenced by a library spec."""
+        definitions = tuple(self.get(factor_id) for factor_id in spec.factor_ids)
+        if len({item.name for item in definitions}) != len(definitions):
+            raise FactorRegistryError("a library cannot contain duplicate factor names")
+        return definitions
+
+    def register_legacy_manifest(self, manifest: pd.DataFrame) -> list[str]:
+        """Register definitions from an existing factor manifest.
+
+        This adapter lets existing evaluation output enter the new registry
+        without pretending that the old manifest contains a formula factory.
+        Computation still has to be wired separately.
+        """
+        required = {"factor_name", "source", "formula_version", "required_fields", "family"}
+        missing = sorted(required - set(manifest.columns))
+        if missing:
+            raise FactorRegistryError(f"legacy manifest is missing columns: {missing}")
+        factor_ids: list[str] = []
+        for row in manifest.to_dict("records"):
+            definition = FactorDefinition(
+                factor_id=stable_id(
+                    "factor",
+                    {
+                        "name": row["factor_name"],
+                        "source": row["source"],
+                        "formula_version": row["formula_version"],
+                        "required_fields": row["required_fields"],
+                    },
+                ),
+                name=str(row["factor_name"]),
+                family=str(row["family"]),
+                source=str(row["source"]),
+                formula_version=str(row["formula_version"]),
+                required_fields=tuple(
+                    field for field in str(row["required_fields"]).split(",") if field
+                ),
+                lookback_days=_first_int(str(row.get("lookback", "0"))),
+                min_periods=_first_int(str(row.get("min_periods", "0"))),
+                experimental=bool(row.get("experimental", False)),
+            )
+            self.register(definition)
+            factor_ids.append(definition.factor_id)
+        return factor_ids
+
+    def register_frame(
+        self,
+        features: pd.DataFrame,
+        *,
+        source: str,
+        formula_version: str,
+        required_fields: Iterable[str] = (),
+        experimental: bool = False,
+    ) -> list[str]:
+        """Register one definition for every column in an existing feature frame.
+
+        This is the compatibility bridge for the current factor generators. It
+        records stable definitions without changing how formulas are computed.
+        The frame's column order is retained in the returned ID list.
+        """
+        if not isinstance(features, pd.DataFrame):
+            raise FactorRegistryError("features must be a pandas DataFrame")
+        if not features.columns.is_unique:
+            duplicates = features.columns[features.columns.duplicated()].tolist()
+            raise FactorRegistryError(f"duplicate factor columns are not allowed: {duplicates}")
+        names = [str(column) for column in features.columns]
+        if len(set(names)) != len(names):
+            raise FactorRegistryError("factor columns must have unique string names")
+        required_fields_text = ",".join(str(item) for item in required_fields)
+        manifest = build_factor_manifest(
+            features,
+            source=source,
+            formula_version=formula_version,
+            required_fields=required_fields_text,
+            experimental=experimental,
+        )
+        return self.register_legacy_manifest(manifest)
 
 
 @dataclass(frozen=True)
@@ -30,7 +163,18 @@ def infer_family(name: str, source: str) -> str:
     upper = name.upper()
     if upper.startswith("GOLDEN"):
         return "experimental_unsupported"
+    if upper in {"VOL20", "VOL60"}:
+        return "challenger_low_risk_lottery"
     prefixes = (
+        ("RESMOM", "challenger_residual_dynamics"),
+        ("RESREV", "challenger_residual_dynamics"),
+        ("FIP_ID", "challenger_path_quality"),
+        ("POS_RATIO", "challenger_path_quality"),
+        ("AMIHUD", "challenger_liquidity"),
+        ("TURN_PERSIST", "challenger_liquidity"),
+        ("TURN", "challenger_liquidity"),
+        ("IVOL", "challenger_low_risk_lottery"),
+        ("MAX20", "challenger_low_risk_lottery"),
         ("MOM", "pulse_momentum"),
         ("RS", "pulse_momentum"),
         ("MADIST", "pulse_ma_position"),
@@ -130,4 +274,17 @@ def validate_factor_manifest(features: pd.DataFrame, manifest: pd.DataFrame) -> 
         raise ValueError("Factor manifest contains duplicate factor names")
 
 
-__all__ = ["FactorMetadata", "build_factor_manifest", "infer_family", "validate_factor_manifest"]
+def _first_int(value: str) -> int:
+    match = re.search(r"\d+", value)
+    return int(match.group(0)) if match else 0
+
+
+__all__ = [
+    "FactorDefinition",
+    "FactorMetadata",
+    "FactorRegistry",
+    "FactorRegistryError",
+    "build_factor_manifest",
+    "infer_family",
+    "validate_factor_manifest",
+]

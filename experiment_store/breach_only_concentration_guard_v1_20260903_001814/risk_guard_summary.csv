@@ -1,0 +1,3 @@
+strategy_id,single_name_breach_count,top3_breach_count,unique_breach_dates,risk_trim_order_count,risk_trim_notional,risk_trim_transaction_cost,same_name_repeat_trim_within_5_trading_days,same_name_repeat_trim_within_10_trading_days,MICRO_TRIM_CHATTER,event_count
+C0_REPLACEMENT_ONLY_REFERENCE,923,1100,1110,0,0.0,0.0,0,0,FALSE,0
+C1_BREACH_ONLY_GUARD,26,69,87,94,19298016.89043045,44414.760847949976,55,64,TRUE,95

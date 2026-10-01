@@ -4,13 +4,30 @@ A 股量化信号系统的命令行接口（CLI）提供了一套完整的工具
 
 ## 入口
 
-所有 CLI 命令均通过 `python -m cli.<module>` 格式调用：
+正式 artifact 工作流统一通过 `python -m cli` 调用；历史模块入口仍以
+`python -m cli.<module>` 保留为 legacy 兼容层：
 
 ```bash
 conda activate trade
 ```
 
 ## 子命令概览
+
+### 正式 artifact 入口
+
+| 命令 | 说明 |
+|------|------|
+| `python -m cli run list` | 查询 artifact 运行 |
+| `python -m cli artifact resolve <alias>` | 将显式 alias 解析为固定 run ID；正式流程拒绝 `latest` |
+| `python -m cli artifact verify <run_id>` | 校验产物完整性 |
+| `python -m cli pipeline strategy --prediction-run-id <id>` | `PredictionArtifact → StrategyRunArtifact` |
+| `python -m cli pipeline backtest --strategy-run-id <id> --prices prices.pkl` | `StrategyRunArtifact → BacktestRunArtifact` |
+| `python -m cli pipeline replay --backtest-run-id <id>` | 回放已完成回测 |
+| `python -m cli artifact promote <alias> <run_id> --reason-file <file>` | 显式晋级 alias |
+
+正式流程只接受具体 artifact ID 或显式 alias，并在运行开始时固定解析结果。
+
+### 历史/兼容模块
 
 | 模块 | 说明 |
 |------|------|
@@ -38,12 +55,12 @@ CLI 运行产生的报告和模型文件保存在以下目录：
 
 - **logs/**: 运行日志
 - **reports/**: 评估报告、CSV 报告
-- **factor_store/**: 因子评估结果
-- **model_store/**: 模型训练结果
+- **factor_store/**: legacy 因子评估结果，不是正式 artifact 基准
+- **model_store/**: legacy 模型训练结果，不是正式 artifact 基准
 
 ## 使用流程
 
-典型的一站式使用流程：
+历史模块的一站式流程（仅兼容验证）：
 
 ```bash
 # 1. 环境检查

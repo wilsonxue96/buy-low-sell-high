@@ -1,0 +1,25 @@
+{
+  "FactorLibrary_v2": "C5_Alpha158_AMIHUD20_LOWRISK",
+  "qualified_residual_candidate": "NONE",
+  "qualified_lowrisk_candidate": "L3_IVOL20",
+  "matrix": {
+    "C0_Alpha158": [],
+    "C1_Alpha158_AMIHUD20": [
+      "AMIHUD20"
+    ],
+    "C4_Alpha158_LOWRISK": [
+      "IVOL20"
+    ],
+    "C5_Alpha158_AMIHUD20_LOWRISK": [
+      "AMIHUD20",
+      "IVOL20"
+    ]
+  },
+  "selection_reason": "smallest robust candidate that passes formal gates and has positive paired incremental value beyond AMIHUD20",
+  "independent_incremental_candidates": [
+    "C5_Alpha158_AMIHUD20_LOWRISK"
+  ],
+  "c1_rank_ic": 0.0415733281252597,
+  "c1_delta_rank_ic": 0.0080365724264371,
+  "factor_discovery_closed": true
+}

@@ -1,0 +1,23 @@
+{
+  "E0": "Current N2 target-weight execution reference",
+  "E1": "Replacement-only execution with natural weight drift",
+  "allowed_structures": [
+    "E0_TARGET_WEIGHT_REFERENCE",
+    "E1_REPLACEMENT_ONLY"
+  ],
+  "taxonomy": [
+    "INITIALIZATION_BUY",
+    "DISCRETIONARY_REPLACEMENT_SELL",
+    "DISCRETIONARY_REPLACEMENT_BUY",
+    "WEIGHT_REBALANCE_SELL",
+    "WEIGHT_REBALANCE_BUY",
+    "SLEEVE_REBALANCE_SELL",
+    "SLEEVE_REBALANCE_BUY",
+    "CASH_NORMALIZATION_SELL",
+    "CASH_NORMALIZATION_BUY",
+    "FORCED_EXIT",
+    "FORCED_REFILL",
+    "OTHER"
+  ],
+  "budget": 2
+}

@@ -1,0 +1,2 @@
+candidate,baseline,block_size,n_bootstraps,seed,mean_daily_delta,ci_lower,ci_upper,probability_mean_gt_zero,n_days
+C1_BREACH_ONLY_GUARD,C0_REPLACEMENT_ONLY_REFERENCE,20,2000,20260815,-0.00039571998839464786,-0.0007546355645432728,-4.308433075326664e-05,0.0145,1212

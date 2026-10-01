@@ -1,0 +1,42 @@
+{
+  "strategy_order": [
+    "S0_WEEKLY_TOP5",
+    "S1_WEEKLY_TOP10",
+    "S2_BUFFERED_TOP5",
+    "S3_OVERLAPPING_TOP5"
+  ],
+  "S0_WEEKLY_TOP5": {
+    "anchor": "Tuesday",
+    "target_n": 5,
+    "weighting": "equal",
+    "buffer": null,
+    "cohorts": 1
+  },
+  "S1_WEEKLY_TOP10": {
+    "anchor": "Tuesday",
+    "target_n": 10,
+    "weighting": "equal",
+    "buffer": null,
+    "cohorts": 1
+  },
+  "S2_BUFFERED_TOP5": {
+    "anchor": "Tuesday",
+    "entry_rank": 5,
+    "retention_rank": 10,
+    "target_n": 5,
+    "weighting": "equal",
+    "cohorts": 1
+  },
+  "S3_OVERLAPPING_TOP5": {
+    "anchor": "Tuesday",
+    "target_n": 5,
+    "weighting": "equal",
+    "cohorts": 2,
+    "cohort_weights": [
+      0.5,
+      0.5
+    ],
+    "warmup": "first cohort 100%"
+  },
+  "no_fifth_structure": true
+}

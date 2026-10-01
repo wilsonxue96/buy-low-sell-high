@@ -1,0 +1,304 @@
+{
+  "RESMOM20": {
+    "input_fields": [
+      "close"
+    ],
+    "return_price_field": "close",
+    "adjustment_type": "as_supplied_unverified",
+    "missing_policy": "native_nan_no_row_drop",
+    "expected_sign": "not hard-coded; raw primitive passed to LightGBM",
+    "family": "F1",
+    "formula": "sum(epsilon[t-window+1:t])",
+    "window": 20,
+    "min_periods": 20,
+    "data_dependencies": [
+      "external_market_return"
+    ],
+    "residual_specification": {
+      "estimation_window": 60,
+      "min_obs": 40,
+      "include_intercept": true
+    }
+  },
+  "RESMOM40": {
+    "input_fields": [
+      "close"
+    ],
+    "return_price_field": "close",
+    "adjustment_type": "as_supplied_unverified",
+    "missing_policy": "native_nan_no_row_drop",
+    "expected_sign": "not hard-coded; raw primitive passed to LightGBM",
+    "family": "F1",
+    "formula": "sum(epsilon[t-window+1:t])",
+    "window": 40,
+    "min_periods": 40,
+    "data_dependencies": [
+      "external_market_return"
+    ],
+    "residual_specification": {
+      "estimation_window": 60,
+      "min_obs": 40,
+      "include_intercept": true
+    }
+  },
+  "RESMOM60": {
+    "input_fields": [
+      "close"
+    ],
+    "return_price_field": "close",
+    "adjustment_type": "as_supplied_unverified",
+    "missing_policy": "native_nan_no_row_drop",
+    "expected_sign": "not hard-coded; raw primitive passed to LightGBM",
+    "family": "F1",
+    "formula": "sum(epsilon[t-window+1:t])",
+    "window": 60,
+    "min_periods": 60,
+    "data_dependencies": [
+      "external_market_return"
+    ],
+    "residual_specification": {
+      "estimation_window": 60,
+      "min_obs": 40,
+      "include_intercept": true
+    }
+  },
+  "RESREV5": {
+    "input_fields": [
+      "close"
+    ],
+    "return_price_field": "close",
+    "adjustment_type": "as_supplied_unverified",
+    "missing_policy": "native_nan_no_row_drop",
+    "expected_sign": "not hard-coded; raw primitive passed to LightGBM",
+    "family": "F1",
+    "formula": "-sum(epsilon[t-window+1:t])",
+    "window": 5,
+    "min_periods": 5,
+    "data_dependencies": [
+      "external_market_return"
+    ],
+    "residual_specification": {
+      "estimation_window": 60,
+      "min_obs": 40,
+      "include_intercept": true
+    }
+  },
+  "RESREV10": {
+    "input_fields": [
+      "close"
+    ],
+    "return_price_field": "close",
+    "adjustment_type": "as_supplied_unverified",
+    "missing_policy": "native_nan_no_row_drop",
+    "expected_sign": "not hard-coded; raw primitive passed to LightGBM",
+    "family": "F1",
+    "formula": "-sum(epsilon[t-window+1:t])",
+    "window": 10,
+    "min_periods": 10,
+    "data_dependencies": [
+      "external_market_return"
+    ],
+    "residual_specification": {
+      "estimation_window": 60,
+      "min_obs": 40,
+      "include_intercept": true
+    }
+  },
+  "FIP_ID20": {
+    "input_fields": [
+      "close"
+    ],
+    "return_price_field": "close",
+    "adjustment_type": "as_supplied_unverified",
+    "missing_policy": "native_nan_no_row_drop",
+    "expected_sign": "not hard-coded; raw primitive passed to LightGBM",
+    "family": "F2",
+    "formula": "sign(PRET_N) * (P_neg - P_pos)",
+    "window": 20,
+    "min_periods": 20,
+    "data_dependencies": [
+      "close"
+    ]
+  },
+  "FIP_ID40": {
+    "input_fields": [
+      "close"
+    ],
+    "return_price_field": "close",
+    "adjustment_type": "as_supplied_unverified",
+    "missing_policy": "native_nan_no_row_drop",
+    "expected_sign": "not hard-coded; raw primitive passed to LightGBM",
+    "family": "F2",
+    "formula": "sign(PRET_N) * (P_neg - P_pos)",
+    "window": 40,
+    "min_periods": 40,
+    "data_dependencies": [
+      "close"
+    ]
+  },
+  "POS_RATIO20": {
+    "input_fields": [
+      "close"
+    ],
+    "return_price_field": "close",
+    "adjustment_type": "as_supplied_unverified",
+    "missing_policy": "native_nan_no_row_drop",
+    "expected_sign": "not hard-coded; raw primitive passed to LightGBM",
+    "family": "F2",
+    "formula": "sum(I(r>0)) / N_valid",
+    "window": 20,
+    "min_periods": 20,
+    "data_dependencies": [
+      "close"
+    ]
+  },
+  "VOL20": {
+    "input_fields": [
+      "close"
+    ],
+    "return_price_field": "close",
+    "adjustment_type": "as_supplied_unverified",
+    "missing_policy": "native_nan_no_row_drop",
+    "expected_sign": "not hard-coded; raw primitive passed to LightGBM",
+    "family": "F3",
+    "formula": "std(r[t-window+1:t])",
+    "window": 20,
+    "min_periods": 20,
+    "ddof": 1,
+    "data_dependencies": [
+      "close"
+    ]
+  },
+  "VOL60": {
+    "input_fields": [
+      "close"
+    ],
+    "return_price_field": "close",
+    "adjustment_type": "as_supplied_unverified",
+    "missing_policy": "native_nan_no_row_drop",
+    "expected_sign": "not hard-coded; raw primitive passed to LightGBM",
+    "family": "F3",
+    "formula": "std(r[t-window+1:t])",
+    "window": 60,
+    "min_periods": 60,
+    "ddof": 1,
+    "data_dependencies": [
+      "close"
+    ]
+  },
+  "IVOL20": {
+    "input_fields": [
+      "close"
+    ],
+    "return_price_field": "close",
+    "adjustment_type": "as_supplied_unverified",
+    "missing_policy": "native_nan_no_row_drop",
+    "expected_sign": "not hard-coded; raw primitive passed to LightGBM",
+    "family": "F3",
+    "formula": "std(epsilon[t-window+1:t])",
+    "window": 20,
+    "min_periods": 20,
+    "ddof": 1,
+    "data_dependencies": [
+      "close",
+      "external_market_return"
+    ],
+    "residual_specification": {
+      "estimation_window": 60,
+      "min_obs": 40,
+      "include_intercept": true
+    }
+  },
+  "IVOL60": {
+    "input_fields": [
+      "close"
+    ],
+    "return_price_field": "close",
+    "adjustment_type": "as_supplied_unverified",
+    "missing_policy": "native_nan_no_row_drop",
+    "expected_sign": "not hard-coded; raw primitive passed to LightGBM",
+    "family": "F3",
+    "formula": "std(epsilon[t-window+1:t])",
+    "window": 60,
+    "min_periods": 60,
+    "ddof": 1,
+    "data_dependencies": [
+      "close",
+      "external_market_return"
+    ],
+    "residual_specification": {
+      "estimation_window": 60,
+      "min_obs": 40,
+      "include_intercept": true
+    }
+  },
+  "MAX20": {
+    "input_fields": [
+      "close"
+    ],
+    "return_price_field": "close",
+    "adjustment_type": "as_supplied_unverified",
+    "missing_policy": "native_nan_no_row_drop",
+    "expected_sign": "not hard-coded; raw primitive passed to LightGBM",
+    "family": "F3",
+    "formula": "max(r[t-19:t])",
+    "window": 20,
+    "min_periods": 20,
+    "data_dependencies": [
+      "close"
+    ],
+    "limit_adjusted_MAX": "not implemented"
+  },
+  "AMIHUD20": {
+    "input_fields": [
+      "close",
+      "amount"
+    ],
+    "return_price_field": "close",
+    "adjustment_type": "as_supplied_unverified",
+    "missing_policy": "native_nan_no_row_drop",
+    "expected_sign": "not hard-coded; raw primitive passed to LightGBM",
+    "family": "F4",
+    "formula": "mean(abs(r[t-19:t]) / Amount[t-19:t])",
+    "window": 20,
+    "min_periods": 20,
+    "amount_unit": "yuan",
+    "amount_scale": 1.0,
+    "data_dependencies": [
+      "close",
+      "amount"
+    ]
+  },
+  "TURN20": {
+    "input_fields": [
+      "turnover"
+    ],
+    "return_price_field": "close",
+    "adjustment_type": "as_supplied_unverified",
+    "missing_policy": "native_nan_no_row_drop",
+    "expected_sign": "not hard-coded; raw primitive passed to LightGBM",
+    "family": "F4",
+    "formula": "mean(turnover[t-19:t])",
+    "window": 20,
+    "min_periods": 20,
+    "data_dependencies": [
+      "point_in_time_turnover"
+    ]
+  },
+  "TURN_PERSIST20": {
+    "input_fields": [
+      "turnover"
+    ],
+    "return_price_field": "close",
+    "adjustment_type": "as_supplied_unverified",
+    "missing_policy": "native_nan_no_row_drop",
+    "expected_sign": "not hard-coded; raw primitive passed to LightGBM",
+    "family": "F4",
+    "formula": "corr(turnover[t-19:t], turnover[t-20:t-1])",
+    "window": 20,
+    "min_valid_pairs": 5,
+    "data_dependencies": [
+      "point_in_time_turnover"
+    ]
+  }
+}

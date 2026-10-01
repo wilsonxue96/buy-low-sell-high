@@ -1,0 +1,7 @@
+{
+  "ConcentrationGuard_v1": "NO_QUALIFIED_CONCENTRATION_GUARD",
+  "DEPLOYMENT_FIT": "FAIL",
+  "all_hard_gates_pass": false,
+  "promotion_recommendation": "Close execution-engineering route and separately preregister slower-horizon alpha/label research",
+  "no_production_alias_change": true
+}

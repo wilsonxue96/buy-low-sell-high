@@ -1,0 +1,55 @@
+{
+  "factor_library": "Alpha158 + AMIHUD20 + IVOL20",
+  "model_family": "LightGBM Regression",
+  "model_capacity": {
+    "max_depth": 6,
+    "num_leaves": 31
+  },
+  "training_window": "EXPANDING",
+  "lightgbm": {
+    "objective": "regression",
+    "learning_rate": 0.03,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 100,
+    "colsample_bytree": 0.8,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "reg_alpha": 0.1,
+    "reg_lambda": 1.0,
+    "n_jobs": -1,
+    "verbosity": -1,
+    "n_estimators": 800,
+    "seeds": [
+      17,
+      42,
+      2026
+    ]
+  },
+  "validation_years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "horizons": [
+    5,
+    10,
+    20
+  ],
+  "purge_policy": "horizon-specific; actual label_end_date must precede validation start",
+  "purge_minimum": "5 trading days for L5; H trading days for L10/L20",
+  "preprocessing": "daily median fill -> MAD winsorization at 5 MAD -> daily z-score",
+  "neutralization": "inherited frozen behavior; disabled",
+  "price_lt_100_filter_status": "BLOCKED",
+  "bootstrap": {
+    "unit": "trading date",
+    "block_size": 20,
+    "n_resamples": 2000,
+    "seed": 20260815
+  },
+  "no_strategy_backtest": true,
+  "no_production_auto_promotion": true,
+  "frozen_model_run": "experiment_store/lgbm_capacity_qualification_v2_20260820_234840"
+}

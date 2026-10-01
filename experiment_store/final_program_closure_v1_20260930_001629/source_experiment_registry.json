@@ -1,0 +1,30 @@
+{
+  "T0": {
+    "candidate": "T0_R3_BIWEEKLY_OVERLAPPING_TOP5",
+    "source_run": "experiment_store/low_frequency_deployment_v2_20260822_224300",
+    "strategy_id": "R3_BIWEEKLY_OVERLAPPING_TOP5",
+    "strategy_config": "resolved_config.json",
+    "architecture_definition": "strategy_definitions.json"
+  },
+  "T1": {
+    "candidate": "T1_N2_REPLACEMENT_BUDGET_TARGET_WEIGHT",
+    "source_run": "experiment_store/no_trade_zone_budget_v3_20260823_000510",
+    "strategy_id": "N2_REPLACEMENT_BUDGET",
+    "strategy_config": "resolved_config.json",
+    "architecture_definition": "strategy_definitions.json"
+  },
+  "T2": {
+    "candidate": "T2_E1_REPLACEMENT_ONLY",
+    "source_run": "experiment_store/replacement_only_execution_v1_20260823_105621",
+    "strategy_id": "E1_REPLACEMENT_ONLY",
+    "strategy_config": "resolved_config.json",
+    "architecture_definition": "execution_definitions.json"
+  },
+  "T3": {
+    "candidate": "T3_C1_BREACH_ONLY_CONCENTRATION_GUARD",
+    "source_run": "experiment_store/breach_only_concentration_guard_v1_20260903_001814",
+    "strategy_id": "C1_BREACH_ONLY_GUARD",
+    "strategy_config": "resolved_config.json",
+    "architecture_definition": "execution_definitions.json"
+  }
+}

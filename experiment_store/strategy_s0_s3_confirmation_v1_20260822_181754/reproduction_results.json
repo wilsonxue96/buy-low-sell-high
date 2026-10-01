@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "source_run": "experiment_store/frozen_prediction_strategy_v1_20260822_135514",
+  "strategies": {
+    "S0_WEEKLY_TOP5": {
+      "metric_deltas": {
+        "annualized_return_net": 5.551115123125783e-17,
+        "net_sharpe": 0.0,
+        "maximum_drawdown_net": 0.0,
+        "annual_turnover": 0.0,
+        "cost_drag": 0.0
+      },
+      "metrics_pass": true,
+      "same_daily_nav_and_returns": true,
+      "trade_ledger_totals": {
+        "row_count": [
+          2259,
+          2259
+        ],
+        "buy_count": [
+          1183,
+          1183
+        ],
+        "sell_count": [
+          1076,
+          1076
+        ],
+        "cost": [
+          10173088.534239175,
+          10173088.534239175
+        ],
+        "executed_weight": [
+          412.9876669038093,
+          412.98766690380944
+        ]
+      },
+      "trade_ledger_totals_pass": true,
+      "same_prediction_hash": true
+    },
+    "S3_OVERLAPPING_TOP5": {
+      "metric_deltas": {
+        "annualized_return_net": 0.0,
+        "net_sharpe": 0.0,
+        "maximum_drawdown_net": -5.551115123125783e-17,
+        "annual_turnover": 0.0,
+        "cost_drag": 0.0
+      },
+      "metrics_pass": true,
+      "same_daily_nav_and_returns": true,
+      "trade_ledger_totals": {
+        "row_count": [
+          3149,
+          3149
+        ],
+        "buy_count": [
+          1626,
+          1626
+        ],
+        "sell_count": [
+          1523,
+          1523
+        ],
+        "cost": [
+          6448197.2130514,
+          6448197.2130514
+        ],
+        "executed_weight": [
+          227.2198232182184,
+          227.21982321821855
+        ]
+      },
+      "trade_ledger_totals_pass": true,
+      "same_prediction_hash": true
+    }
+  }
+}

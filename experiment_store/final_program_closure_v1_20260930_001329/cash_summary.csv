@@ -1,0 +1,5 @@
+Candidate,average_cash_ratio,median_cash_ratio,p90_cash_ratio,maximum_cash_ratio,risk_trim_gross_proceeds,risk_trim_cost,risk_trim_net_proceeds,risk_trim_proceeds_remaining_cash,remaining_cash_audit
+T0_R3_BIWEEKLY_OVERLAPPING_TOP5,0.016690359535668307,0.0003258357974248421,0.03640424724951979,1.0,0.0,0.0,0.0,,Not applicable: no concentration trims.
+T1_N2_REPLACEMENT_BUDGET_TARGET_WEIGHT,0.010834533798898257,0.0002938883155832213,0.020804053976512416,1.0,0.0,0.0,0.0,,Not applicable: no concentration trims.
+T2_E1_REPLACEMENT_ONLY,0.006851787525402322,0.00011690090574642697,0.003989586402531812,1.0,0.0,0.0,0.0,,Not applicable: no concentration trims.
+T3_C1_BREACH_ONLY_CONCENTRATION_GUARD,0.22871335264378403,0.25518499787861015,0.3169955164279089,1.0,19298016.89043045,44414.760847949976,19253602.129582502,19253602.129582502,Simulator funds replacement buys only from that replacement's outgoing sale; trim proceeds remain cash.

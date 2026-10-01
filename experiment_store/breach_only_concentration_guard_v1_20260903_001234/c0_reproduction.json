@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "source_run": "experiment_store/replacement_only_execution_v1_20260823_105621",
+  "metric_deltas": {
+    "annualized_return_net": 0.0,
+    "net_sharpe": 0.0,
+    "maximum_drawdown_net": 0.0,
+    "annual_turnover": 0.0,
+    "cost_drag": 8.326672684688674e-17
+  },
+  "same_daily_nav": true,
+  "same_orders": true,
+  "same_replacement_hash": true,
+  "same_concentration_metrics": true,
+  "source_trade_count": 246,
+  "observed_trade_count": 246
+}

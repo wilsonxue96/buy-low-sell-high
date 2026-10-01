@@ -1,0 +1,87 @@
+{
+  "search_scope": [
+    "trading_system/**/*.py",
+    "scripts/**/*.py",
+    "experiment_store/**/*.json",
+    "experiment_store/**/*.md",
+    "experiment_store/reports/**/*.csv",
+    "git history for MOM40_SKIP5, ER40, HIGH120"
+  ],
+  "candidates": [
+    {
+      "factor_name": "MOM40_SKIP5",
+      "factor_status": "UNAVAILABLE",
+      "source_file": null,
+      "source_symbol_function": null,
+      "source_code_hash": null,
+      "prior_experiment_run_reference": null,
+      "lookback": null,
+      "input_fields": null,
+      "sign_convention": null,
+      "closest_noncanonical_implementations": [
+        {
+          "name": "MOM20",
+          "source_file": "trading_system/factors/alpha_pulse.py",
+          "source_symbol_function": "AlphaPulseGenerator._momentum_factors",
+          "source_code_hash": "d2558ac90b89972df461e6456c4449bb472c9be76a588cc6ff15c3513131d152",
+          "reason_rejected": "20-day momentum without a 5-day skip is a different factor."
+        },
+        {
+          "name": "RES_MOM_SKIP5_60",
+          "source_file": "trading_system/factors/quant_edge.py",
+          "source_symbol_function": "QuantEdgeGenerator._residual_momentum_factors",
+          "source_code_hash": "bdb0156f943aff24fffa120d94f8a61e08bc29786f3546879225587a861c6cb1",
+          "reason_rejected": "60-day market-residual momentum is not 40-day raw-price momentum."
+        }
+      ],
+      "error": "No exact MOM40_SKIP5 implementation or alias manifest was found."
+    },
+    {
+      "factor_name": "ER40",
+      "factor_status": "UNAVAILABLE",
+      "source_file": null,
+      "source_symbol_function": null,
+      "source_code_hash": null,
+      "prior_experiment_run_reference": null,
+      "lookback": null,
+      "input_fields": null,
+      "sign_convention": null,
+      "closest_noncanonical_implementations": [
+        {
+          "name": "PRICE_EFF_20",
+          "source_file": "trading_system/factors/alpha_pulse.py",
+          "source_symbol_function": "AlphaPulseGenerator._high_low_factors",
+          "source_code_hash": "d2558ac90b89972df461e6456c4449bb472c9be76a588cc6ff15c3513131d152",
+          "reason_rejected": "20-day range-utilization dispersion is not an identified ER40 formula."
+        }
+      ],
+      "error": "No exact ER40 implementation or alias manifest was found."
+    },
+    {
+      "factor_name": "HIGH120",
+      "factor_status": "UNAVAILABLE",
+      "source_file": null,
+      "source_symbol_function": null,
+      "source_code_hash": null,
+      "prior_experiment_run_reference": null,
+      "lookback": null,
+      "input_fields": null,
+      "sign_convention": null,
+      "closest_noncanonical_implementations": [
+        {
+          "name": "DIST_HIGH120",
+          "source_file": "scripts/phase2_5_extended_factors.py",
+          "source_symbol_function": "ExtendedFactorGenerator.compute_anchor_path_factors",
+          "source_code_hash": "fe73709e15f55a12d1e4e90759daf449f9a15a73c521c78c7886d563ea00e8b2",
+          "prior_experiment_run_reference": "experiment_store/reports/phase2_5_extended_20260409_003539.csv",
+          "lookback": 120,
+          "input_fields": [
+            "close"
+          ],
+          "reason_rejected": "The artifact is named DIST_HIGH120 and has no canonical alias record mapping it to HIGH120. The current AlphaPulse implementation uses a different field/window set, so choosing either mapping would be ambiguous."
+        }
+      ],
+      "error": "HIGH120 has no uniquely resolved canonical implementation."
+    }
+  ]
+}

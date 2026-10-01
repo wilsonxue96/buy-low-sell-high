@@ -1,0 +1,4 @@
+candidate,mean_delta_rankic,ci_lower,ci_upper,fraction_delta_mean_gt_zero,n_resamples,block_size,seed,status
+MOM40_SKIP5,,,,,2000,20,20260815,UNAVAILABLE
+ER40,,,,,2000,20,20260815,UNAVAILABLE
+HIGH120,,,,,2000,20,20260815,UNAVAILABLE

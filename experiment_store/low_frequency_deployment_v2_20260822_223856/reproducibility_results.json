@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "checks": {
+    "R0_WEEKLY_S3": {
+      "same_orders": true,
+      "same_holdings": true,
+      "same_daily_returns": true,
+      "same_final_nav": true
+    },
+    "R1_BIWEEKLY_TOP5": {
+      "same_orders": true,
+      "same_holdings": true,
+      "same_daily_returns": true,
+      "same_final_nav": true
+    },
+    "R2_FOUR_WEEK_TOP5": {
+      "same_orders": true,
+      "same_holdings": true,
+      "same_daily_returns": true,
+      "same_final_nav": true
+    },
+    "R3_BIWEEKLY_OVERLAPPING_TOP5": {
+      "same_orders": true,
+      "same_holdings": true,
+      "same_daily_returns": true,
+      "same_final_nav": true
+    }
+  },
+  "prediction_hash": "f7836e43274d7790f477cf39bd55d38802ad22e33e16a1a3c9cfd976c13daa54"
+}

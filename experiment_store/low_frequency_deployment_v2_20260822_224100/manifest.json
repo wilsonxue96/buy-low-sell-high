@@ -1,0 +1,60 @@
+{
+  "commit": "e99e8b0bdbc38a53f677c38943240eda12bf0d2f",
+  "dirty": true,
+  "schema_version": "low_frequency_deployment_v2",
+  "run_id": "low_frequency_deployment_v2_20260822_224100",
+  "task_status": "COMPLETE",
+  "prediction_hash": "f7836e43274d7790f477cf39bd55d38802ad22e33e16a1a3c9cfd976c13daa54",
+  "allowed_structures": [
+    "R0_WEEKLY_S3",
+    "R1_BIWEEKLY_TOP5",
+    "R2_FOUR_WEEK_TOP5",
+    "R3_BIWEEKLY_OVERLAPPING_TOP5"
+  ],
+  "r0_reproduction_status": "PASS",
+  "reproducibility_status": "PASS",
+  "accounting_status": {
+    "R0_WEEKLY_S3": "PASS",
+    "R1_BIWEEKLY_TOP5": "PASS",
+    "R2_FOUR_WEEK_TOP5": "PASS",
+    "R3_BIWEEKLY_OVERLAPPING_TOP5": "PASS"
+  },
+  "r3_expiry_status": {
+    "avoidable_round_trip_count": 0,
+    "avoidable_round_trip_notional": 0.0,
+    "same_day_buy_sell_pairs": 0,
+    "status": "PASS"
+  },
+  "PRICE_LT_100_FILTER_STATUS": "BLOCKED",
+  "DeploymentStructure_v2": "NO_QUALIFIED_LOW_FREQUENCY_STRUCTURE",
+  "LOW_FREQUENCY_TARGET_INCOMPATIBLE_WITH_CURRENT_SIGNAL_HORIZON": true,
+  "reason": "No deployment-friendly cadence preserved the required economic retention.",
+  "promotion_recommendation": "Do not change production aliases; no cadence is promoted automatically.",
+  "candidate_decisions": [
+    {
+      "strategy_id": "R1_BIWEEKLY_TOP5",
+      "deployment_fit": "FAIL",
+      "return_retention": 1.0640384657168844,
+      "sharpe_retention": 0.9875873114990654,
+      "drawdown_ratio": 1.3179960524886636,
+      "min_alpha_retention_gate": false
+    },
+    {
+      "strategy_id": "R2_FOUR_WEEK_TOP5",
+      "deployment_fit": "FAIL",
+      "return_retention": 0.5774404633283975,
+      "sharpe_retention": 0.49550713148581843,
+      "drawdown_ratio": 1.3529037756130557,
+      "min_alpha_retention_gate": false
+    },
+    {
+      "strategy_id": "R3_BIWEEKLY_OVERLAPPING_TOP5",
+      "deployment_fit": "FAIL",
+      "return_retention": 1.4287525522108397,
+      "sharpe_retention": 1.5161524624245868,
+      "drawdown_ratio": 1.0366199613805078,
+      "min_alpha_retention_gate": true
+    }
+  ],
+  "no_production_alias_change": true
+}

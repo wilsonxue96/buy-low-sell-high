@@ -1,0 +1,25 @@
+# Python and test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Training/runtime output
+catboost_info/
+mlruns/
+log/*.log
+
+# Mutable aliases; immutable run directories remain versionable by policy
+experiment_store/latest/
+factor_store/latest/
+model_store/latest/
+factor_store/run_*/
+model_store/run_*/
+
+# Local model and signal outputs
+model.pkl
+signals_output.csv
+artifact_store/
+legacy_catalog.json
+*.pkl

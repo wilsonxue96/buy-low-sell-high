@@ -2,6 +2,8 @@
 
 > 当前版本: v4.2 | 模块: `trading_system.config_loader`
 
+> 本页的 `weekly_top5` JSON 是 ConfigLoader 的通用/历史接口示例，不是当前最终策略配置。项目负责人已选择 T3 `C1_BREACH_ONLY_GUARD`；该实验架构的 S8 时序门槛仍 FAIL，生产默认和 alias 均未更改。见[最终策略选择记录](../strategy/final-stage-selection.md)。
+
 ---
 
 ## 概览

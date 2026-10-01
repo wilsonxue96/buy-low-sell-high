@@ -420,6 +420,9 @@ def _cmd_full(args):
 
 
 def main():
+    from trading_system.legacy import print_legacy_notice
+
+    print_legacy_notice()
     parser = argparse.ArgumentParser(
         description="Pipeline: factor mining + training",
         formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -444,7 +447,9 @@ Examples:
                                help="Days ahead to predict (default: 1)")
     train_shared.add_argument("--eval", default="rank_ic_ir",
                                choices=["ic", "ic_ir", "rank_ic", "rank_ic_ir", "mse"])
-    train_shared.add_argument("--output", default="./model.pkl", help="Model output path")
+    train_shared.add_argument(
+        "--output", default="./artifact_store/legacy/model.pkl", help="Model output path"
+    )
     
     # NEW: Factor source options
     train_shared.add_argument("--factor-source", default=None,

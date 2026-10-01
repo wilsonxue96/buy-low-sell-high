@@ -1,0 +1,27 @@
+{
+  "data_snapshot_id": "snapshot_390b3de97f442212",
+  "spec": {
+    "source": "qlib_csv_data",
+    "start": "2016-01-01",
+    "end": "2025-12-31",
+    "fields": [
+      "open",
+      "close",
+      "high",
+      "low",
+      "volume",
+      "amount",
+      "turnover",
+      "outstanding_share"
+    ],
+    "universe_id": "csi300_static_equity_union",
+    "adjustment": "as_supplied_unverified",
+    "calendar": "cn_stock"
+  },
+  "n_rows": 644196,
+  "n_days": 2430,
+  "n_instruments": 304,
+  "data_hash": "5f28384416e073310dd6ea345fa62ced34c292375566d21769d0ed14d8706305",
+  "universe_hash": "3d6a40b35a586f0b88a6672da7747662257cfecb6650496b125dfc05ca4d70c9",
+  "point_in_time_membership": false
+}

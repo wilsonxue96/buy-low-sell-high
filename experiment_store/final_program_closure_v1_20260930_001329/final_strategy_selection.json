@@ -1,0 +1,21 @@
+{
+  "STRATEGY_PROGRAM_STATUS": "RESEARCH_CLOSED_NO_DEPLOYABLE_STRATEGY",
+  "StageTradingStrategy_v1": "NO_DEPLOYABLE_STRATEGY",
+  "candidate_hard_and_economic_gate_pass": {
+    "T0": false,
+    "T1": false,
+    "T2": false,
+    "T3": false
+  },
+  "strict_2_4_order_target_by_candidate": {
+    "T0_R3_BIWEEKLY_OVERLAPPING_TOP5": "FAIL",
+    "T1_N2_REPLACEMENT_BUDGET_TARGET_WEIGHT": "FAIL",
+    "T2_E1_REPLACEMENT_ONLY": "PASS",
+    "T3_C1_BREACH_ONLY_CONCENTRATION_GUARD": "FAIL"
+  },
+  "STAGE1_RISK_CONTROL_ACTIVITY_EXCEPTION": false,
+  "PRICE_LT_100_FILTER_STATUS": "BLOCKED",
+  "LIVE_NOMINAL_PRICE_FILTER_STATUS": "BLOCKED",
+  "selection_reason": "No candidate passes every registered hard and economic gate. T3's numerics and Path B activity exception pass, but S8 fails because the frozen guard uses an official close to detect a breach and fills at that same close. Other candidates fail drawdown/activity (T0), activity (T1), or concentration (T2).",
+  "production_aliases_changed": false
+}

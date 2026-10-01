@@ -1,0 +1,34 @@
+{
+  "L5": {
+    "status": "PASS",
+    "prior_ci_lower": -0.0037326576725314,
+    "prior_ci_upper": 0.0282380661972468,
+    "recomputed_ci_lower": -0.003732657672531439,
+    "recomputed_ci_upper": 0.028238066197246878,
+    "lower_difference": -3.903127820947816e-17,
+    "upper_difference": 7.632783294297951e-17,
+    "comparison_tolerance": 1e-12,
+    "date_order_matches": true,
+    "block_construction_matches": true,
+    "rng_matches": true,
+    "percentile_convention_matches": true,
+    "source_series_matches_published_mean": true,
+    "mismatch_cause": null
+  },
+  "L20": {
+    "status": "PASS",
+    "prior_ci_lower": -0.0008173791768358,
+    "prior_ci_upper": 0.0576438807020015,
+    "recomputed_ci_lower": -0.0008173791768358841,
+    "recomputed_ci_upper": 0.05764388070200152,
+    "lower_difference": -8.402566836762659e-17,
+    "upper_difference": 2.0816681711721685e-17,
+    "comparison_tolerance": 1e-12,
+    "date_order_matches": true,
+    "block_construction_matches": true,
+    "rng_matches": true,
+    "percentile_convention_matches": true,
+    "source_series_matches_published_mean": true,
+    "mismatch_cause": null
+  }
+}

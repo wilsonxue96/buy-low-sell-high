@@ -1,0 +1,11 @@
+gate,type,rule,observed,result
+H1,HARD,C0 reproduction PASS,PASS,True
+H2,HARD,replacement-decision hashes identical,09e743e5ab91353e58f3581c9ffe8a3f844c4da7b2e166b203b43ad8466c2193 == 09e743e5ab91353e58f3581c9ffe8a3f844c4da7b2e166b203b43ad8466c2193,True
+H3,HARD,no routine weight/sleeve/cash rebalance in C1,0,True
+H4,HARD,accounting/cohort reconciliation PASS,True / PASS,True
+H5,HARD,max single-name weight gate PASS,0.2499928701652834,True
+H6,HARD,average top3 weight gate PASS,0.45909913972363414,True
+H7,HARD,deployment fit PASS or qualifying NEAR,FAIL,False
+H8,HARD,Sharpe retention >= 0.80,1.0380958041093402,True
+H9,HARD,Return retention >= 0.75,0.8006797916902084,True
+H10,HARD,drawdown gate passes,0.8305256803669484,True

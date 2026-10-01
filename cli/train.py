@@ -149,6 +149,9 @@ def cmd_compare(args):
 
 
 def main():
+    from trading_system.legacy import print_legacy_notice
+
+    print_legacy_notice()
     parser = argparse.ArgumentParser(
         description="Unified model training",
         formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -180,7 +183,7 @@ Examples:
     p_cs.add_argument("--eval", default="rank_ic_ir",
                       choices=["ic", "ic_ir", "rank_ic", "rank_ic_ir", "mse"],
                       help="Metric for model selection (default: rank_ic_ir)")
-    p_cs.add_argument("--output", default="./model.pkl")
+    p_cs.add_argument("--output", default="./artifact_store/legacy/model.pkl")
     p_cs.set_defaults(func=cmd_cross_sectional)
 
     p_cmp = sub.add_parser("compare",
@@ -192,7 +195,7 @@ Examples:
     p_cmp.add_argument("--eval", default="rank_ic_ir",
                        choices=["ic", "ic_ir", "rank_ic", "rank_ic_ir", "mse"],
                        help="Metric for model selection (default: rank_ic_ir)")
-    p_cmp.add_argument("--output", default="./model.pkl")
+    p_cmp.add_argument("--output", default="./artifact_store/legacy/model.pkl")
     p_cmp.set_defaults(func=cmd_compare)
 
     args = parser.parse_args()

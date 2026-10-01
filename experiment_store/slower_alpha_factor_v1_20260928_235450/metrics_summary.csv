@@ -1,0 +1,5 @@
+model_variant,candidate,status,rank_ic,rank_ic_ir,pearson_ic,daily_rank_ic_std,positive_years,worst_year_rank_ic,best_year_rank_ic,year_std,positive_seeds,seed_std,prediction_coverage,score_std,unique_score_count,adjacent_date_rank_autocorrelation,5_day_lag_rank_correlation,10_day_lag_rank_correlation,top5_turnover,top10_turnover,mse_secondary
+B0,BASE,REPRODUCED,0.028621734914092454,0.1877120487800588,0.0610785069485592,0.1524768127571202,5.0,0.0025245622686875,0.071246113837869,0.027263665300881743,3.0,0.0015766540390560863,1.0,0.0125404510644984,265.45805369127515,0.9125578123878438,0.7367042296594294,0.6122977613667479,0.3289672544080604,0.2753148614609572,0.01467775318062893
+B1,MOM40_SKIP5,UNAVAILABLE,,,,,,,,,,,,,,,,,,,
+B2,ER40,UNAVAILABLE,,,,,,,,,,,,,,,,,,,
+B3,HIGH120,UNAVAILABLE,,,,,,,,,,,,,,,,,,,

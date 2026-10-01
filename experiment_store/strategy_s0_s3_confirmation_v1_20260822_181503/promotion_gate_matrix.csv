@@ -1,0 +1,10 @@
+gate_id,type,rule,observed,result,notes
+G1,HARD,C1 Net Sharpe > C0 Net Sharpe,0.849368 > 0.382553,True,delta=0.466816; relative=122.03%
+G2,HARD,C1 >= C0 in at least 3/5 years,4/5 years; min delta=-0.239566; max delta=0.436746,True,mean=0.119255; median=0.065463
+G3,HARD,abs(C1 max DD) <= abs(C0 max DD) + 0.02,0.400227 <= 0.575086,True,magnitude improvement=0.154859
+G4,ADVISORY,turnover_ratio C1/C0 < 0.80,0.550185,True,C0=82.5975; C1=45.4440
+G5,ADVISORY,cost_drag_ratio C1/C0 < 1.0,0.633849,True,C0=1.017309; C1=0.644820
+G6,ADVISORY,max positive-year contribution <= 50%,52.252235%; dominant_year=2025,False,<=50 PASS; 50-70 CAUTION; >70 FAIL/HIGH_CONCENTRATION
+G7,HARD,reproduction and NAV/accounting reconciliation pass,"reproduction=PASS; accounting=PASS,PASS; expiry=PASS",True,"trade, holdings, daily returns and NAV are reconciled"
+G8,ADVISORY,bootstrap CI lower > 0,"CI=[-0.00016675, 0.00089706], P(mean>0)=0.9225",False,paired 20-day block bootstrap; not converted to HARD
+G9,ADVISORY,actual trading activity fits approximately 2-4 trades/month,orders/month C0=37.65; C1=52.48,False,rebalance events are not counted as trades

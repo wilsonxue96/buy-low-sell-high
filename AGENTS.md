@@ -204,3 +204,11 @@ from trading_system.factors.new_factor_groups import NewFactorGenerator
 - Training: 2021-01-01 to 2023-12-31
 - Validation: 2024-01-01 to 2024-12-31
 - Best combination: Alpha158 + AlphaPulse + QuantEdge (RankIC ~0.032)
+
+### Final Stage Strategy Decision (2026-10-01)
+- The project owner selected `T3_C1_BREACH_ONLY_CONCENTRATION_GUARD` as the final strategy architecture.
+- Its frozen stack is Alpha158 + AMIHUD20 + IVOL20 with LightGBM Regression; see `docs/strategy/final-stage-selection.md` for the source run and exact metrics.
+- Keep the Round 3 S8 result as FAIL: the guard observes a breach at the official close and fills at that same close. T3 is selected, but live deployment readiness remains BLOCKED by this execution-timing defect.
+- `STAGE1_RISK_CONTROL_ACTIVITY_EXCEPTION = TRUE`; the strict 2–4 actual-orders/month target remains FAIL.
+- Do not infer production promotion from this selection. Production aliases remain unchanged; the research program is closed with no Round 4.
+- The older factor-performance table above is historical and does not define the current strategy stack.

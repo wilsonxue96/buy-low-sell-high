@@ -1,0 +1,12 @@
+{
+  "RESEARCH_ROUNDS_USED": 2,
+  "RESEARCH_ROUNDS_REMAINING": 1,
+  "ROUND3_IS_FINAL": true,
+  "NO_ROUND4_ALLOWED": true,
+  "ROUND3_TERMINAL_STATUS": "PENDING",
+  "allowed_round3_terminal_statuses": [
+    "FROZEN_FOR_DEPLOYMENT",
+    "RESEARCH_CLOSED_NO_DEPLOYABLE_STRATEGY"
+  ],
+  "factor_and_horizon_research_closed": true
+}

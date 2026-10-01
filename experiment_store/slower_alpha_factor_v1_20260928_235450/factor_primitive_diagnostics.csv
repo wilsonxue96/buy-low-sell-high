@@ -1,0 +1,4 @@
+candidate,factor_status,raw_coverage,post_preprocess_coverage,daily_cross_sectional_std,fraction_nonzero_dispersion_dates,rank_autocorrelation,reason
+MOM40_SKIP5,UNAVAILABLE,,,,,,No uniquely resolved candidate implementation; not computed.
+ER40,UNAVAILABLE,,,,,,No uniquely resolved candidate implementation; not computed.
+HIGH120,UNAVAILABLE,,,,,,No uniquely resolved candidate implementation; not computed.

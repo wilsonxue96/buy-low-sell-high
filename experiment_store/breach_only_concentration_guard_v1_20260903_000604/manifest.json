@@ -1,0 +1,26 @@
+{
+  "commit": "e99e8b0bdbc38a53f677c38943240eda12bf0d2f",
+  "dirty": true,
+  "schema_version": "breach_only_concentration_guard_v1",
+  "run_id": "breach_only_concentration_guard_v1_20260903_000604",
+  "task_status": "COMPLETE",
+  "prediction_hash": "f7836e43274d7790f477cf39bd55d38802ad22e33e16a1a3c9cfd976c13daa54",
+  "allowed_structures": [
+    "C0_REPLACEMENT_ONLY_REFERENCE",
+    "C1_BREACH_ONLY_GUARD"
+  ],
+  "c0_reproduction_status": "PASS",
+  "replacement_decision_identity": true,
+  "reproducibility_status": "FAIL",
+  "accounting_status": {
+    "C0_REPLACEMENT_ONLY_REFERENCE": "PASS",
+    "C1_BREACH_ONLY_GUARD": "PASS"
+  },
+  "cohort_integrity_status": "FAIL",
+  "PRICE_LT_100_FILTER_STATUS": "BLOCKED",
+  "ConcentrationGuard_v1": "NO_QUALIFIED_CONCENTRATION_GUARD",
+  "DEPLOYMENT_FIT": "FAIL",
+  "all_hard_gates_pass": false,
+  "promotion_recommendation": "Close execution-engineering route and separately preregister slower-horizon alpha/label research",
+  "no_production_alias_change": true
+}

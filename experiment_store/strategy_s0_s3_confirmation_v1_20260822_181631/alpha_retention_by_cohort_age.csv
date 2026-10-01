@@ -1,0 +1,3 @@
+strategy_id,cohort_age,cohort_future_label_mean,universe_future_label_mean,new_cohort_future_label_mean,aged_alpha_retention,denominator_positive
+S3_OVERLAPPING_TOP5,0,0.013230567006394266,0.0025857170765918105,0.013230567006394266,1.0,True
+S3_OVERLAPPING_TOP5,1,0.008590447622186997,0.0024838258922724936,0.013230567006394266,0.5682300955300847,True

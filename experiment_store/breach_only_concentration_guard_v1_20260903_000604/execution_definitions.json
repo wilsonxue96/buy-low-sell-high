@@ -1,0 +1,23 @@
+{
+  "C0": "Exact E1 replacement-only reference",
+  "C1": "C0 plus breach-only concentration guard",
+  "allowed_structures": [
+    "C0_REPLACEMENT_ONLY_REFERENCE",
+    "C1_BREACH_ONLY_GUARD"
+  ],
+  "max_single_name_weight": 0.25,
+  "max_top3_weight": 0.5,
+  "risk_trim_proceeds": "cash",
+  "risk_timing": "post-scheduled-execution close valuation; same-day close trim",
+  "replacement_budget": 2,
+  "taxonomy": [
+    "INITIALIZATION_BUY",
+    "DISCRETIONARY_REPLACEMENT_SELL",
+    "DISCRETIONARY_REPLACEMENT_BUY",
+    "RISK_TRIM_SINGLE_NAME",
+    "RISK_TRIM_TOP3",
+    "FORCED_EXIT",
+    "FORCED_REFILL",
+    "OTHER"
+  ]
+}

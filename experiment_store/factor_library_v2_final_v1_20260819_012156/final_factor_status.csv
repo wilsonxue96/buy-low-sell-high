@@ -1,0 +1,17 @@
+factor_name,status,reason
+AMIHUD20,KEEP,permanent liquidity anchor
+TURN20,RESEARCH_ARCHIVE,useful but unstable across years
+TURN_PERSIST20,DROP,no convincing independent alpha
+FIP_ID20,DROP,path-quality family deprioritized
+FIP_ID40,DROP,path-quality family deprioritized
+POS_RATIO20,DROP,path-quality family deprioritized
+RESMOM20,RESEARCH_ARCHIVE,tested but did not qualify as a family candidate
+RESMOM40,RESEARCH_ARCHIVE,tested but did not qualify as a family candidate
+RESMOM60,RESEARCH_ARCHIVE,tested but did not qualify as a family candidate
+RESREV5,RESEARCH_ARCHIVE,tested but did not qualify as a family candidate
+RESREV10,RESEARCH_ARCHIVE,tested but did not qualify as a family candidate
+VOL20,RESEARCH_ARCHIVE,tested but did not qualify as a family candidate
+VOL60,RESEARCH_ARCHIVE,tested but did not qualify as a family candidate
+IVOL20,KEEP,qualified low-risk candidate
+IVOL60,RESEARCH_ARCHIVE,tested but did not qualify as a family candidate
+MAX20,RESEARCH_ARCHIVE,tested but did not qualify as a family candidate

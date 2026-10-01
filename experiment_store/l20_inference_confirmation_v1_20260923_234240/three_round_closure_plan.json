@@ -1,0 +1,23 @@
+{
+  "research_rounds_used": 1,
+  "research_rounds_remaining": 2,
+  "maximum_rounds": 3,
+  "round2_route": "SLOWER_ALPHA_FACTOR_STUDY",
+  "closed_search_axes": [
+    "L10",
+    "L20",
+    "intermediate_horizons"
+  ],
+  "horizon_search_may_reopen": false,
+  "round3_if_l20_qualified": "final production-readiness / tradability / risk validation",
+  "round3_if_l20_not_qualified": "final integrated label/model/strategy qualification",
+  "no_fourth_round": true,
+  "if_l20_qualified": [
+    "Round 2: one matched low-frequency strategy qualification using frozen L20 predictions",
+    "Round 3: final production-readiness / tradability / risk validation, then FREEZE or REJECT"
+  ],
+  "if_l20_not_qualified": [
+    "Round 2: one narrowly preregistered slower-alpha factor study only",
+    "Round 3: one final integrated label/model/strategy qualification, then FREEZE or CLOSE PROGRAM"
+  ]
+}

@@ -1,5 +1,7 @@
 # CLAUDE.md
 
+> **Current decision (2026-10-01):** The project owner selected T3 `C1_BREACH_ONLY_GUARD` as the final strategy architecture. Round 3 S8 remains FAIL because the frozen guard detects a breach from the official close and fills at that same close; live deployment remains blocked and production aliases are unchanged. This file's `weekly_top5` / `custom` configuration examples are legacy compatibility guidance, not the final strategy. See [final selection](docs/strategy/final-stage-selection.md).
+
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 ## 项目概述
@@ -133,4 +135,4 @@ experiment_store/
 |------|----------|--------|----------|
 | **custom** | **67.79%** | **1.67** | **-14.17%** |
 
-推荐使用 `--factor custom`（默认配置）。
+以上回测结果和 `--factor custom` 推荐是 2026-04 的历史说明，不是当前策略/因子晋级决定。当前最终策略选择及启用状态以 [docs/strategy/final-stage-selection.md](docs/strategy/final-stage-selection.md) 为准；本文旧命令示例不得用于推断生产 alias 已更改。

@@ -1,0 +1,5 @@
+model_variant,candidate,adjacent_rank_autocorrelation,lag5_rank_correlation,lag10_rank_correlation,top5_turnover,top10_turnover,status
+B0,BASE,0.9125578123878438,0.7367042296594294,0.6122977613667479,0.3289672544080604,0.2753148614609572,REPRODUCED
+B1,MOM40_SKIP5,,,,,,UNAVAILABLE
+B2,ER40,,,,,,UNAVAILABLE
+B3,HIGH120,,,,,,UNAVAILABLE

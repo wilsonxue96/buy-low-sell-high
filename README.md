@@ -11,11 +11,14 @@
 conda activate trade
 python -m cli.env
 
-# 2. 一键回测（推荐）
-python run_backtest.py
+# 2. 统一产物与运行入口
+python -m cli --help
 
-# 3. 查看结果
-cat experiment_store/latest/report.md
+# 3. 查看新 artifact 运行
+python -m cli run list --status completed
+
+# 4. 需要回放时使用固定 backtest artifact ID
+python -m cli run replay <backtest_run_id>
 ```
 
 ## 系统架构
@@ -26,26 +29,35 @@ cat experiment_store/latest/report.md
 
 | 组件 | 说明 |
 |------|------|
-| **因子** | AlphaPulse+QuantEdge (114) / Alpha158 (158) / 组合 (272) |
+| **因子** | Alpha158 / AlphaPulse / QuantEdge / 组合（以正式实验报告为准） |
 | **模型** | LGBM 回归 |
-| **策略** | weekly_top5 (周频精选5只) |
+| **最终选定策略** | T3 `C1_BREACH_ONLY_GUARD`（E1 replacement-only + breach-only 集中度减仓） |
 | **回测** | T+1、涨跌停、滑点、手续费 |
+
+### 当前策略决策（2026-10-01）
+
+项目负责人选择 T3 作为最终策略架构。该选择不代表它已通过全部实盘门槛：Round 3 的 S8 因“收盘确认超限后按同一收盘价成交”而失败，生产 alias 未变，实盘启用仍受 S8 阻塞。T3 的严格 2–4 单/月目标为 FAIL；已记录 Stage-1 风险控制活动例外。详情见[最终策略选择记录](docs/strategy/final-stage-selection.md)。
 
 ## 常用命令
 
 | 场景 | 命令 |
 |------|------|
-| 回测（默认配置） | `python run_backtest.py` |
-| 持仓 10 只 | `python run_backtest.py --top-n 10` |
-| 查看历史实验 | `python -m cli.experiment list` |
+| 统一运行/产物查询 | `python -m cli run list` |
+| alias 解析为固定 artifact ID | `python -m cli artifact resolve <alias>` |
+| 分数生成策略目标权重 | `python -m cli pipeline strategy --prediction-run-id <id>` |
+| 目标权重执行回测 | `python -m cli pipeline backtest --strategy-run-id <id> --prices prices.pkl` |
+| 校验产物 | `python -m cli artifact verify <run_id>` |
+| 回放回测 | `python -m cli run replay <run_id>` |
+| 旧链路回测（兼容验证） | `python run_backtest.py` |
+| 旧实验查询（兼容层） | `python -m cli.experiment list` |
 
-## 回测结果（2024年测试集）
+## 历史回测结果（待按正式协议复核）
 
 | 配置 | 年化收益 | Sharpe | 最大回撤 |
 |------|----------|--------|----------|
-| **custom** | **67.79%** | **1.67** | **-14.17%** |
+| custom | 历史结果待复核 | 历史结果待复核 | 历史结果待复核 |
 
-推荐 `--factor custom`（默认配置）。
+当前正式因子有效性结论是 `Alpha158-only` 作为默认研究基线；Pulse、QuantEdge 和全量自定义组合暂列 research。旧 `run_backtest.py` 和 `cli.factor/pipeline/train` 仅保留用于兼容验证，不能据此更新生产默认。
 
 ## 文档目录
 
@@ -53,6 +65,7 @@ cat experiment_store/latest/report.md
 |------|------|
 | [QUICK_START.md](QUICK_START.md) | **5分钟快速启动** |
 | [docs/index.md](docs/index.md) | 完整文档索引 |
+| [docs/strategy/final-stage-selection.md](docs/strategy/final-stage-selection.md) | **最终策略选择、门槛与启用状态** |
 | [docs/pipeline/overview.md](docs/pipeline/overview.md) | Pipeline 流程详解 |
 | [docs/cli/index.md](docs/cli/index.md) | CLI 命令参考 |
 

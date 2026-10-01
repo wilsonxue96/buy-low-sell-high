@@ -1,0 +1,31 @@
+{
+  "NoTradeStructure_v3": "NO_QUALIFIED_NO_TRADE_STRUCTURE",
+  "reason": "No fixed rank-gap/budget structure achieved deployment fit with the preregistered economic gates.",
+  "promotion_recommendation": "Close the strategy-level trade-suppression search; run a separately preregistered slower-horizon alpha/label study.",
+  "candidate_decisions": [
+    {
+      "strategy_id": "N1_RANK_GAP",
+      "deployment_fit": "FAIL",
+      "return_retention": 0.9664420476112539,
+      "sharpe_retention": 0.9638640917176214,
+      "drawdown_ratio": 0.9294251417353061,
+      "hard_economic_retention_gate": true
+    },
+    {
+      "strategy_id": "N2_REPLACEMENT_BUDGET",
+      "deployment_fit": "FAIL",
+      "return_retention": 1.0859119772671313,
+      "sharpe_retention": 1.1517958739091227,
+      "drawdown_ratio": 0.7039942686466236,
+      "hard_economic_retention_gate": true
+    },
+    {
+      "strategy_id": "N3_RANK_GAP_PLUS_BUDGET",
+      "deployment_fit": "FAIL",
+      "return_retention": 1.0859119772671313,
+      "sharpe_retention": 1.1517958739091227,
+      "drawdown_ratio": 0.7039942686466236,
+      "hard_economic_retention_gate": true
+    }
+  ]
+}

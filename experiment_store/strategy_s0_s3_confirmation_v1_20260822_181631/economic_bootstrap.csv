@@ -1,0 +1,2 @@
+candidate,baseline,block_size,n_bootstraps,seed,mean_daily_net_return_delta,ci_lower,ci_upper,bootstrap_probability_mean_gt_zero,n_days
+S3_OVERLAPPING_TOP5,S0_WEEKLY_TOP5,20,2000,20260815,0.00039306725357790253,-0.00016675241021723113,0.000897063016371344,0.9225,1212

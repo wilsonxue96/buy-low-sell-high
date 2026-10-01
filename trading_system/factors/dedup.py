@@ -42,10 +42,11 @@ class FactorDedup:
         factor_cols = [c for c in self.feature_df.columns if c in self.metrics_df["factor_name"].values]
         df = self.feature_df[factor_cols]
 
-        # Compute correlation matrix on daily factor values
-        # Reshape to (days × factors) by taking mean per date
-        daily_means = df.groupby(level=0).mean()
-        corr_matrix = daily_means.corr().abs()
+        # Correlation must be cross-sectional within each date. Aggregating
+        # daily means can hide rank redundancy and is not a valid panel
+        # deduplication statistic.
+        daily_ranked = df.groupby(level=0, sort=False).rank(pct=True, method="average")
+        corr_matrix = daily_ranked.corr().abs()
 
         records_to_drop: set[str] = set()
         cluster_records: list[dict] = []
@@ -77,8 +78,8 @@ class FactorDedup:
                 loser = fj if winner == fi else fi
                 records_to_drop.add(loser)
                 cluster_records.append({
-                    "survivor": fi,
-                    "dropped": fj,
+                    "survivor": winner,
+                    "dropped": loser,
                     "correlation": round(corr_val, 4),
                     "survivor_ric_ir": round(ri, 4),
                     "dropped_ric_ir": round(rj, 4),
@@ -134,6 +135,7 @@ class IncrementalDedup:
         corr_threshold: float = 0.85,
         incremental_threshold: float = 0.01,  # Minimum ΔRankIC_IR to keep
         max_factors: int = 100,
+        score_fn=None,
     ) -> dict:
         """
         Two-stage deduplication.
@@ -158,8 +160,8 @@ class IncrementalDedup:
         
         # Stage 2: Incremental contribution
         print("  [Dedup] Stage 2: Incremental contribution...")
-        stage2_kept = self._incremental_selection(
-            stage1_kept, incremental_threshold, max_factors
+        stage2_kept, method = self._incremental_selection(
+            stage1_kept, incremental_threshold, max_factors, score_fn=score_fn
         )
         
         # Compute final dropped
@@ -171,6 +173,7 @@ class IncrementalDedup:
             "dropped_factors": dropped,
             "stage1_kept": stage1_kept,
             "stage2_added": stage2_kept,
+            "stage2_method": method,
             "correlation_clusters": stage1_result.get("correlation_clusters", pd.DataFrame()),
         }
     
@@ -179,14 +182,15 @@ class IncrementalDedup:
         candidate_factors: list[str],
         threshold: float = 0.01,
         max_factors: int = 100,
-    ) -> list[str]:
+        score_fn=None,
+    ) -> tuple[list[str], str]:
         """
         Greedy incremental selection based on RankIC_IR contribution.
         
         Start with top factor, then greedily add factors that improve overall RankIC_IR.
         """
         if not candidate_factors:
-            return []
+            return [], "oof_model_incremental" if score_fn else "not_evaluated"
         
         # Sort candidates by RankIC_IR descending
         sorted_candidates = sorted(
@@ -195,8 +199,19 @@ class IncrementalDedup:
             reverse=True
         )
         
-        kept = []
+        kept: list[str] = []
         best_score = 0.0
+
+        if score_fn is not None:
+            best_score = float(score_fn(kept))
+            for factor in sorted_candidates:
+                if len(kept) >= max_factors:
+                    break
+                candidate_score = float(score_fn(kept + [factor]))
+                if candidate_score - best_score >= threshold:
+                    kept.append(factor)
+                    best_score = candidate_score
+            return kept, "oof_model_incremental"
         
         for factor in sorted_candidates:
             if len(kept) >= max_factors:
@@ -217,7 +232,7 @@ class IncrementalDedup:
         
         print(f"  [Dedup]   Stage 2 kept: {len(kept)} factors (incremental)")
         
-        return kept
+        return kept, "rank_ic_heuristic_not_model_incremental"
     
     def _get_ric_ir(self, factor: str) -> float:
         row = self.metrics_df[self.metrics_df["factor_name"] == factor]

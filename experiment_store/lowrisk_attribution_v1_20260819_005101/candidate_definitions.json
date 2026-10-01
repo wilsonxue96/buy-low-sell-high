@@ -1,0 +1,106 @@
+{
+  "L0_Alpha158": {
+    "features": [],
+    "matrix_features": [],
+    "baseline": "Alpha158-only"
+  },
+  "L1_VOL20": {
+    "features": [
+      "VOL20"
+    ],
+    "matrix_features": [
+      "VOL20"
+    ],
+    "baseline": "Alpha158-only"
+  },
+  "L2_VOL60": {
+    "features": [
+      "VOL60"
+    ],
+    "matrix_features": [
+      "VOL60"
+    ],
+    "baseline": "Alpha158-only"
+  },
+  "L3_IVOL20": {
+    "features": [
+      "IVOL20"
+    ],
+    "matrix_features": [
+      "IVOL20"
+    ],
+    "baseline": "Alpha158-only"
+  },
+  "L4_IVOL60": {
+    "features": [
+      "IVOL60"
+    ],
+    "matrix_features": [
+      "IVOL60"
+    ],
+    "baseline": "Alpha158-only"
+  },
+  "L5_MAX20": {
+    "features": [
+      "MAX20"
+    ],
+    "matrix_features": [
+      "MAX20__challenger_v1"
+    ],
+    "baseline": "Alpha158-only"
+  },
+  "L6_VOL_FULL": {
+    "features": [
+      "VOL20",
+      "VOL60"
+    ],
+    "matrix_features": [
+      "VOL20",
+      "VOL60"
+    ],
+    "baseline": "Alpha158-only"
+  },
+  "L7_IVOL_FULL": {
+    "features": [
+      "IVOL20",
+      "IVOL60"
+    ],
+    "matrix_features": [
+      "IVOL20",
+      "IVOL60"
+    ],
+    "baseline": "Alpha158-only"
+  },
+  "L8_VOL_IVOL_FULL": {
+    "features": [
+      "VOL20",
+      "VOL60",
+      "IVOL20",
+      "IVOL60"
+    ],
+    "matrix_features": [
+      "VOL20",
+      "VOL60",
+      "IVOL20",
+      "IVOL60"
+    ],
+    "baseline": "Alpha158-only"
+  },
+  "L9_LOWRISK_FULL": {
+    "features": [
+      "VOL20",
+      "VOL60",
+      "IVOL20",
+      "IVOL60",
+      "MAX20"
+    ],
+    "matrix_features": [
+      "VOL20",
+      "VOL60",
+      "IVOL20",
+      "IVOL60",
+      "MAX20__challenger_v1"
+    ],
+    "baseline": "Alpha158-only"
+  }
+}

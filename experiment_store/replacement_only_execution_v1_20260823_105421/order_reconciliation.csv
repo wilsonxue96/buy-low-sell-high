@@ -1,0 +1,3 @@
+strategy_id,actual_order_count,discretionary_replacement_orders,forced_orders,initialization_orders,documented_unavoidable_execution_repair_orders,expected_order_count,difference
+E0_TARGET_WEIGHT_REFERENCE,1231,229,0,10,992,1231,0
+E1_REPLACEMENT_ONLY,246,236,0,10,0,246,0

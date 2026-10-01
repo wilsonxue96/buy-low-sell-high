@@ -14,6 +14,8 @@ from trading_system.experiments.lgbm_factor_effectiveness import (
     evaluate_robustness,
     evaluate_factor_sets,
     normalize_panel,
+    register_factor_library_sets,
+    validate_oof_predictions,
 )
 from trading_system.factors.registry import build_factor_manifest, validate_factor_manifest
 from trading_system.validation import WalkForwardSplit
@@ -157,3 +159,31 @@ def test_robustness_ranking_inputs_are_grouped_and_reported() -> None:
     )
     assert set(folds["status"]) == {"included"}
     assert set(summary["objective"]) == {"lambdarank", "rank_xendcg"}
+
+
+def test_effectiveness_registers_factor_libraries_and_shared_oof_hash() -> None:
+    dates = pd.bdate_range("2020-01-01", periods=3)
+    index = pd.MultiIndex.from_product([dates, ["A", "B"]], names=["date", "symbol"])
+    sets = {
+        "alpha158": pd.DataFrame({"BASE": [1.0, 2.0, 3.0, 4.0, 5.0, 6.0]}, index=index),
+        "pulse": pd.DataFrame({"MOM5": [2.0, 1.0, 4.0, 3.0, 6.0, 5.0]}, index=index),
+    }
+    libraries = register_factor_library_sets(sets, data_snapshot_id="snapshot_test")
+    assert set(libraries) == set(sets)
+    assert libraries["alpha158"].definitions[0].name == "BASE"
+
+    rows = []
+    for factor_set in sets:
+        for symbol in ("A", "B"):
+            rows.append({
+                "factor_set": factor_set,
+                "seed": 17,
+                "fold": "2020",
+                "date": dates[0],
+                "symbol": symbol,
+                "prediction": 1.0,
+                "label": 0.5,
+            })
+    first_hash = validate_oof_predictions(pd.DataFrame(rows))
+    second_hash = validate_oof_predictions(pd.DataFrame(rows))
+    assert first_hash == second_hash

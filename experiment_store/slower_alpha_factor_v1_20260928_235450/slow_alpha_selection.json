@@ -1,0 +1,14 @@
+{
+  "SlowAlphaFactor_v1": "NO_QUALIFIED_SLOW_FACTOR",
+  "FactorLibrary_v3": "NOT_CREATED",
+  "LabelHorizon_v2": "NOT_PROMOTED",
+  "candidate_states": {
+    "MOM40_SKIP5": "UNAVAILABLE",
+    "ER40": "UNAVAILABLE",
+    "HIGH120": "UNAVAILABLE"
+  },
+  "selection_reason": "No candidate implementation passed G1. Under the preregistered provenance rule, no candidate formula was reconstructed or substituted.",
+  "factor_library_search_closed_permanently": true,
+  "horizon_search_closed_permanently": true,
+  "production_aliases_changed": false
+}

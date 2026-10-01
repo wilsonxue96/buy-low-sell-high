@@ -1,0 +1,17 @@
+Candidate,Gate,Type,Rule,Observed,Result
+L10,H1,HARD,label audit PASS and horizon-specific purge audit PASS,PASS,PASS
+L10,H2,HARD,candidate RankIC > 0,0.020807093624879397,PASS
+L10,H3,HARD,95% date-level bootstrap CI lower > 0,-0.005098541827299629,FAIL
+L10,H4,HARD,positive RankIC in >=4/5 years,4.0,PASS
+L10,H5,HARD,positive RankIC in 3/3 seeds,3.0,PASS
+L10,H6,HARD,candidate RankIC / aligned L5 RankIC >= 0.70,1.6915097794074785,PASS
+L10,H7,HARD,overall top-bottom decile spread > 0 and positive in >=4/5 years,0.014759109459931414,PASS
+L10,H8,HARD,"coverage >=0.99, score std >0, non-degenerate scores",coverage=1.000000; score_std=0.00646239; unique=265.5,PASS
+L20,H1,HARD,label audit PASS and horizon-specific purge audit PASS,PASS,PASS
+L20,H2,HARD,candidate RankIC > 0,0.028621734914092454,PASS
+L20,H3,HARD,95% date-level bootstrap CI lower > 0,-0.0008173791768358841,FAIL
+L20,H4,HARD,positive RankIC in >=4/5 years,5.0,PASS
+L20,H5,HARD,positive RankIC in 3/3 seeds,3.0,PASS
+L20,H6,HARD,candidate RankIC / aligned L5 RankIC >= 0.70,2.326799955035838,PASS
+L20,H7,HARD,overall top-bottom decile spread > 0 and positive in >=4/5 years,0.023014949474252096,PASS
+L20,H8,HARD,"coverage >=0.99, score std >0, non-degenerate scores",coverage=1.000000; score_std=0.0125405; unique=265.5,PASS

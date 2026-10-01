@@ -19,6 +19,7 @@ from typing import Callable, Iterable, Mapping, Sequence
 import numpy as np
 import pandas as pd
 
+from trading_system.contracts.artifacts import DataSnapshotSpec
 from trading_system.factors.alpha_pulse import AlphaPulseGenerator
 from trading_system.factors.ops import date_level, instrument_level
 from trading_system.factors.quant_edge import QuantEdgeGenerator
@@ -27,6 +28,8 @@ from trading_system.factors.registry import (
     infer_family,
     validate_factor_manifest,
 )
+from trading_system.factors.library import FactorLibraryArtifact, build_library_from_frame
+from trading_system.factors.registry import FactorRegistry
 from trading_system.labels import forward_close_return
 from trading_system.validation import WalkForwardSplit, make_purged_walk_forward_splits
 
@@ -42,6 +45,86 @@ FACTOR_SET_NAMES = (
     "n1_shuffled_custom",
     "n2_duplicate_alpha158",
 )
+
+
+def register_factor_library_sets(
+    factor_sets: Mapping[str, pd.DataFrame],
+    *,
+    data_snapshot_id: str,
+) -> dict[str, FactorLibraryArtifact]:
+    """Register effectiveness frames as immutable library artifacts.
+
+    The harness still accepts DataFrames for compatibility, but every
+    candidate now has a stable library ID and ordered factor definitions before
+    model evaluation starts.
+    """
+    # The snapshot is recorded by the experiment manifest; library identity
+    # remains reusable across snapshots because it describes definitions only.
+    _ = data_snapshot_id
+    artifacts: dict[str, FactorLibraryArtifact] = {}
+    for name, features in factor_sets.items():
+        # Candidate libraries may contain the same column name with a
+        # different source/version (for example Alpha158 inside a combined
+        # set).  Each immutable candidate has its own registry namespace;
+        # sharing one registry would incorrectly reject that valid comparison.
+        registry = FactorRegistry()
+        source = (
+            "alpha158"
+            if name == "alpha158"
+            else "alpha158_control"
+            if name == "n2_duplicate_alpha158"
+            else "custom_control"
+            if name == "n1_shuffled_custom"
+            else "custom"
+        )
+        version = (
+            "qlib_alpha158_v1"
+            if source == "alpha158"
+            else "control_duplicate_v1"
+            if name == "n2_duplicate_alpha158"
+            else "control_shuffle_v1"
+            if name == "n1_shuffled_custom"
+            else "corrected_panel_v1"
+        )
+        artifact = build_library_from_frame(
+            name,
+            features,
+            registry,
+            source=source,
+            formula_version=version,
+            required_fields=()
+            if source.startswith("alpha158")
+            else ("open", "close", "high", "low", "volume", "amount"),
+        )
+        artifacts[name] = artifact
+    return artifacts
+
+
+def validate_oof_predictions(predictions: pd.DataFrame) -> str:
+    """Validate and hash the shared OOF index used for candidate comparison."""
+    required = {"factor_set", "seed", "fold", "date", "symbol", "prediction", "label"}
+    missing = sorted(required - set(predictions.columns))
+    if missing:
+        raise ValueError(f"OOF predictions are missing columns: {missing}")
+    frame = predictions.copy()
+    frame["date"] = pd.to_datetime(frame["date"])
+    key = ["factor_set", "seed", "fold", "date", "symbol"]
+    if frame.duplicated(key).any():
+        raise ValueError("OOF predictions contain duplicate factor_set/seed/fold rows")
+    index_sets = {
+        name: set(map(tuple, group[["seed", "fold", "date", "symbol"]].itertuples(index=False, name=None)))
+        for name, group in frame.groupby("factor_set", sort=True)
+    }
+    if index_sets:
+        reference = next(iter(index_sets.values()))
+        mismatched = [name for name, values in index_sets.items() if values != reference]
+        if mismatched:
+            raise ValueError(f"OOF index is not shared across factor sets: {mismatched}")
+    return hashlib.sha256(
+        pd.util.hash_pandas_object(
+            frame.sort_values(key), index=False
+        ).to_numpy().tobytes()
+    ).hexdigest()
 
 DEFAULT_LGBM_PARAMS = {
     "objective": "regression",
@@ -1338,6 +1421,32 @@ def run_experiment(
     if not splits:
         raise RuntimeError("No walk-forward split satisfies the requested history")
     output_dir.mkdir(parents=True, exist_ok=False)
+    snapshot = DataSnapshotSpec(
+        source="effectiveness_panel",
+        start=start,
+        end=end,
+        fields=tuple(map(str, data.select_dtypes(include=[np.number]).columns)),
+        universe_id="static_panel",
+        adjustment="as_supplied",
+    )
+    library_artifacts = register_factor_library_sets(
+        factor_sets,
+        data_snapshot_id=snapshot.snapshot_id,
+    )
+    (output_dir / "factor_libraries.json").write_text(
+        json.dumps(
+            {
+                "data_snapshot_id": snapshot.snapshot_id,
+                "libraries": {
+                    name: artifact.to_manifest()
+                    for name, artifact in library_artifacts.items()
+                },
+            },
+            indent=2,
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
     unique_dates = pd.DatetimeIndex(common.get_level_values("date").unique()).sort_values()
     split_lookup = {split.fold: split for split in splits}
     split_audit_rows = []
@@ -1426,6 +1535,7 @@ def run_experiment(
         seeds=seeds,
         max_estimators=max_estimators,
     )
+    oof_index_hash = validate_oof_predictions(predictions)
     fold_metrics.to_csv(output_dir / "fold_metrics.csv", index=False)
     daily.to_csv(output_dir / "daily_rank_ic.csv", index=False)
     save_frame(daily, output_dir / "daily_rank_ic.parquet")
@@ -1476,6 +1586,11 @@ def run_experiment(
         "requested_end": end,
         "validation_years": list(validation_years),
         "factor_sets": requested_factor_sets,
+        "data_snapshot_id": snapshot.snapshot_id,
+        "factor_library_ids": {
+            name: artifact.library_id for name, artifact in library_artifacts.items()
+        },
+        "oof_index_hash": oof_index_hash,
         "common_samples": int(len(common)),
         "common_days": int(common.get_level_values("date").nunique()),
         "seeds": list(seeds),

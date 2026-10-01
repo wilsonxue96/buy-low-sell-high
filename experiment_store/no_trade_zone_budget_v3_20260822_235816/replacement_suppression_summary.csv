@@ -1,0 +1,5 @@
+strategy_id,baseline_opportunities,executed_discretionary_replacements,rank_gap_skipped,budget_skipped,both_skipped,forced_exits,forced_refills,execution_rate,average_executed_rank_improvement,median_executed_rank_improvement,average_skipped_rank_improvement,median_skipped_rank_improvement,mean_label_advantage_executed,mean_label_advantage_rank_gap_skipped,mean_label_advantage_budget_skipped
+N0_R3_REFERENCE,570,570,0,0,0,0,0,1.0,99.88070175438597,73.0,,,0.006578840393769109,,
+N1_RANK_GAP,571,505,66,0,0,0,0,0.8844133099824869,113.75049504950495,97.0,4.348484848484849,4.0,0.007954761464207472,0.016422137166514538,
+N2_REPLACEMENT_BUDGET,577,118,0,459,0,0,0,0.2045060658578856,150.61016949152543,145.5,83.96514161220044,54.0,0.002620610042089399,,-0.0022843528157485606
+N3_RANK_GAP_PLUS_BUDGET,577,118,0,394,65,0,0,0.2045060658578856,150.61016949152543,145.5,83.96514161220044,54.0,0.002620610042089399,,-0.0031969801423513368

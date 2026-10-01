@@ -1,0 +1,10 @@
+gate,type,rule,observed,result
+H1,HARD,E0 reproduction PASS,PASS,True
+H2,HARD,E0/E1 replacement decision hashes identical,09e743e5ab91353e58f3581c9ffe8a3f844c4da7b2e166b203b43ad8466c2193 == 09e743e5ab91353e58f3581c9ffe8a3f844c4da7b2e166b203b43ad8466c2193,True
+H3,HARD,E1 forbidden rebalance orders = 0,0,True
+H4,HARD,Accounting and cohort reconciliation PASS,True / PASS,True
+H5,HARD,E1 steady-state deployment fit PASS,PASS,True
+H6,HARD,Sharpe retention >= 0.85,1.1404988836885854,True
+H7,HARD,Return retention >= 0.80,1.2939963913588528,True
+H8,HARD,E1 max DD <= E0 max DD + 0.05,0.9642488264994757,True
+H9,HARD,max single <= 0.25 and average top3 <= 0.50,0.615762 / 0.701157,False

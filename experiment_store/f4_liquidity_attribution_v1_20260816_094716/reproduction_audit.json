@@ -1,0 +1,58 @@
+{
+  "status": "REPRODUCIBILITY_FAILURE",
+  "prior_run": "experiment_store/factor_family_challenger_v1_20260816_002517",
+  "metrics": {
+    "candidate_rank_ic": {
+      "prior": 0.0422257638970426,
+      "reproduced": 0.0422030728851899,
+      "diff": -2.2691011852697673e-05
+    },
+    "delta_rank_ic": {
+      "prior": 0.00868900819822,
+      "reproduced": 0.0086662530256007,
+      "diff": -2.27551726193001e-05
+    },
+    "ci_lower": {
+      "prior": 0.0002512550070226,
+      "reproduced": 0.0004736261131633,
+      "diff": 0.00022237110614070003
+    },
+    "ci_upper": {
+      "prior": 0.0167718507230364,
+      "reproduced": 0.0167800842248502,
+      "diff": 8.233501813802169e-06
+    },
+    "positive_years": {
+      "prior": 4,
+      "reproduced": 4,
+      "diff": 0
+    },
+    "worst_year_delta": {
+      "prior": -0.0082040986312557,
+      "reproduced": -0.0082040986312557,
+      "diff": 0.0
+    },
+    "seed_std": {
+      "prior": 0.0006268918906192,
+      "reproduced": 0.0005940936296674,
+      "diff": -3.27982609518e-05
+    }
+  },
+  "checks": {
+    "same_oof_index": true,
+    "same_fold_dates": true,
+    "same_best_iterations": true,
+    "same_feature_names_order": true,
+    "same_coverage": true,
+    "same_rankic_metrics": false
+  },
+  "differences": {
+    "candidate_rank_ic": -2.2691011852697673e-05,
+    "delta_rank_ic": -2.27551726193001e-05,
+    "ci_lower": 0.00022237110614070003,
+    "ci_upper": 8.233501813802169e-06,
+    "positive_years": 0,
+    "worst_year_delta": 0.0,
+    "seed_std": -3.27982609518e-05
+  }
+}

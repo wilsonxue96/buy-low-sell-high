@@ -1,0 +1,94 @@
+{
+  "status": "PASS",
+  "prior_run": "experiment_store/factor_family_challenger_v1_20260816_002517",
+  "metrics": {
+    "candidate_rank_ic": {
+      "prior": 0.0422257638970426,
+      "reproduced": 0.0422189681573072,
+      "diff": -6.795739735401818e-06
+    },
+    "delta_rank_ic": {
+      "prior": 0.00868900819822,
+      "reproduced": 0.0086821968707381,
+      "diff": -6.811327481899901e-06
+    },
+    "ci_lower": {
+      "prior": 0.0002512550070226,
+      "reproduced": 0.0004898608156289,
+      "diff": 0.0002386058086063
+    },
+    "ci_upper": {
+      "prior": 0.0167718507230364,
+      "reproduced": 0.0167935524681555,
+      "diff": 2.1701745119100807e-05
+    },
+    "positive_years": {
+      "prior": 4,
+      "reproduced": 4,
+      "diff": 0
+    },
+    "worst_year_delta": {
+      "prior": -0.0082040986312557,
+      "reproduced": -0.0082040986312557,
+      "diff": 0.0
+    },
+    "seed_std": {
+      "prior": 0.0006268918906192,
+      "reproduced": 0.0005694497587637,
+      "diff": -5.744213185550004e-05
+    }
+  },
+  "checks": {
+    "same_oof_index": true,
+    "same_fold_dates": true,
+    "same_best_iterations": true,
+    "same_feature_names_order": true,
+    "same_coverage": true,
+    "same_rankic_metrics": true,
+    "same_year_level_results": true
+  },
+  "differences": {
+    "candidate_rank_ic": -6.795739735401818e-06,
+    "delta_rank_ic": -6.811327481899901e-06,
+    "ci_lower": 0.0002386058086063,
+    "ci_upper": 2.1701745119100807e-05,
+    "positive_years": 0,
+    "worst_year_delta": 0.0,
+    "seed_std": -5.744213185550004e-05
+  },
+  "year_level_differences": {
+    "baseline_rank_ic": [
+      0.0,
+      0.0,
+      0.0,
+      7.806755630140882e-08,
+      0.0
+    ],
+    "candidate_rank_ic": [
+      -0.00011317492331449491,
+      0.0,
+      0.0,
+      7.960772647160053e-05,
+      0.0
+    ],
+    "delta_rank_ic": [
+      -0.00011317492331450012,
+      0.0,
+      0.0,
+      7.952965891519937e-05,
+      0.0
+    ]
+  },
+  "numeric_tolerance": {
+    "rtol": 0.001,
+    "atol": 0.0002
+  },
+  "rankic_metric_names": [
+    "candidate_rank_ic",
+    "delta_rank_ic",
+    "positive_years",
+    "worst_year_delta",
+    "seed_std"
+  ],
+  "bootstrap_ci_is_reported_diagnostic_only": true
+}

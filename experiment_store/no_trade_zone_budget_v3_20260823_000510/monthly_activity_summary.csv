@@ -1,0 +1,5 @@
+strategy_id,average_actual_orders_per_month,median_actual_orders_per_month,pct_months_le_4_actual_orders,average_discretionary_replacements_per_month,median_discretionary_replacements_per_month,average_forced_replacements_per_month,average_unique_names_per_month,median_unique_names_per_month,average_notional_turnover_per_month,months_orders_0_2,months_orders_3_4,months_orders_5_8,months_orders_9_12,months_orders_gt12,months_replacements_0,months_replacements_1,months_replacements_2,months_replacements_gt2
+N0_R3_REFERENCE,27.65,26.5,0.0,9.5,9.0,0.0,17.35,17.0,44126159.93098378,0,0,0,0,60,1,0,0,59
+N1_RANK_GAP,26.283333333333335,26.0,0.0,8.416666666666666,8.5,0.0,16.466666666666665,17.0,38487388.620628916,0,0,0,0,60,1,0,0,59
+N2_REPLACEMENT_BUDGET,20.516666666666666,20.0,0.0,1.9666666666666666,2.0,0.0,11.483333333333333,12.0,16607168.438271284,0,0,0,1,59,1,0,59,0
+N3_RANK_GAP_PLUS_BUDGET,20.516666666666666,20.0,0.0,1.9666666666666666,2.0,0.0,11.483333333333333,12.0,16607168.438271284,0,0,0,1,59,1,0,59,0

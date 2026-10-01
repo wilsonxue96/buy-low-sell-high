@@ -1,0 +1,26 @@
+{
+  "commit": "e99e8b0bdbc38a53f677c38943240eda12bf0d2f",
+  "dirty": true,
+  "schema_version": "replacement_only_execution_v1",
+  "run_id": "replacement_only_execution_v1_20260823_105421",
+  "task_status": "COMPLETE",
+  "prediction_hash": "f7836e43274d7790f477cf39bd55d38802ad22e33e16a1a3c9cfd976c13daa54",
+  "allowed_structures": [
+    "E0_TARGET_WEIGHT_REFERENCE",
+    "E1_REPLACEMENT_ONLY"
+  ],
+  "e0_reproduction_status": "PASS",
+  "replacement_decision_identity": true,
+  "reproducibility_status": "PASS",
+  "accounting_status": {
+    "E0_TARGET_WEIGHT_REFERENCE": "PASS",
+    "E1_REPLACEMENT_ONLY": "PASS"
+  },
+  "ORDER_ATTRIBUTION_STATUS": "PASS",
+  "EXCESS_ORDER_HYPOTHESIS": "CONFIRMED",
+  "PRICE_LT_100_FILTER_STATUS": "BLOCKED",
+  "no_production_alias_change": true,
+  "ExecutionStructure_v1": "NO_QUALIFIED_EXECUTION_STRUCTURE",
+  "promotion_recommendation": "Close the replacement-only execution route; separately preregister slower-horizon alpha/label research.",
+  "all_hard_gates_pass": false
+}

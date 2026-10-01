@@ -396,6 +396,9 @@ def _cmd_mine(args):
 
 
 def main():
+    from trading_system.legacy import print_legacy_notice
+
+    print_legacy_notice()
     parser = argparse.ArgumentParser(description="Factor operations: eval, select, dedup, mine")
     sub = parser.add_subparsers(dest="command", required=True)
 

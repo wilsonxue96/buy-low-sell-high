@@ -1,0 +1,5 @@
+Candidate,Avg Orders/Mo,Median,Discretionary Replacements/Mo,Risk Trims/Mo,Unique Names/Mo,Strict 2–4,replacement_metric_note,Full Avg Orders/Mo,Full Median
+T0_R3_BIWEEKLY_OVERLAPPING_TOP5,27.864406779661017,27.0,2.1166666666666667,0.0,17.47457627118644,FAIL,source full-cohort exit/entry events per month; not a monthly budget count,27.65,26.5
+T1_N2_REPLACEMENT_BUDGET_TARGET_WEIGHT,20.610169491525422,20.0,3.76271186440678,0.0,11.508474576271187,FAIL,steady-state completed replacement decisions per month from source order taxonomy,20.516666666666666,20.0
+T2_E1_REPLACEMENT_ONLY,4.0,4.0,2.0,0.0,4.0,PASS,steady-state completed replacement decisions per month from source order taxonomy,4.1,4.0
+T3_C1_BREACH_ONLY_CONCENTRATION_GUARD,5.3559322033898304,4.0,1.88135593220339,1.5932203389830508,4.101694915254237,FAIL,steady-state completed replacement decisions per month from source order taxonomy,5.433333333333334,4.0

@@ -1,0 +1,2 @@
+candidate,baseline_candidate,delta_rank_ic,ci_lower,ci_upper,positive_years,worst_year,worst_year_delta,best_year,best_year_delta,n_days
+C5_Alpha158_AMIHUD20_LOWRISK,C1_Alpha158_AMIHUD20,0.002231599466515459,0.00017968868106200508,0.004252414621074094,4,2025,-2.2951697954512993e-05,2022,0.00447967232135319,1212

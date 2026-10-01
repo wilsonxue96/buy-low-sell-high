@@ -1,0 +1,80 @@
+{
+  "A0_Alpha158": {
+    "features": [],
+    "matrix_features": [],
+    "baseline": "Alpha158-only"
+  },
+  "A1_AMIHUD20": {
+    "features": [
+      "AMIHUD20"
+    ],
+    "matrix_features": [
+      "AMIHUD20"
+    ],
+    "baseline": "Alpha158-only"
+  },
+  "A2_TURN20": {
+    "features": [
+      "TURN20"
+    ],
+    "matrix_features": [
+      "TURN20"
+    ],
+    "baseline": "Alpha158-only"
+  },
+  "A3_TURN_PERSIST20": {
+    "features": [
+      "TURN_PERSIST20"
+    ],
+    "matrix_features": [
+      "TURN_PERSIST20"
+    ],
+    "baseline": "Alpha158-only"
+  },
+  "A4_AMIHUD20_TURN20": {
+    "features": [
+      "AMIHUD20",
+      "TURN20"
+    ],
+    "matrix_features": [
+      "AMIHUD20",
+      "TURN20"
+    ],
+    "baseline": "Alpha158-only"
+  },
+  "A5_AMIHUD20_TURN_PERSIST20": {
+    "features": [
+      "AMIHUD20",
+      "TURN_PERSIST20"
+    ],
+    "matrix_features": [
+      "AMIHUD20",
+      "TURN_PERSIST20"
+    ],
+    "baseline": "Alpha158-only"
+  },
+  "A6_TURN20_TURN_PERSIST20": {
+    "features": [
+      "TURN20",
+      "TURN_PERSIST20"
+    ],
+    "matrix_features": [
+      "TURN20",
+      "TURN_PERSIST20"
+    ],
+    "baseline": "Alpha158-only"
+  },
+  "A7_F4_FULL": {
+    "features": [
+      "AMIHUD20",
+      "TURN20",
+      "TURN_PERSIST20"
+    ],
+    "matrix_features": [
+      "AMIHUD20",
+      "TURN20",
+      "TURN_PERSIST20"
+    ],
+    "baseline": "Alpha158-only"
+  }
+}

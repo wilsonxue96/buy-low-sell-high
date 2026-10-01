@@ -1,0 +1,9 @@
+{
+  "PREVIOUS_DRAWDOWN_GATE_BUG": false,
+  "previous_formula": "abs(candidate_max_drawdown) <= abs(baseline_max_drawdown) + 0.02",
+  "unit_test_candidate_-0.40_baseline_-0.55": true,
+  "unit_test_candidate_-0.60_baseline_-0.55": false,
+  "previous_recorded_s3_drawdown_gate": true,
+  "PREVIOUS_DECISION_AUDIT": "INCONSISTENT",
+  "previous_decision_evidence": "S3 passed G1-G3 but was rejected by the recorded concentration gate; the previous prose attributed rejection to G1-G3 without stating that distinction."
+}

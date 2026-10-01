@@ -1,0 +1,36 @@
+{
+  "L5": {
+    "status": "PASS",
+    "sha256": "93d349861896d7ea2182cb566756ddfc8cbf8df3eee0560e535ba5a35dcf709d",
+    "mean_rank_ic": 0.01230090057898923,
+    "n_dates": 1192,
+    "source_summary_checks": {
+      "mean_rank_ic": true,
+      "rank_ic_ir": true,
+      "daily_rank_ic_std": true,
+      "coverage": true,
+      "score_std": true,
+      "unique_score_count": true,
+      "top_minus_bottom_spread": true,
+      "year_rankic": true,
+      "seed_rankic": true
+    }
+  },
+  "L20": {
+    "status": "PASS",
+    "sha256": "fe3b9b8cf7400cba29cdbfc14704118a69cdf28e3eaf4527d25b00e0ce21807d",
+    "mean_rank_ic": 0.028621734914092454,
+    "n_dates": 1192,
+    "source_summary_checks": {
+      "mean_rank_ic": true,
+      "rank_ic_ir": true,
+      "daily_rank_ic_std": true,
+      "coverage": true,
+      "score_std": true,
+      "unique_score_count": true,
+      "top_minus_bottom_spread": true,
+      "year_rankic": true,
+      "seed_rankic": true
+    }
+  }
+}

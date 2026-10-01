@@ -1,0 +1,27 @@
+{
+  "objective": "regression",
+  "learning_rate": 0.03,
+  "num_leaves": 31,
+  "max_depth": 6,
+  "min_child_samples": 100,
+  "colsample_bytree": 0.8,
+  "subsample": 0.8,
+  "subsample_freq": 1,
+  "reg_alpha": 0.1,
+  "reg_lambda": 1.0,
+  "max_estimators": 800,
+  "seeds": [
+    17,
+    42,
+    2026
+  ],
+  "label": "close[t+5] / close[t] - 1",
+  "purge_days": 5,
+  "preprocessing": "raw/native_missing",
+  "dedup": false,
+  "bootstrap": {
+    "block_size": 20,
+    "n_resamples": 2000,
+    "seed": 20260815
+  }
+}

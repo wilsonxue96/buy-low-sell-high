@@ -1,0 +1,3 @@
+strategy_id,average_orders_per_month,median_orders_per_month,average_unique_names_traded_per_month,median_unique_names_traded_per_month,average_notional_turnover_per_month,average_portfolio_names_changed_per_month,average_full_exit_entry_events_per_month,months_orders_0_2,months_orders_3_4,months_orders_5_8,months_orders_9_12,months_orders_gt12,months_unique_0_2,months_unique_3_4,months_unique_5_8,months_unique_gt8
+S0_WEEKLY_TOP5,37.65,37.0,20.166666666666668,20.5,94194109.9263537,20.166666666666668,4.25,0,0,0,0,60,0,0,0,60
+S3_OVERLAPPING_TOP5,52.483333333333334,53.0,23.616666666666667,25.0,59719536.341818966,23.616666666666667,4.25,0,0,0,0,60,0,0,0,60

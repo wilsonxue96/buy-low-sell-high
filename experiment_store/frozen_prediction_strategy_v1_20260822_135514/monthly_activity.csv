@@ -1,0 +1,5 @@
+strategy_id,average_change_events_per_month,median_change_events_per_month,months_with_0_changes,months_with_1_2_changes,months_with_3_4_changes,months_with_gt4_changes
+S0_WEEKLY_TOP5,4.266666666666667,4.0,0,0,41,19
+S1_WEEKLY_TOP10,4.266666666666667,4.0,0,0,41,19
+S2_BUFFERED_TOP5,4.266666666666667,4.0,0,0,41,19
+S3_OVERLAPPING_TOP5,4.266666666666667,4.0,0,0,41,19

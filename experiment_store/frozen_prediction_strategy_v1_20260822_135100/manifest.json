@@ -1,0 +1,112 @@
+{
+  "commit": "e99e8b0bdbc38a53f677c38943240eda12bf0d2f",
+  "dirty": true,
+  "schema_version": "frozen_prediction_strategy_v1",
+  "run_id": "frozen_prediction_strategy_v1_20260822_135100",
+  "task_status": "COMPLETE",
+  "prediction_reference": {
+    "source_run": "experiment_store/training_window_concept_drift_v3_20260822_124946",
+    "source_file": "experiment_store/training_window_concept_drift_v3_20260822_124946/prediction_artifacts/W0_EXPANDING.csv.gz",
+    "source_file_sha256": "f918857c6856dd6d0235c1a78f9a066d04d0eed6c1df3ab1c07890c19b7904f2",
+    "prediction_hash": "f7836e43274d7790f477cf39bd55d38802ad22e33e16a1a3c9cfd976c13daa54",
+    "row_count": 321904,
+    "date_start": "2021-01-04T00:00:00",
+    "date_end": "2025-12-31T00:00:00",
+    "date_count": 1212,
+    "instrument_count": 273,
+    "coverage": 1.0,
+    "source_seeds": [
+      17,
+      42,
+      2026
+    ],
+    "aggregation_method": "arithmetic_mean_across_seeds",
+    "aggregate_oof_rank_ic": 0.04417810965004695,
+    "approved_oof_rank_ic": 0.0438049192079533,
+    "rank_ic_difference": 0.0003731904420936488
+  },
+  "prediction_hash": "f7836e43274d7790f477cf39bd55d38802ad22e33e16a1a3c9cfd976c13daa54",
+  "price_reference": {
+    "source": "qlib_market_data_csi300",
+    "rows": 356824,
+    "date_start": "2021-01-04T00:00:00",
+    "date_end": "2025-12-31T00:00:00",
+    "date_count": 1212,
+    "instrument_count": 304,
+    "columns": [
+      "open",
+      "close",
+      "high",
+      "low",
+      "volume",
+      "amount",
+      "turnover",
+      "outstanding_share"
+    ],
+    "data_hash": "23425122ba463d2736606fd5ad702e232200c93ba03be5cc305faff042448763",
+    "pit_nominal_price_filter_status": "BLOCKED"
+  },
+  "PRICE_LT_100_FILTER_STATUS": "BLOCKED",
+  "strategy_order": [
+    "S0_WEEKLY_TOP5",
+    "S1_WEEKLY_TOP10",
+    "S2_BUFFERED_TOP5",
+    "S3_OVERLAPPING_TOP5"
+  ],
+  "evaluation_period": [
+    "2021-01-01",
+    "2025-12-31"
+  ],
+  "weekly_anchor": "Tuesday",
+  "execution": {
+    "decision_time": "close",
+    "execution_delay_days": 1,
+    "execution_price": "next_open",
+    "enable_t1": true,
+    "lot_size": 100,
+    "limit_rule": "cn_equity",
+    "suspension_policy": "cannot_trade",
+    "missing_price_policy": "skip"
+  },
+  "cost": {
+    "commission_rate": 0.0003,
+    "stamp_tax_rate": 0.001,
+    "slippage_rate": 0.001,
+    "min_commission": 5.0
+  },
+  "reproducibility": {
+    "status": "PASS",
+    "checks": {
+      "S0_WEEKLY_TOP5": {
+        "same_orders": true,
+        "same_holdings": true,
+        "same_daily_returns": true,
+        "same_final_nav": true
+      },
+      "S1_WEEKLY_TOP10": {
+        "same_orders": true,
+        "same_holdings": true,
+        "same_daily_returns": true,
+        "same_final_nav": true
+      },
+      "S2_BUFFERED_TOP5": {
+        "same_orders": true,
+        "same_holdings": true,
+        "same_daily_returns": true,
+        "same_final_nav": true
+      },
+      "S3_OVERLAPPING_TOP5": {
+        "same_orders": true,
+        "same_holdings": true,
+        "same_daily_returns": true,
+        "same_final_nav": true
+      }
+    }
+  },
+  "selected_strategy": "S3_OVERLAPPING_TOP5",
+  "no_model_retraining": true,
+  "no_factor_change": true,
+  "no_capacity_change": true,
+  "no_training_window_change": true,
+  "no_production_promotion": true
+}

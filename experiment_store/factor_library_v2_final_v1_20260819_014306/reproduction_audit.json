@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "prior_run": "experiment_store/f4_liquidity_attribution_v1_20260816_103125",
+  "reference_candidate": "C1_Alpha158_AMIHUD20",
+  "prior_candidate": "A1_AMIHUD20",
+  "metrics": {
+    "candidate_rank_ic": {
+      "prior": 0.0415733281252597,
+      "reproduced": 0.0415733197414379,
+      "diff": -8.383821796520419e-09
+    },
+    "delta_rank_ic": {
+      "prior": 0.0080365568386907,
+      "reproduced": 0.008036489364098008,
+      "diff": -6.74745926926984e-08
+    },
+    "positive_years": {
+      "prior": 4,
+      "reproduced": 4,
+      "diff": 0
+    },
+    "worst_year_delta": {
+      "prior": -0.002546973566685,
+      "reproduced": -0.002546973566685012,
+      "diff": -1.214306433183765e-17
+    }
+  },
+  "checks": {
+    "same_oof_index": true,
+    "same_fold_dates": true,
+    "same_best_iterations": true,
+    "same_feature_names_order": true,
+    "same_rankic_metrics": true,
+    "same_year_level_results": true
+  },
+  "differences": {
+    "candidate_rank_ic": -8.383821796520419e-09,
+    "delta_rank_ic": -6.74745926926984e-08,
+    "positive_years": 0,
+    "worst_year_delta": -1.214306433183765e-17
+  },
+  "numeric_tolerance": {
+    "aggregate_rtol": 0.001,
+    "aggregate_atol": 0.0002,
+    "year_level_rtol": 0.01,
+    "year_level_atol": 0.0005
+  }
+}

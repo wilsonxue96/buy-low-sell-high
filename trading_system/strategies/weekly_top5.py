@@ -56,8 +56,15 @@ class WeeklyTop5Config(StrategyConfig):
 class WeeklyTop5Strategy(StrategyBase):
     """Weekly Top 5 精选策略"""
 
-    def __init__(self, config: WeeklyTop5Config, model=None, factor_store=None):
-        super().__init__(config, model, factor_store)
+    def __init__(
+        self,
+        config: WeeklyTop5Config,
+        model=None,
+        factor_store=None,
+    ):
+        # Deprecated arguments are accepted for old callers but are not
+        # retained: strategies are downstream of model prediction only.
+        super().__init__(config, model=model, factor_store=factor_store)
         self.config: WeeklyTop5Config = config
 
         # 持仓状态
@@ -101,9 +108,14 @@ class WeeklyTop5Strategy(StrategyBase):
         if price_data is None or price_data.empty:
             return result.dropna()
 
-        # 获取最新日期的价格数据
-        latest_date = price_data.index.get_level_values("datetime").max()
-        price_day = price_data.xs(latest_date, level="datetime")
+        # The runner passes a point-in-time flat slice.  Keep support for the
+        # legacy full panel at this boundary, but never use the final date of
+        # a full panel when evaluating an earlier decision date.
+        if isinstance(price_data.index, pd.MultiIndex):
+            latest_date = price_data.index.get_level_values("datetime").max()
+            price_day = price_data.xs(latest_date, level="datetime")
+        else:
+            price_day = price_data
 
         # 1. 排除停牌 (close 为 0 或 NaN)
         valid = price_day["close"] > 0
@@ -141,13 +153,11 @@ class WeeklyTop5Strategy(StrategyBase):
             return candidates
 
         result = candidates.copy()
-        used_industries = self.held_industries.copy()
-
         # 对候选股票按分数排序
         sorted_candidates = result.sort_values(ascending=False)
 
         selected = {}
-        selected_industries = set()
+        selected_industries: Dict[str, int] = {}
 
         for inst, score in sorted_candidates.items():
             if len(selected) >= self.config.target_n:
@@ -159,10 +169,10 @@ class WeeklyTop5Strategy(StrategyBase):
                 inst_industry = "__UNKNOWN__"
 
             # 检查行业约束
-            industry_count = sum(1 for ind in selected_industries if ind == inst_industry)
+            industry_count = selected_industries.get(inst_industry, 0)
             if industry_count < self.config.industry_cap:
                 selected[inst] = score
-                selected_industries.add(inst_industry)
+                selected_industries[inst_industry] = industry_count + 1
 
         return pd.Series(selected, name="score").sort_values(ascending=False)
 
@@ -255,16 +265,11 @@ class WeeklyTop5Strategy(StrategyBase):
         weights = {inst: min(base_weight, self.config.single_stock_weight_cap)
                    for inst in selected}
 
-        # 归一化
-        total = sum(weights.values())
-        if total > 0:
-            weights = {k: v / total for k, v in weights.items()}
-
         self.current_positions = weights
 
         return pd.Series(weights, name="weight")
 
-    def generate_signals(
+    def generate_target_weights(
         self,
         date: str,
         predictions: pd.Series,
@@ -289,6 +294,12 @@ class WeeklyTop5Strategy(StrategyBase):
                 self.holding_days[inst] += 1
             elif inst in self.holding_days:
                 del self.holding_days[inst]
+
+        # Signals are target weights, so on non-rebalance days the strategy
+        # must keep the current portfolio instead of silently selecting a new
+        # portfolio every day.
+        if not self.is_rebalance_day(date):
+            return pd.Series(self.current_positions, name="weight", dtype=float)
 
         # 判断调仓类型
         is_heavy = self.is_heavy_rebalance(date)

@@ -1,0 +1,11 @@
+{
+  "status": "BLOCKED",
+  "local_source": "qlib_csv_data / Qlib $close",
+  "historical_data_end": "2025-12-31",
+  "adjustment_metadata": "as_supplied_unverified",
+  "source_adjustment_is_verified_unadjusted": false,
+  "current_live_quote_source_present_in_round3_artifacts": false,
+  "reason": "The available panel ends 2025-12-31 and records adjustment=as_supplied_unverified. No current quote contract proves that $close is a current nominal, unadjusted tradable price.",
+  "filter_applied": false,
+  "adjusted_price_substitution": false
+}

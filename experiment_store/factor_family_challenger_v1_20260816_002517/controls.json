@@ -1,0 +1,13 @@
+{
+  "duplicate_control": {
+    "status": "PASS",
+    "same_values": true,
+    "same_index": true
+  },
+  "shuffle_control": {
+    "status": "PASS",
+    "date_marginals_preserved": true,
+    "index_unchanged": true
+  },
+  "reference_alpha158_columns": 157
+}

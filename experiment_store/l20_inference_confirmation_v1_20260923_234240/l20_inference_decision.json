@@ -1,0 +1,20 @@
+{
+  "TASK_STATUS": "COMPLETE",
+  "L20Inference_v1": "NOT_QUALIFIED",
+  "LabelHorizon_v1": "NO_QUALIFIED_SLOWER_HORIZON",
+  "ROUND2_ROUTE": "SLOWER_ALPHA_FACTOR_STUDY",
+  "H3_rule": "95% date-level bootstrap CI lower > 0",
+  "recomputed_l20_ci_lower_unrounded": -0.0008173791768358841,
+  "original_non_h3_gates_pass": true,
+  "daily_rankic_reproduction_pass": true,
+  "bootstrap_ci_reproduction_pass": true,
+  "promotion_recommendation": "RETAIN_CURRENT_PRODUCTION",
+  "production_label_changed": false,
+  "model_alias_changed": false,
+  "strategy_alias_changed": false,
+  "closed_search_axes": [
+    "L10",
+    "L20",
+    "intermediate_horizons"
+  ]
+}

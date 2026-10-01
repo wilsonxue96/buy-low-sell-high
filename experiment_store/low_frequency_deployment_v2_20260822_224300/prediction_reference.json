@@ -1,0 +1,21 @@
+{
+  "source_run": "experiment_store/training_window_concept_drift_v3_20260822_124946",
+  "source_file": "experiment_store/training_window_concept_drift_v3_20260822_124946/prediction_artifacts/W0_EXPANDING.csv.gz",
+  "source_file_sha256": "f918857c6856dd6d0235c1a78f9a066d04d0eed6c1df3ab1c07890c19b7904f2",
+  "prediction_hash": "f7836e43274d7790f477cf39bd55d38802ad22e33e16a1a3c9cfd976c13daa54",
+  "row_count": 321904,
+  "date_start": "2021-01-04T00:00:00",
+  "date_end": "2025-12-31T00:00:00",
+  "date_count": 1212,
+  "instrument_count": 273,
+  "coverage": 1.0,
+  "source_seeds": [
+    17,
+    42,
+    2026
+  ],
+  "aggregation_method": "arithmetic_mean_across_seeds",
+  "aggregate_oof_rank_ic": 0.04417810965004695,
+  "approved_oof_rank_ic": 0.0438049192079533,
+  "rank_ic_difference": 0.0003731904420936488
+}

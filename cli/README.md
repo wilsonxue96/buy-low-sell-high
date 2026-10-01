@@ -1,5 +1,7 @@
 # 实验编排 CLI
 
+> 当前最终策略架构已由项目负责人选为 T3 `C1_BREACH_ONLY_GUARD`，但 S8 执行时序门槛未通过。本文 `weekly_top5` 示例说明旧/通用 CLI 参数，不会启动 T3，也不代表生产默认。见[最终策略选择记录](../docs/strategy/final-stage-selection.md)。
+
 实验编排 CLI 是量化交易系统的统一入口，用于管理实验的完整生命周期。
 
 ## 功能

@@ -1,5 +1,11 @@
 # 研究发现
 
+## 2026-10-01 最终策略状态
+
+- 最终策略架构由项目负责人选择为 T3 `C1_BREACH_ONLY_GUARD`；冻结配置和指标见[最终策略选择记录](docs/strategy/final-stage-selection.md)。
+- Round 3 研究门槛结果不变：T3 的 S8 因收盘后确认 breach 并按同一收盘价成交而 FAIL；实盘启用状态 BLOCKED，生产 alias 未更新。
+- 本文件其余策略规则、AGENTS.md 中的最佳因子摘要和早期系统发现是历史材料，不应覆盖上述最终策略决定。
+
 ## 项目结构分析
 
 ### 现有架构

@@ -32,6 +32,7 @@ from trading_system.report_generator import generate_experiment_report
 from trading_system.data import load_market_data
 from trading_system.charts import generate_charts
 from trading_system.config_loader import ConfigLoader, ConfigValidationError
+from trading_system.labels import forward_close_return
 
 # 实验存储路径（统一管理）
 EXPERIMENT_STORE = project_root / "experiment_store"
@@ -245,6 +246,9 @@ def run_backtest(signals_df: pd.DataFrame, price_data: pd.DataFrame,
 
 
 def main():
+    from trading_system.legacy import print_legacy_notice
+
+    print_legacy_notice()
     parser = argparse.ArgumentParser(
         description="统一回测脚本 - 支持参数化配置因子、模型、策略",
         formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -310,6 +314,12 @@ Examples:
         print(f"ERROR: {e}")
         return 1
 
+    print(
+        "\n[LEGACY WARNING] run_backtest.py is retained for compatibility only. "
+        "Its historical results are not a formal factor/model research baseline "
+        "until the unified artifact pipeline migration is complete."
+    )
+
     # 命令行参数覆盖配置
     if args.factor:
         config.factor_type = args.factor
@@ -344,6 +354,7 @@ Examples:
     # 保存实验配置
     config_dict = config.to_dict()
     config_dict["run_id"] = exp_id
+    config_dict["entrypoint_status"] = "legacy_untrusted_until_pipeline_migration"
     with open(exp_dir / "config.json", 'w', encoding='utf-8') as f:
         json.dump(config_dict, f, indent=2, ensure_ascii=False)
 
@@ -375,7 +386,10 @@ Examples:
 
     # 3. 计算标签
     log_section(logger, "Step 3: Computing Labels")
-    label_series = data['close'].unstack('symbol').pct_change(-5, fill_method=None).stack('symbol')
+    # Canonical direction: close[t+5] / close[t] - 1. The previous
+    # pct_change(-5) implementation computed the inverse-looking quantity and
+    # could silently reverse the research conclusion.
+    label_series = forward_close_return(data, horizon=5)
     label_series = label_series.dropna()
     label_series.name = 'label'
     log_result(logger, "Labels", len(label_series))
@@ -390,24 +404,42 @@ Examples:
     # 5. 训练模型
     log_section(logger, "Step 5: Training Model")
 
-    train_mask = aligned_factors.index.get_level_values('date') <= config.train_end
-    valid_mask = (aligned_factors.index.get_level_values('date') > config.train_start) & \
-                 (aligned_factors.index.get_level_values('date') <= config.train_end)
+    dates = pd.DatetimeIndex(aligned_factors.index.get_level_values('date'))
+    valid_start = pd.Timestamp(config.valid_start)
+    valid_end = pd.Timestamp(config.valid_end)
+    pre_valid_dates = dates[dates < valid_start].unique().sort_values()
+    purge_dates = pre_valid_dates[-5:] if len(pre_valid_dates) >= 5 else pre_valid_dates[:0]
+    train_mask = (
+        (dates >= pd.Timestamp(config.train_start))
+        & (dates <= pd.Timestamp(config.train_end))
+        & (dates < valid_start)
+        & ~dates.isin(purge_dates)
+    )
+    valid_mask = (dates >= valid_start) & (dates <= valid_end)
 
-    X_train = aligned_factors[train_mask].dropna()
+    X_train = aligned_factors[train_mask].copy()
     y_train = aligned_label.reindex(X_train.index).dropna()
     common_train = X_train.index.intersection(y_train.index)
     X_train = X_train.loc[common_train]
     y_train = y_train.loc[common_train]
 
-    X_valid = aligned_factors[valid_mask].dropna()
+    X_valid = aligned_factors[valid_mask].copy()
     y_valid = aligned_label.reindex(X_valid.index).dropna()
     common_valid = X_valid.index.intersection(y_valid.index)
     X_valid = X_valid.loc[common_valid]
     y_valid = y_valid.loc[common_valid]
 
+    # Tree models can consume individual missing values; only discard rows
+    # where every feature is missing. This keeps the feature-library schema
+    # stable instead of changing columns independently per split.
+    X_train = X_train.loc[~X_train.isna().all(axis=1)]
+    y_train = y_train.reindex(X_train.index)
+    X_valid = X_valid.loc[~X_valid.isna().all(axis=1)]
+    y_valid = y_valid.reindex(X_valid.index)
+
     log_result(logger, "Train", len(X_train))
     log_result(logger, "Valid", len(X_valid))
+    log_result(logger, "Purged dates", len(purge_dates))
 
     if len(X_train) == 0 or len(X_valid) == 0:
         print("ERROR: No training or validation samples!")
@@ -425,7 +457,8 @@ Examples:
     # 6. 生成预测
     log_section(logger, "Step 6: Generating Predictions")
     test_mask = aligned_factors.index.get_level_values('date') >= config.test_start
-    X_test = aligned_factors[test_mask].dropna()
+    X_test = aligned_factors[test_mask].copy()
+    X_test = X_test.loc[~X_test.isna().all(axis=1)]
     predictions = model.predict(X_test)
     pred_series = pd.Series(predictions, index=X_test.index, name='prediction')
     log_result(logger, "Predictions", len(pred_series))

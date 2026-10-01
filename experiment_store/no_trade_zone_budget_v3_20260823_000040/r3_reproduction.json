@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "source_run": "experiment_store/low_frequency_deployment_v2_20260822_224300",
+  "metric_deltas": {
+    "annualized_return_net": 5.551115123125783e-17,
+    "net_sharpe": 2.220446049250313e-16,
+    "maximum_drawdown_net": -5.551115123125783e-17,
+    "annual_turnover": 0.0,
+    "cost_drag": 0.0
+  },
+  "same_daily_nav_and_returns": true,
+  "trade_totals": {
+    "row_count": [
+      1659,
+      1659
+    ],
+    "buy_count": [
+      867,
+      867
+    ],
+    "sell_count": [
+      792,
+      792
+    ],
+    "notional": [
+      2647569595.859027,
+      2647569595.859027
+    ],
+    "cost": [
+      4763107.91526242,
+      4763107.91526242
+    ]
+  },
+  "trade_totals_pass": true,
+  "activity_delta": {
+    "orders_per_month": 0.0,
+    "unique_names_per_month": 0.0
+  },
+  "activity_pass": true
+}

@@ -1,0 +1,36 @@
+{
+  "source_experiment": "experiment_store/strategy_s0_s3_confirmation_v1_20260822_181754",
+  "prediction_run": "experiment_store/training_window_concept_drift_v3_20260822_124946",
+  "factor_library": "Alpha158 + AMIHUD20 + IVOL20",
+  "model_family": "LightGBM Regression",
+  "capacity": {
+    "max_depth": 6,
+    "num_leaves": 31
+  },
+  "training_window": "EXPANDING",
+  "evaluation_period": [
+    "2021-01-01",
+    "2025-12-31"
+  ],
+  "weekly_anchor": "Tuesday",
+  "cadence_indices": {
+    "R0_WEEKLY_S3": 1,
+    "R1_BIWEEKLY_TOP5": 2,
+    "R2_FOUR_WEEK_TOP5": 4,
+    "R3_BIWEEKLY_OVERLAPPING_TOP5": 2
+  },
+  "execution": {
+    "price": "next_open",
+    "delay": 1,
+    "t1": true,
+    "lot_size": 100
+  },
+  "cost": {
+    "commission_rate": 0.0003,
+    "stamp_tax_rate": 0.001,
+    "slippage_rate": 0.001,
+    "min_commission": 5.0
+  },
+  "PRICE_LT_100_FILTER_STATUS": "BLOCKED",
+  "no_model_retraining": true
+}

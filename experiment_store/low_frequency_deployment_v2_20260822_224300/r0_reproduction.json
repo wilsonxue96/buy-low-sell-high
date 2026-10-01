@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "source_run": "experiment_store/strategy_s0_s3_confirmation_v1_20260822_181754",
+  "metric_deltas": {
+    "annualized_return_net": 0.0,
+    "net_sharpe": 0.0,
+    "maximum_drawdown_net": -5.551115123125783e-17,
+    "annual_turnover": 0.0,
+    "cost_drag": 0.0
+  },
+  "same_daily_nav_and_returns": true,
+  "trade_totals_pass": true
+}

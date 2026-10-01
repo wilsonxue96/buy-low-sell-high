@@ -1,0 +1,26 @@
+{
+  "label": "close[t+5] / close[t] - 1",
+  "purge_days": 5,
+  "validation_years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "seeds": [
+    17,
+    42,
+    2026
+  ],
+  "sample_weight": "1 / cross_sectional_date_count",
+  "bootstrap": {
+    "block_size": 20,
+    "n_resamples": 2000,
+    "seed": 20260815
+  },
+  "factor_library_run": "experiment_store/factor_library_v2_final_v1_20260819_014306",
+  "previous_model_run": "experiment_store/model_family_selection_v1_20260820_001125",
+  "training_window": "canonical expanding walk-forward",
+  "preprocessing": "native NaN for LightGBM; no capacity-specific preprocessing"
+}

@@ -1,0 +1,31 @@
+{
+  "TASK_STATUS": "COMPLETE",
+  "StrategyStructure_v1": "S3_OVERLAPPING_TOP5",
+  "gates": {
+    "S1_WEEKLY_TOP10": {
+      "net_sharpe_ge_s0": false,
+      "at_least_3_of_5_years_net_return_ge_s0": false,
+      "max_drawdown_within_2pp": true,
+      "positive_years": 1,
+      "qualifies": false
+    },
+    "S2_BUFFERED_TOP5": {
+      "net_sharpe_ge_s0": false,
+      "at_least_3_of_5_years_net_return_ge_s0": true,
+      "max_drawdown_within_2pp": false,
+      "positive_years": 3,
+      "qualifies": false
+    },
+    "S3_OVERLAPPING_TOP5": {
+      "net_sharpe_ge_s0": true,
+      "at_least_3_of_5_years_net_return_ge_s0": true,
+      "max_drawdown_within_2pp": true,
+      "positive_years": 4,
+      "qualifies": true
+    }
+  },
+  "reason": "A challenger passed all preregistered economic gates and had the strongest net risk-adjusted result among qualifiers.",
+  "promotion_recommendation": "Do not auto-promote; freeze `S3_OVERLAPPING_TOP5` only after governance review.",
+  "no_production_alias_change": true,
+  "next_task": "run one confirmation/reproduction task with selected structure frozen"
+}

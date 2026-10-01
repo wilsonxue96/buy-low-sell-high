@@ -18,6 +18,7 @@
 | [pipeline/01-data.md](./pipeline/01-data.md) | 数据获取与转换 |
 | [pipeline/02-factors.md](./pipeline/02-factors.md) | 因子生成 |
 | [pipeline/06-training.md](./pipeline/06-training.md) | 模型训练 |
+| [strategy/final-stage-selection.md](./strategy/final-stage-selection.md) | **2026-10-01 最终策略选择与 S8 启用状态** |
 
 ---
 

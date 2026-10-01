@@ -1,0 +1,39 @@
+{
+  "factor_library": "Alpha158 + AMIHUD20 + IVOL20",
+  "model_family": "LightGBM Regression",
+  "capacity": {
+    "max_depth": 6,
+    "num_leaves": 31
+  },
+  "training_window": "EXPANDING",
+  "evaluation_period": [
+    "2021-01-01",
+    "2025-12-31"
+  ],
+  "universe": "csi300_static_equity_union",
+  "PRICE_LT_100_FILTER_STATUS": "BLOCKED",
+  "nominal_price_lt_100_filter_status": "BLOCKED",
+  "execution": {
+    "decision_time": "close",
+    "execution_delay_days": 1,
+    "execution_price": "next_open",
+    "enable_t1": true,
+    "lot_size": 100,
+    "limit_rule": "cn_equity",
+    "suspension_policy": "cannot_trade",
+    "missing_price_policy": "skip"
+  },
+  "cost": {
+    "commission_rate": 0.0003,
+    "stamp_tax_rate": 0.001,
+    "slippage_rate": 0.001,
+    "min_commission": 5.0
+  },
+  "weekly_anchor": "Tuesday; holiday shifts forward to first available date after Monday",
+  "bootstrap": {
+    "block_size": 20,
+    "n_bootstraps": 2000,
+    "seed": 20260815
+  },
+  "no_strategy_retraining": true
+}

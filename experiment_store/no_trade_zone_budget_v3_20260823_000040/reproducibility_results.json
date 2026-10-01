@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "checks": {
+    "N0_R3_REFERENCE": {
+      "same_orders": true,
+      "same_holdings": true,
+      "same_daily_returns": true,
+      "same_final_nav": true,
+      "same_cohort_path": true
+    },
+    "N1_RANK_GAP": {
+      "same_orders": true,
+      "same_holdings": true,
+      "same_daily_returns": true,
+      "same_final_nav": true,
+      "same_cohort_path": true
+    },
+    "N2_REPLACEMENT_BUDGET": {
+      "same_orders": true,
+      "same_holdings": true,
+      "same_daily_returns": true,
+      "same_final_nav": true,
+      "same_cohort_path": true
+    },
+    "N3_RANK_GAP_PLUS_BUDGET": {
+      "same_orders": true,
+      "same_holdings": true,
+      "same_daily_returns": true,
+      "same_final_nav": true,
+      "same_cohort_path": true
+    }
+  },
+  "prediction_hash": "f7836e43274d7790f477cf39bd55d38802ad22e33e16a1a3c9cfd976c13daa54"
+}

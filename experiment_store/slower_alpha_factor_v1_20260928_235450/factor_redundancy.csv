@@ -1,0 +1,4 @@
+candidate,factor_status,max_abs_daily_average_spearman_with_base,correlation_with_AMIHUD20,correlation_with_IVOL20,reason
+MOM40_SKIP5,UNAVAILABLE,,,,No uniquely resolved candidate implementation; not computed.
+ER40,UNAVAILABLE,,,,No uniquely resolved candidate implementation; not computed.
+HIGH120,UNAVAILABLE,,,,No uniquely resolved candidate implementation; not computed.

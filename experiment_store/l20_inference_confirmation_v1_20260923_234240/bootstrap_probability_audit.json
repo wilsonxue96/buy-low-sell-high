@@ -1,0 +1,54 @@
+{
+  "audit_result": "BUGGED_CALCULATION",
+  "field": "P(mean RankIC > 0)",
+  "source_evidence": {
+    "path": "trading_system/experiments/slower_horizon_label_qualification_v1.py",
+    "sha256": "e3990b0484d48b6c74b26af790025d1a70821427558951b37b6ceaa05bb933d8",
+    "bootstrap_function_lines": "566-582",
+    "variable_name": "positive_count",
+    "bootstrap_expression": "int((means > 0).mean())",
+    "mean_expression_type_before_cast": "numpy.float64",
+    "bootstrap_expression_runtime_type": "int",
+    "output_mapping_lines": "1173-1181",
+    "output_mapping_expression": "positive_count / N_BOOTSTRAPS if np.isfinite(ci_lower) else np.nan",
+    "mapped_runtime_type": "float",
+    "formatting": {
+      "csv_expression": "bootstrap.to_csv(output_dir / \"bootstrap_rankic.csv\", index=False)",
+      "report_expression": "bootstrap.to_markdown(index=False)",
+      "prior_csv_rendering": "0.0",
+      "prior_report_rendering": "0",
+      "formatting_caused_value_error": false
+    },
+    "current_source_lines": [
+      "int((means > 0).mean()),",
+      "\"p_mean_rank_ic_gt_0\": positive_count / N_BOOTSTRAPS if np.isfinite(ci_lower) else np.nan,",
+      "bootstrap.to_csv(output_dir / \"bootstrap_rankic.csv\", index=False)",
+      "bootstrap.to_markdown(index=False),"
+    ]
+  },
+  "runtime_intermediate_type": "int",
+  "runtime_intermediate_values": {
+    "L5": 0,
+    "L20": 0
+  },
+  "horizons": {
+    "L5": {
+      "prior_value": 0.0,
+      "correct_recomputed_value": 0.933,
+      "all_sample_means_strictly_positive": false,
+      "bugged_intermediate_value": 0,
+      "bugged_mapped_value": 0.0
+    },
+    "L20": {
+      "prior_value": 0.0,
+      "correct_recomputed_value": 0.971,
+      "all_sample_means_strictly_positive": false,
+      "bugged_intermediate_value": 0,
+      "bugged_mapped_value": 0.0
+    }
+  },
+  "prior_value": 0.0,
+  "correct_recomputed_value": 0.971,
+  "reason": "The Boolean mean is converted to int before it is used as a count, then divided by n_resamples a second time.",
+  "output_mapping_status": "column mapping is correct; it receives the bugged intermediate"
+}

@@ -1,0 +1,14 @@
+{
+  "L5": "close(t+5) / open(t+1) - 1",
+  "L10": "close(t+10) / open(t+1) - 1",
+  "L20": "close(t+20) / open(t+1) - 1",
+  "legacy_L5_context_only": "close(t+5) / close(t) - 1",
+  "features_observed_through": "close(t)",
+  "earliest_execution": "open(t+1)",
+  "exit_mark": "close(t+H)",
+  "allowed_horizons": [
+    5,
+    10,
+    20
+  ]
+}

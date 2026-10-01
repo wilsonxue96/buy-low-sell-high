@@ -1,0 +1,22 @@
+{
+  "FactorLibrary_v2": "C4_Alpha158_LOWRISK",
+  "qualified_residual_candidate": "NONE",
+  "qualified_lowrisk_candidate": "L3_IVOL20",
+  "matrix": {
+    "C0_Alpha158": [],
+    "C1_Alpha158_AMIHUD20": [
+      "AMIHUD20"
+    ],
+    "C4_Alpha158_LOWRISK": [
+      "IVOL20"
+    ],
+    "C5_Alpha158_AMIHUD20_LOWRISK": [
+      "AMIHUD20",
+      "IVOL20"
+    ]
+  },
+  "selection_reason": "smallest candidate passing all formal gates with robust worst-year behavior",
+  "c1_rank_ic": 0.0416438025376719,
+  "c1_delta_rank_ic": 0.008106939324713,
+  "factor_discovery_closed": true
+}

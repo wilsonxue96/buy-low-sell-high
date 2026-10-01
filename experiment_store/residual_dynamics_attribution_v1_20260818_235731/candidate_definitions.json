@@ -1,0 +1,93 @@
+{
+  "R0_Alpha158": {
+    "features": [],
+    "matrix_features": [],
+    "baseline": "Alpha158-only"
+  },
+  "R1_RESMOM20": {
+    "features": [
+      "RESMOM20"
+    ],
+    "matrix_features": [
+      "RESMOM20"
+    ],
+    "baseline": "Alpha158-only"
+  },
+  "R2_RESMOM40": {
+    "features": [
+      "RESMOM40"
+    ],
+    "matrix_features": [
+      "RESMOM40"
+    ],
+    "baseline": "Alpha158-only"
+  },
+  "R3_RESMOM60": {
+    "features": [
+      "RESMOM60"
+    ],
+    "matrix_features": [
+      "RESMOM60"
+    ],
+    "baseline": "Alpha158-only"
+  },
+  "R4_RESREV5": {
+    "features": [
+      "RESREV5"
+    ],
+    "matrix_features": [
+      "RESREV5"
+    ],
+    "baseline": "Alpha158-only"
+  },
+  "R5_RESREV10": {
+    "features": [
+      "RESREV10"
+    ],
+    "matrix_features": [
+      "RESREV10"
+    ],
+    "baseline": "Alpha158-only"
+  },
+  "R6_RESMOM_FULL": {
+    "features": [
+      "RESMOM20",
+      "RESMOM40",
+      "RESMOM60"
+    ],
+    "matrix_features": [
+      "RESMOM20",
+      "RESMOM40",
+      "RESMOM60"
+    ],
+    "baseline": "Alpha158-only"
+  },
+  "R7_RESREV_FULL": {
+    "features": [
+      "RESREV5",
+      "RESREV10"
+    ],
+    "matrix_features": [
+      "RESREV5",
+      "RESREV10"
+    ],
+    "baseline": "Alpha158-only"
+  },
+  "R8_RESIDUAL_FULL": {
+    "features": [
+      "RESMOM20",
+      "RESMOM40",
+      "RESMOM60",
+      "RESREV5",
+      "RESREV10"
+    ],
+    "matrix_features": [
+      "RESMOM20",
+      "RESMOM40",
+      "RESMOM60",
+      "RESREV5",
+      "RESREV10"
+    ],
+    "baseline": "Alpha158-only"
+  }
+}

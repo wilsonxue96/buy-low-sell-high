@@ -1,0 +1,45 @@
+Candidate,Gate,Type,Rule,Observed,Result
+T0_R3_BIWEEKLY_OVERLAPPING_TOP5,S1,HARD,NAV/cash/position/cost reconciliation PASS,accounting=PASS; max abs error=nan,PASS
+T0_R3_BIWEEKLY_OVERLAPPING_TOP5,S2,HARD,deterministic reproduction PASS,reproduction=PASS; NAV/return reconciliation=PASS,PASS
+T0_R3_BIWEEKLY_OVERLAPPING_TOP5,S3,HARD,avoidable_round_trip_count = 0,avoidable_round_trip_count=0; basis=cohort_expiry audit in source manifest,PASS
+T0_R3_BIWEEKLY_OVERLAPPING_TOP5,S4,HARD,maximum realized single-name weight <= 25% + documented execution tolerance,max single=0.246337; limit=0.250000+0.0001,PASS
+T0_R3_BIWEEKLY_OVERLAPPING_TOP5,S5,HARD,average top3 portfolio weight <= 50%,average top3=0.376793; limit=0.500000,PASS
+T0_R3_BIWEEKLY_OVERLAPPING_TOP5,S6,HARD,MaxDD >= -35%,MaxDD=-0.414883; floor=-0.350000,FAIL
+T0_R3_BIWEEKLY_OVERLAPPING_TOP5,S7,HARD,Path A strict activity OR all Path B risk-control exception conditions,"PathA=False; PathB=False; steady avg=27.864407; median=27.000000; exception conditions={'median_le_4': False, 'average_le_6': False, 'discretionary_replacements_le_2': False, 'all_excess_orders_risk_trims': False, 'no_routine_rebalances': False, 'discretionary_replacements_average': 2.1166666666666667, 'routine_rebalance_order_count': 118, 'months_with_orders_above_4': 59, 'max_unexplained_orders_above_baseline': 41}",FAIL
+T0_R3_BIWEEKLY_OVERLAPPING_TOP5,S8,HARD,"no unresolved accounting, selection, order-source, position-state, or execution implementation defect","PASS: frozen source, selection/order artifacts, position state, and accounting audits are complete.",PASS
+T0_R3_BIWEEKLY_OVERLAPPING_TOP5,E1,ECONOMIC,annualized net return > 0,annualized net return=0.421041; require >0,PASS
+T0_R3_BIWEEKLY_OVERLAPPING_TOP5,E2,ECONOMIC,Net Sharpe >= 1.0,Net Sharpe=1.287772; require >=1.0,PASS
+T0_R3_BIWEEKLY_OVERLAPPING_TOP5,E3,ECONOMIC,positive net return in at least 4/5 OOF years,positive years=4/5; require >=4/5,PASS
+T1_N2_REPLACEMENT_BUDGET_TARGET_WEIGHT,S1,HARD,NAV/cash/position/cost reconciliation PASS,accounting=PASS; max abs error=3.73e-09,PASS
+T1_N2_REPLACEMENT_BUDGET_TARGET_WEIGHT,S2,HARD,deterministic reproduction PASS,reproduction=PASS; NAV/return reconciliation=PASS,PASS
+T1_N2_REPLACEMENT_BUDGET_TARGET_WEIGHT,S3,HARD,avoidable_round_trip_count = 0,avoidable_round_trip_count=0; basis=accounting_reconciliation.csv,PASS
+T1_N2_REPLACEMENT_BUDGET_TARGET_WEIGHT,S4,HARD,maximum realized single-name weight <= 25% + documented execution tolerance,max single=0.242927; limit=0.250000+0.0001,PASS
+T1_N2_REPLACEMENT_BUDGET_TARGET_WEIGHT,S5,HARD,average top3 portfolio weight <= 50%,average top3=0.351814; limit=0.500000,PASS
+T1_N2_REPLACEMENT_BUDGET_TARGET_WEIGHT,S6,HARD,MaxDD >= -35%,MaxDD=-0.292076; floor=-0.350000,PASS
+T1_N2_REPLACEMENT_BUDGET_TARGET_WEIGHT,S7,HARD,Path A strict activity OR all Path B risk-control exception conditions,"PathA=False; PathB=False; steady avg=20.610169; median=20.000000; exception conditions={'median_le_4': False, 'average_le_6': False, 'discretionary_replacements_le_2': False, 'all_excess_orders_risk_trims': False, 'no_routine_rebalances': False, 'discretionary_replacements_average': 3.76271186440678, 'routine_rebalance_order_count': 7, 'months_with_orders_above_4': 59, 'max_unexplained_orders_above_baseline': 28}",FAIL
+T1_N2_REPLACEMENT_BUDGET_TARGET_WEIGHT,S8,HARD,"no unresolved accounting, selection, order-source, position-state, or execution implementation defect","PASS: frozen source, selection/order artifacts, position state, and accounting audits are complete.",PASS
+T1_N2_REPLACEMENT_BUDGET_TARGET_WEIGHT,E1,ECONOMIC,annualized net return > 0,annualized net return=0.457213; require >0,PASS
+T1_N2_REPLACEMENT_BUDGET_TARGET_WEIGHT,E2,ECONOMIC,Net Sharpe >= 1.0,Net Sharpe=1.483251; require >=1.0,PASS
+T1_N2_REPLACEMENT_BUDGET_TARGET_WEIGHT,E3,ECONOMIC,positive net return in at least 4/5 OOF years,positive years=5/5; require >=4/5,PASS
+T2_E1_REPLACEMENT_ONLY,S1,HARD,NAV/cash/position/cost reconciliation PASS,accounting=FAIL; max abs error=7.45e-09,FAIL
+T2_E1_REPLACEMENT_ONLY,S2,HARD,deterministic reproduction PASS,reproduction=PASS; NAV/return reconciliation=PASS,PASS
+T2_E1_REPLACEMENT_ONLY,S3,HARD,avoidable_round_trip_count = 0,"avoidable_round_trip_count=-1; basis=order reconciliation: zero repair/forced orders, balanced replacement buys/sells",FAIL
+T2_E1_REPLACEMENT_ONLY,S4,HARD,maximum realized single-name weight <= 25% + documented execution tolerance,max single=0.615762; limit=0.250000+0.0001,FAIL
+T2_E1_REPLACEMENT_ONLY,S5,HARD,average top3 portfolio weight <= 50%,average top3=0.701157; limit=0.500000,FAIL
+T2_E1_REPLACEMENT_ONLY,S6,HARD,MaxDD >= -35%,MaxDD=-0.281634; floor=-0.350000,PASS
+T2_E1_REPLACEMENT_ONLY,S7,HARD,Path A strict activity OR all Path B risk-control exception conditions,"PathA=True; PathB=False; steady avg=4.000000; median=4.000000; exception conditions={'median_le_4': True, 'average_le_6': True, 'discretionary_replacements_le_2': False, 'all_excess_orders_risk_trims': True, 'no_routine_rebalances': True, 'discretionary_replacements_average': 4.0, 'routine_rebalance_order_count': 0, 'months_with_orders_above_4': 0, 'max_unexplained_orders_above_baseline': 0}",PASS
+T2_E1_REPLACEMENT_ONLY,S8,HARD,"no unresolved accounting, selection, order-source, position-state, or execution implementation defect","PASS: frozen source, selection/order artifacts, position state, and accounting audits are complete.",PASS
+T2_E1_REPLACEMENT_ONLY,E1,ECONOMIC,annualized net return > 0,annualized net return=0.591632; require >0,PASS
+T2_E1_REPLACEMENT_ONLY,E2,ECONOMIC,Net Sharpe >= 1.0,Net Sharpe=1.691646; require >=1.0,PASS
+T2_E1_REPLACEMENT_ONLY,E3,ECONOMIC,positive net return in at least 4/5 OOF years,positive years=5/5; require >=4/5,PASS
+T3_C1_BREACH_ONLY_CONCENTRATION_GUARD,S1,HARD,NAV/cash/position/cost reconciliation PASS,accounting=FAIL; max abs error=6.98e-09,FAIL
+T3_C1_BREACH_ONLY_CONCENTRATION_GUARD,S2,HARD,deterministic reproduction PASS,reproduction=PASS; NAV/return reconciliation=PASS,PASS
+T3_C1_BREACH_ONLY_CONCENTRATION_GUARD,S3,HARD,avoidable_round_trip_count = 0,avoidable_round_trip_count=-1; basis=C0/E1 reproduction plus only risk-trim sells; no offsetting trim buys or forced orders,FAIL
+T3_C1_BREACH_ONLY_CONCENTRATION_GUARD,S4,HARD,maximum realized single-name weight <= 25% + documented execution tolerance,max single=0.249993; limit=0.250000+0.0001,PASS
+T3_C1_BREACH_ONLY_CONCENTRATION_GUARD,S5,HARD,average top3 portfolio weight <= 50%,average top3=0.459099; limit=0.500000,PASS
+T3_C1_BREACH_ONLY_CONCENTRATION_GUARD,S6,HARD,MaxDD >= -35%,MaxDD=-0.233904; floor=-0.350000,PASS
+T3_C1_BREACH_ONLY_CONCENTRATION_GUARD,S7,HARD,Path A strict activity OR all Path B risk-control exception conditions,"PathA=False; PathB=True; steady avg=5.355932; median=4.000000; exception conditions={'median_le_4': True, 'average_le_6': True, 'discretionary_replacements_le_2': True, 'discretionary_replacements_average': 1.88135593220339, 'discretionary_replacements_monthly_max': 2, 'all_excess_orders_risk_trims': True, 'months_with_orders_above_4': 21, 'max_unexplained_orders_above_baseline': 0, 'no_routine_rebalances': True, 'routine_rebalance_order_count': 0}",PASS
+T3_C1_BREACH_ONLY_CONCENTRATION_GUARD,S8,HARD,"no unresolved accounting, selection, order-source, position-state, or execution implementation defect",FAIL: guard detects a breach from official close(t) and executes at that same close(t); no pre-close trigger/order timestamp or later executable fill is present. This is an unresolved live execution-timing defect in the frozen candidate.,FAIL
+T3_C1_BREACH_ONLY_CONCENTRATION_GUARD,E1,ECONOMIC,annualized net return > 0,annualized net return=0.473708; require >0,PASS
+T3_C1_BREACH_ONLY_CONCENTRATION_GUARD,E2,ECONOMIC,Net Sharpe >= 1.0,Net Sharpe=1.756090; require >=1.0,PASS
+T3_C1_BREACH_ONLY_CONCENTRATION_GUARD,E3,ECONOMIC,positive net return in at least 4/5 OOF years,positive years=5/5; require >=4/5,PASS

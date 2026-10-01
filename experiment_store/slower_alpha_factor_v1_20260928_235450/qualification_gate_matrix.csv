@@ -1,0 +1,31 @@
+Candidate,Gate,Type,Rule,Observed,Result
+MOM40_SKIP5,G1,HARD,Exact canonical implementation resolved,UNAVAILABLE: exact implementation unresolved,FAIL
+MOM40_SKIP5,G2,HARD,Raw/post-preprocess coverage >=0.95 and nonzero-dispersion dates >=0.99,NOT EVALUABLE: candidate has no canonical implementation,NOT_EVALUABLE
+MOM40_SKIP5,G3,HARD,Candidate absolute L20 RankIC > 0,NOT EVALUABLE: candidate has no canonical implementation,NOT_EVALUABLE
+MOM40_SKIP5,G4,HARD,Absolute 95% date-bootstrap CI lower > 0,NOT EVALUABLE: candidate has no canonical implementation,NOT_EVALUABLE
+MOM40_SKIP5,G5,HARD,Positive candidate RankIC in 5/5 years,NOT EVALUABLE: candidate has no canonical implementation,NOT_EVALUABLE
+MOM40_SKIP5,G6,HARD,Positive candidate RankIC in 3/3 seeds,NOT EVALUABLE: candidate has no canonical implementation,NOT_EVALUABLE
+MOM40_SKIP5,G7,HARD,Positive top-minus-bottom spread overall and in 5/5 years,NOT EVALUABLE: candidate has no canonical implementation,NOT_EVALUABLE
+MOM40_SKIP5,G8,HARD,"Prediction coverage >=0.99, score std >0, non-degenerate scores",NOT EVALUABLE: candidate has no canonical implementation,NOT_EVALUABLE
+MOM40_SKIP5,G9,HARD,Candidate RankIC - B0 RankIC > 0,NOT EVALUABLE: candidate has no canonical implementation,NOT_EVALUABLE
+MOM40_SKIP5,G10,HARD,Paired 20-day block-bootstrap 95% CI lower for delta RankIC > 0,NOT EVALUABLE: candidate has no canonical implementation,NOT_EVALUABLE
+ER40,G1,HARD,Exact canonical implementation resolved,UNAVAILABLE: exact implementation unresolved,FAIL
+ER40,G2,HARD,Raw/post-preprocess coverage >=0.95 and nonzero-dispersion dates >=0.99,NOT EVALUABLE: candidate has no canonical implementation,NOT_EVALUABLE
+ER40,G3,HARD,Candidate absolute L20 RankIC > 0,NOT EVALUABLE: candidate has no canonical implementation,NOT_EVALUABLE
+ER40,G4,HARD,Absolute 95% date-bootstrap CI lower > 0,NOT EVALUABLE: candidate has no canonical implementation,NOT_EVALUABLE
+ER40,G5,HARD,Positive candidate RankIC in 5/5 years,NOT EVALUABLE: candidate has no canonical implementation,NOT_EVALUABLE
+ER40,G6,HARD,Positive candidate RankIC in 3/3 seeds,NOT EVALUABLE: candidate has no canonical implementation,NOT_EVALUABLE
+ER40,G7,HARD,Positive top-minus-bottom spread overall and in 5/5 years,NOT EVALUABLE: candidate has no canonical implementation,NOT_EVALUABLE
+ER40,G8,HARD,"Prediction coverage >=0.99, score std >0, non-degenerate scores",NOT EVALUABLE: candidate has no canonical implementation,NOT_EVALUABLE
+ER40,G9,HARD,Candidate RankIC - B0 RankIC > 0,NOT EVALUABLE: candidate has no canonical implementation,NOT_EVALUABLE
+ER40,G10,HARD,Paired 20-day block-bootstrap 95% CI lower for delta RankIC > 0,NOT EVALUABLE: candidate has no canonical implementation,NOT_EVALUABLE
+HIGH120,G1,HARD,Exact canonical implementation resolved,UNAVAILABLE: exact implementation unresolved,FAIL
+HIGH120,G2,HARD,Raw/post-preprocess coverage >=0.95 and nonzero-dispersion dates >=0.99,NOT EVALUABLE: candidate has no canonical implementation,NOT_EVALUABLE
+HIGH120,G3,HARD,Candidate absolute L20 RankIC > 0,NOT EVALUABLE: candidate has no canonical implementation,NOT_EVALUABLE
+HIGH120,G4,HARD,Absolute 95% date-bootstrap CI lower > 0,NOT EVALUABLE: candidate has no canonical implementation,NOT_EVALUABLE
+HIGH120,G5,HARD,Positive candidate RankIC in 5/5 years,NOT EVALUABLE: candidate has no canonical implementation,NOT_EVALUABLE
+HIGH120,G6,HARD,Positive candidate RankIC in 3/3 seeds,NOT EVALUABLE: candidate has no canonical implementation,NOT_EVALUABLE
+HIGH120,G7,HARD,Positive top-minus-bottom spread overall and in 5/5 years,NOT EVALUABLE: candidate has no canonical implementation,NOT_EVALUABLE
+HIGH120,G8,HARD,"Prediction coverage >=0.99, score std >0, non-degenerate scores",NOT EVALUABLE: candidate has no canonical implementation,NOT_EVALUABLE
+HIGH120,G9,HARD,Candidate RankIC - B0 RankIC > 0,NOT EVALUABLE: candidate has no canonical implementation,NOT_EVALUABLE
+HIGH120,G10,HARD,Paired 20-day block-bootstrap 95% CI lower for delta RankIC > 0,NOT EVALUABLE: candidate has no canonical implementation,NOT_EVALUABLE

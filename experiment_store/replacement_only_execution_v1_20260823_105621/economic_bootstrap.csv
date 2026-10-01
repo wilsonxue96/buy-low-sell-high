@@ -1,0 +1,2 @@
+candidate,baseline,block_size,n_bootstraps,seed,mean_daily_delta,ci_lower,ci_upper,probability_mean_gt_zero,n_days
+E1_REPLACEMENT_ONLY,E0_TARGET_WEIGHT_REFERENCE,20,2000,20260815,0.0004035039792916274,-0.00023506353233221217,0.0010544108602024299,0.892,1212

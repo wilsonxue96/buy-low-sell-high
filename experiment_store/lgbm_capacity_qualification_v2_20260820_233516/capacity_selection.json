@@ -1,0 +1,17 @@
+{
+  "TASK_STATUS": "COMPLETE",
+  "LightGBM_capacity_v2": "CURRENT",
+  "selected_capacity_id": "C0_CURRENT",
+  "promotion_recommendation": "Do not auto-promote; freeze `CURRENT` only after governance review.",
+  "reason": "SMALL lost meaningful OOF signal or failed equivalence gates, while LARGE did not earn its complexity.",
+  "gates": {
+    "small_equivalence_rule": false,
+    "small_seed_stability_ok": true,
+    "large_incremental_rule": false,
+    "large_overfit_signal": false
+  },
+  "factor_library_frozen": "Alpha158 + AMIHUD20 + IVOL20",
+  "model_family_frozen": "LightGBM Regression",
+  "no_production_promotion": true,
+  "next_task": "Model Research v3 — Training Window / Concept Drift"
+}

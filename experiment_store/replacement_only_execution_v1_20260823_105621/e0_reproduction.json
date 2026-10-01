@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "source_run": "experiment_store/no_trade_zone_budget_v3_20260823_000510",
+  "metric_deltas": {
+    "annualized_return_net": 0.0,
+    "net_sharpe": 0.0,
+    "maximum_drawdown_net": -5.551115123125783e-17,
+    "annual_turnover": 0.0,
+    "cost_drag": 2.7755575615628914e-17
+  },
+  "same_daily_nav_and_returns": true,
+  "trade_totals": {
+    "row_count": [
+      1231,
+      1231
+    ],
+    "buy_count": [
+      684,
+      684
+    ],
+    "sell_count": [
+      547,
+      547
+    ],
+    "notional": [
+      996430106.296277,
+      996430106.296277
+    ],
+    "cost": [
+      1789611.5535996556,
+      1789611.5535996556
+    ]
+  },
+  "trade_totals_pass": true
+}

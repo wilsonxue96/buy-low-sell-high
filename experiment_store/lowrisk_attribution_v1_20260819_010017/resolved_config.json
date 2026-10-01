@@ -1,0 +1,95 @@
+{
+  "objective": "regression",
+  "learning_rate": 0.03,
+  "num_leaves": 31,
+  "max_depth": 6,
+  "min_child_samples": 100,
+  "colsample_bytree": 0.8,
+  "subsample": 0.8,
+  "subsample_freq": 1,
+  "reg_alpha": 0.1,
+  "reg_lambda": 1.0,
+  "max_estimators": 800,
+  "seeds": [
+    17,
+    42,
+    2026
+  ],
+  "label": "close[t+5] / close[t] - 1",
+  "purge_days": 5,
+  "preprocessing": "raw/native_missing",
+  "bootstrap": {
+    "block_size": 20,
+    "n_resamples": 2000,
+    "seed": 20260815
+  },
+  "lightgbm_params": {
+    "objective": "regression",
+    "learning_rate": 0.03,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 100,
+    "colsample_bytree": 0.8,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "reg_alpha": 0.1,
+    "reg_lambda": 1.0,
+    "n_jobs": -1,
+    "verbosity": -1,
+    "n_estimators": 800
+  },
+  "phase": "lowrisk",
+  "matrix": {
+    "L0_Alpha158": [],
+    "L1_VOL20": [
+      "VOL20"
+    ],
+    "L2_VOL60": [
+      "VOL60"
+    ],
+    "L3_IVOL20": [
+      "IVOL20"
+    ],
+    "L4_IVOL60": [
+      "IVOL60"
+    ],
+    "L5_MAX20": [
+      "MAX20"
+    ],
+    "L6_VOL_FULL": [
+      "VOL20",
+      "VOL60"
+    ],
+    "L7_IVOL_FULL": [
+      "IVOL20",
+      "IVOL60"
+    ],
+    "L8_VOL_IVOL_FULL": [
+      "VOL20",
+      "VOL60",
+      "IVOL20",
+      "IVOL60"
+    ],
+    "L9_LOWRISK_FULL": [
+      "VOL20",
+      "VOL60",
+      "IVOL20",
+      "IVOL60",
+      "MAX20"
+    ]
+  },
+  "challenger_config": {
+    "residual_estimation_window": 60,
+    "residual_min_obs": 40,
+    "residual_include_intercept": true,
+    "rolling_min_periods_policy": "full_window",
+    "turnover_persistence_window": 20,
+    "turnover_min_valid_pairs": 5,
+    "volatility_ddof": 1,
+    "return_price_field": "close",
+    "adjustment_type": "as_supplied_unverified",
+    "amount_unit": "yuan",
+    "amount_scale": 1.0,
+    "missing_policy": "native_nan_no_row_drop"
+  }
+}

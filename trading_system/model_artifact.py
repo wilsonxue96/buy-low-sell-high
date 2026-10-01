@@ -90,6 +90,7 @@ class ModelArtifact:
     created_at: str = field(default_factory=lambda: datetime.now().isoformat())
     version: str = "3.0"
     metadata: Dict[str, Any] = field(default_factory=dict)
+    model_run_id: Optional[str] = None
 
 
 def save_artifact(artifact: ModelArtifact, path: str) -> None:

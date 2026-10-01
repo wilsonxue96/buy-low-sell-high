@@ -1,0 +1,9 @@
+{
+  "ModelFamily_v1_champion": "M0_LGBM_Regression",
+  "promotion_recommendation": "Do not auto-promote; evaluate `M0_LGBM_Regression` in the next approved model-layer tuning task.",
+  "reason": "No challenger passed all major promotion gates; retain the fixed regression baseline.",
+  "m2_status": "COMPLETED_BINNED_ADDITIVE",
+  "TASK_STATUS": "COMPLETE",
+  "factor_library_frozen": "Alpha158 + AMIHUD20 + IVOL20",
+  "next_task": "Run small-capacity tuning inside the selected model family only, with the same outer protocol."
+}

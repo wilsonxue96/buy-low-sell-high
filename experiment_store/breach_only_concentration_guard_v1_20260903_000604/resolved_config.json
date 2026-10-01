@@ -1,0 +1,39 @@
+{
+  "source_experiment": "experiment_store/replacement_only_execution_v1_20260823_105621",
+  "prediction_run": "experiment_store/training_window_concept_drift_v3_20260822_124946",
+  "factor_library": "Alpha158 + AMIHUD20 + IVOL20",
+  "model_family": "LightGBM Regression",
+  "capacity": {
+    "max_depth": 6,
+    "num_leaves": 31
+  },
+  "training_window": "EXPANDING",
+  "evaluation_period": [
+    "2021-01-01",
+    "2025-12-31"
+  ],
+  "anchor": "Tuesday",
+  "biweekly_step": 2,
+  "cohort_horizon": 4,
+  "replacement_budget": 2,
+  "execution": {
+    "price": "next_open for replacement; close for post-valuation guard",
+    "delay": 1,
+    "t1": true,
+    "lot_size": 100
+  },
+  "guard": {
+    "max_single_name_weight": 0.25,
+    "max_top3_weight": 0.5,
+    "redistribution": false,
+    "deadband": false
+  },
+  "cost": {
+    "commission_rate": 0.0003,
+    "stamp_tax_rate": 0.001,
+    "slippage_rate": 0.001,
+    "min_commission": 5.0
+  },
+  "PRICE_LT_100_FILTER_STATUS": "BLOCKED",
+  "no_model_retraining": true
+}

@@ -33,40 +33,40 @@ class StrategyConfig:
 class StrategyBase(ABC):
     """策略基类
 
-    所有量化策略必须继承此类并实现 generate_signals 方法。
-    策略负责根据模型预测分数生成交易信号和目标持仓权重。
-
-    Attributes:
-        config: 策略配置
-        model: 预测模型实例
-        factor_store: 因子存储实例
-        positions: 当前持仓 DataFrame
+    所有量化策略必须实现 ``generate_target_weights``。
+    策略只负责将已经物化的模型分数转换为目标权重，不加载模型或因子。
     """
 
-    def __init__(self, config: StrategyConfig, model, factor_store):
+    def __init__(
+        self,
+        config: StrategyConfig,
+        model: object | None = None,
+        factor_store: object | None = None,
+    ):
         """初始化策略
 
         Args:
             config: 策略配置对象
-            model: 已训练的预测模型
-            factor_store: 因子存储实例
+            model: 旧调用方兼容参数，不会被保存或使用。
+            factor_store: 旧调用方兼容参数，不会被保存或使用。
         """
         self.config: StrategyConfig = config
-        self.model = model
-        self.factor_store = factor_store
         self.positions: Optional[pd.DataFrame] = None
 
-    @abstractmethod
-    def generate_signals(
-        self, date: str, predictions: pd.Series
+    def generate_target_weights(
+        self,
+        date: str,
+        predictions: pd.Series,
+        price_data: Optional[pd.DataFrame] = None,
+        industry_data: Optional[pd.Series] = None,
     ) -> pd.Series:
-        """生成调仓信号
+        """生成单个决策日的目标权重。
 
         根据模型预测分数，生成目标持仓权重。
 
         Args:
             date: 交易日期 (格式: YYYYMMDD)
-            predictions: 模型预测分数 Series
+            predictions: 已物化的模型预测分数 Series
                 - index: instrument (股票代码)
                 - value: 预测分数
 
@@ -75,7 +75,36 @@ class StrategyBase(ABC):
                 - index: instrument (股票代码)
                 - value: 权重 (和为1)
         """
-        pass
+        # A migration-period third-party strategy may still override only the
+        # old method name. Detect that override without making the formal
+        # boundary abstract-incompatible for existing strategy plugins.
+        legacy = type(self).generate_signals
+        if legacy is not StrategyBase.generate_signals:
+            return legacy(
+                self,
+                date,
+                predictions,
+                price_data=price_data,
+                industry_data=industry_data,
+            )
+        raise NotImplementedError(
+            f"{type(self).__name__} must implement generate_target_weights"
+        )
+
+    def generate_signals(
+        self,
+        date: str,
+        predictions: pd.Series,
+        price_data: Optional[pd.DataFrame] = None,
+        industry_data: Optional[pd.Series] = None,
+    ) -> pd.Series:
+        """旧接口适配器；正式代码应调用 ``generate_target_weights``。"""
+        return self.generate_target_weights(
+            date,
+            predictions,
+            price_data=price_data,
+            industry_data=industry_data,
+        )
 
     def get_positions(self) -> Optional[pd.DataFrame]:
         """获取当前持仓
@@ -85,6 +114,29 @@ class StrategyBase(ABC):
             如果无持仓则返回 None
         """
         return self.positions
+
+    def generate_targets(
+        self,
+        scores: "ScorePanel",
+        market_state: object | None = None,
+        spec: object | None = None,
+        price_panel: pd.DataFrame | None = None,
+        industry_data: pd.Series | None = None,
+    ) -> "TargetWeightPanel":
+        """Canonical ``ScorePanel → TargetWeightPanel`` entry point."""
+        from .runner import generate_target_weight_panel
+
+        strategy_parameters = None
+        if spec is not None:
+            strategy_spec = getattr(spec, "strategy_spec", spec)
+            strategy_parameters = getattr(strategy_spec, "parameters", None)
+        return generate_target_weight_panel(
+            self,
+            scores,
+            price_panel=price_panel,
+            industry_data=industry_data,
+            strategy_parameters=strategy_parameters,
+        )
 
     def update_positions(self, positions: pd.DataFrame) -> None:
         """更新持仓

@@ -1,0 +1,9 @@
+Candidate,Gate,Type,Rule,Observed,Result,source_prior_result
+L20,H1,HARD,label formula and horizon-specific purge audit pass,100 label rows; 5 purged folds,PASS,PASS
+L20,H2,HARD,candidate RankIC > 0,0.028621734914,PASS,PASS
+L20,H3,HARD,95% date-level bootstrap CI lower > 0,-0.000817379177,FAIL,FAIL
+L20,H4,HARD,positive RankIC in >=4/5 years,5/5; worst year 0.002524562,PASS,PASS
+L20,H5,HARD,positive RankIC in 3/3 seeds,3/3; seed std 0.001576654,PASS,PASS
+L20,H6,HARD,candidate RankIC / aligned L5 RankIC >= 0.70,2.326799955,PASS,PASS
+L20,H7,HARD,overall top-bottom decile spread > 0 and positive in >=4/5 years,0.023014949; positive years 5/5,PASS,PASS
+L20,H8,HARD,"coverage >=0.99, score std >0, non-degenerate scores",coverage=1.000000; score_std=0.012540451; unique=265.458,PASS,PASS

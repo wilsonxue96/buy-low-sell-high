@@ -1,0 +1,124 @@
+{
+  "source_run": "experiment_store/slower_horizon_label_v1_20260922_234123",
+  "inference_confirmation": "experiment_store/l20_inference_confirmation_v1_20260923_234240",
+  "source_manifest_status": "COMPLETE",
+  "source_manifest_sha256": "ab8280dc5c9f368abdcb965a20d7cd268baf6179ba1758e680e0d29cc60036da",
+  "source_prediction_sha256": "797dc01bb923ba4f4d9d7ad72dbad9aca6a23ab4ee4054b0920106d3b87f7daa",
+  "copied_prediction_sha256": "797dc01bb923ba4f4d9d7ad72dbad9aca6a23ab4ee4054b0920106d3b87f7daa",
+  "common_dates_sha256": "323f317a35c54e2fdb8829b9b1882ab6306c394d54ebcb196c9d8b1c333c456b",
+  "common_date_count": 1192,
+  "common_date_start": "2021-01-04T00:00:00",
+  "common_date_end": "2025-12-03T00:00:00",
+  "inference_source_artifact_audit": {
+    "status": "PASS",
+    "source_run": "experiment_store/slower_horizon_label_v1_20260922_234123",
+    "source_manifest_hash": "ab8280dc5c9f368abdcb965a20d7cd268baf6179ba1758e680e0d29cc60036da",
+    "common_oof_dates_hash": "323f317a35c54e2fdb8829b9b1882ab6306c394d54ebcb196c9d8b1c333c456b",
+    "n_common_dates": 1192,
+    "expected_common_dates": 1192,
+    "common_date_start": "2021-01-04T00:00:00",
+    "common_date_end": "2025-12-03T00:00:00",
+    "common_date_years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "prediction_hashes": {
+      "L5": "6949d0666f8d31e4cfc876bcf9ffab6e580cb67aa199be3eb97629ebe8362264",
+      "L20": "797dc01bb923ba4f4d9d7ad72dbad9aca6a23ab4ee4054b0920106d3b87f7daa"
+    },
+    "prior_manifest_status": "COMPLETE",
+    "prior_selection": "NO_QUALIFIED_SLOWER_HORIZON",
+    "source_daily_rankic_artifact_present": false,
+    "reproduction_basis": "recomputed from saved OOF predictions and labels; checked against saved common, year, seed, and top-tail summaries",
+    "daily_rankic_reproduction": {
+      "L5": "PASS",
+      "L20": "PASS"
+    },
+    "bootstrap_ci_reproduction": {
+      "L5": "PASS",
+      "L20": "PASS"
+    },
+    "source_artifact_status": "PASS"
+  },
+  "reproduction_comparison": {
+    "rank_ic": {
+      "expected": 0.028621734914,
+      "observed": 0.028621734914092454,
+      "absolute_error": 9.245382237565991e-14,
+      "tolerance": 1e-11,
+      "result": "PASS"
+    },
+    "rank_ic_ir": {
+      "expected": 0.187712,
+      "observed": 0.1877120487800588,
+      "absolute_error": 4.878005879782599e-08,
+      "tolerance": 1e-06,
+      "result": "PASS"
+    },
+    "worst_year_rank_ic": {
+      "expected": 0.002524562,
+      "observed": 0.0025245622686875,
+      "absolute_error": 2.686874997666344e-10,
+      "tolerance": 1e-06,
+      "result": "PASS"
+    },
+    "top_minus_bottom_decile_spread": {
+      "expected": 0.023014949,
+      "observed": 0.023014949474252,
+      "absolute_error": 4.742519987832594e-10,
+      "tolerance": 1e-06,
+      "result": "PASS"
+    },
+    "adjacent_date_rank_autocorrelation": {
+      "expected": 0.912558,
+      "observed": 0.9125578123878438,
+      "absolute_error": 1.8761215614393478e-07,
+      "tolerance": 1e-06,
+      "result": "PASS"
+    },
+    "top5_membership_turnover": {
+      "expected": 0.328967,
+      "observed": 0.3289672544080604,
+      "absolute_error": 2.544080603961163e-07,
+      "tolerance": 1e-06,
+      "result": "PASS"
+    },
+    "bootstrap_ci_lower": {
+      "expected": -0.000817379177,
+      "observed": -0.0008173791768358841,
+      "absolute_error": 1.641158996895653e-13,
+      "tolerance": 1e-12,
+      "result": "PASS"
+    }
+  },
+  "bootstrap_confirmation": {
+    "observed": {
+      "mean": 0.02853168145256167,
+      "std": 0.015041365506141867,
+      "q_0_025": -0.0008173791768358841,
+      "q_0_975": 0.05764388070200152,
+      "fraction_mean_gt_zero": 0.971,
+      "fraction_mean_le_zero": 0.029
+    },
+    "round1": {
+      "horizon": "L20",
+      "bootstrap_mean": 0.0285316814525616,
+      "bootstrap_std": 0.0150413655061418,
+      "q_0_025": -0.0008173791768358,
+      "q_0_975": 0.0576438807020015,
+      "fraction_mean_gt_zero": 0.971,
+      "fraction_mean_ge_zero": 0.971,
+      "fraction_mean_lt_zero": 0.029,
+      "fraction_mean_le_zero": 0.029,
+      "n_resamples": 2000,
+      "block_size": 20,
+      "seed": 20260815,
+      "n_dates": 1192
+    },
+    "corrected_fraction_expression": "float(np.mean(sample_means > 0))",
+    "fraction_nonpositive_expression": "float(np.mean(sample_means <= 0))"
+  }
+}

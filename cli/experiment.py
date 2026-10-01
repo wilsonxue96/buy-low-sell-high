@@ -33,48 +33,18 @@ _REPORT_DIR = None
 
 
 def _init_imports():
-    """延迟加载所有需要的模块"""
+    """延迟加载 logging helpers through normal package imports."""
     global _setup_logger, _log_section, _log_step, _log_result, _log_table, _ensure_standard_dirs, _REPORT_DIR
 
-    # 直接导入需要的函数，避免触发 __init__.py
-    import importlib
-    import importlib.machinery
+    from trading_system import common
 
-    # 创建自定义加载器来处理相对导入
-    class CustomLoader(importlib.machinery.SourceFileLoader):
-        def exec_module(self, module):
-            # 替换模块中的相对导入
-            import os
-            module_dir = os.path.dirname(self.fullpath)
-            module_file = self.fullpath
-
-            # 读取源代码
-            with open(module_file, 'r', encoding='utf-8') as f:
-                source = f.read()
-
-            # 检查是否有相对导入
-            if 'from \\.\\.' in source or 'from \\.' in source:
-                # 对于有相对导入的模块，需要特殊处理
-                pass
-
-            return super().exec_module(module)
-
-    # 直接导入 common.py
-    common_path = str(project_root / "trading_system" / "common.py")
-
-    # 使用 exec 直接执行代码
-    namespace = {'__name__': 'trading_system.common', '__file__': common_path}
-    with open(common_path, 'r', encoding='utf-8') as f:
-        code = f.read()
-    exec(compile(code, common_path, 'exec'), namespace)
-
-    _setup_logger = namespace['setup_logger']
-    _log_section = namespace['log_section']
-    _log_step = namespace['log_step']
-    _log_result = namespace['log_result']
-    _log_table = namespace['log_table']
-    _ensure_standard_dirs = namespace['ensure_standard_dirs']
-    _REPORT_DIR = namespace['REPORT_DIR']
+    _setup_logger = common.setup_logger
+    _log_section = common.log_section
+    _log_step = common.log_step
+    _log_result = common.log_result
+    _log_table = common.log_table
+    _ensure_standard_dirs = common.ensure_standard_dirs
+    _REPORT_DIR = common.REPORT_DIR
 
 
 # 第一次使用时初始化
@@ -127,38 +97,23 @@ _model_store_ns = None
 
 
 def _init_factor_model_stores():
-    """初始化因子和模型存储模块"""
+    """Load legacy stores through normal imports, without source execution."""
     global _factor_store_ns, _model_store_ns, REPORT_DIR
 
     # 设置 REPORT_DIR
     if REPORT_DIR is None:
         REPORT_DIR = project_root / "reports"
 
-    # 加载 factor_store.py
-    factor_path = str(project_root / "trading_system" / "factor_store.py")
-    factor_ns = {'__name__': 'trading_system.factor_store', '__file__': factor_path}
+    from trading_system import factor_store, model_store
 
-    # 添加 FACTOR_STORE 和 ensure_dirs
-    factor_ns['FACTOR_STORE'] = project_root / "factor_store"
-    factor_ns['ensure_dirs'] = lambda *dirs: [d.mkdir(exist_ok=True) for d in dirs]
-
-    with open(factor_path, 'r', encoding='utf-8') as f:
-        code = f.read()
-    exec(compile(code, factor_path, 'exec'), factor_ns)
-
-    _factor_store_ns = factor_ns
-
-    # 加载 model_store.py
-    model_path = str(project_root / "trading_system" / "model_store.py")
-    model_ns = {'__name__': 'trading_system.model_store', '__file__': model_path}
-    model_ns['MODEL_STORE'] = project_root / "model_store"
-    model_ns['ensure_dirs'] = factor_ns['ensure_dirs']
-
-    with open(model_path, 'r', encoding='utf-8') as f:
-        code = f.read()
-    exec(compile(code, model_path, 'exec'), model_ns)
-
-    _model_store_ns = model_ns
+    _factor_store_ns = {
+        "load_latest": factor_store.load_latest,
+        "FACTOR_STORE": factor_store.FACTOR_STORE,
+    }
+    _model_store_ns = {
+        "load_latest": model_store.load_latest,
+        "MODEL_STORE": model_store.MODEL_STORE,
+    }
 
 
 def load_factors():
@@ -361,15 +316,7 @@ def _run_experiment(args):
     # 6. 报告生成
     log_section(logger, "STEP 6: Report Generation")
     try:
-        # 使用 exec 方式加载 report_generator，避免 __init__.py 循环导入问题
-        report_gen_path = str(project_root / "trading_system" / "report_generator.py")
-        report_gen_ns = {'__name__': 'trading_system.report_generator', '__file__': report_gen_path}
-
-        with open(report_gen_path, 'r', encoding='utf-8') as f:
-            code = f.read()
-        exec(compile(code, report_gen_path, 'exec'), report_gen_ns)
-
-        generate_experiment_report = report_gen_ns['generate_experiment_report']
+        from trading_system.report_generator import generate_experiment_report
 
         report_path = generate_experiment_report(
             exp_dir=exp_dir,
@@ -494,42 +441,29 @@ def _show_experiment(args):
 
 
 def _replay_experiment(args):
-    """回放历史实验"""
+    """Replay a verified new artifact; legacy experiment copies are read-only."""
     if not args.run_id:
         print("Error: --run-id required for replay")
         return 1
 
-    run_dir = EXPERIMENT_STORE / args.run_id
-    if not run_dir.exists():
-        print(f"Experiment not found: {run_dir}")
-        return 1
+    from trading_system.backtest.runner import replay_backtest_result
+    from trading_system.store.artifact_store import ArtifactStore
 
-    print(f"Replaying experiment: {args.run_id}")
-
-    # 读取配置
-    config_path = run_dir / "config.json"
-    if not config_path.exists():
-        print("No config found for replay")
-        return 1
-
-    config = json.loads(config_path.read_text(encoding="utf-8"))
-
-    # 创建新的实验目录（基于历史配置）
-    EXPERIMENT_STORE.mkdir(exist_ok=True, parents=True)
-    new_exp_dir = _new_experiment_dir()
-
-    print(f"New experiment directory: {new_exp_dir}")
-
-    # 复制原始配置（标记为 replay）
-    config['replay_of'] = args.run_id
-    _save_experiment_config(new_exp_dir, config)
-
-    print("\nReplaying with configuration from:", args.run_id)
-    print("Note: Full replay requires original data and models to be available.")
-
-    # TODO: 实现完整的实验回放逻辑
-    # - 重新执行数据加载、因子准备、模型预测、策略生成、回测
-
+    store = ArtifactStore(project_root / "artifact_store")
+    try:
+        manifest = store.load_manifest(args.run_id)
+    except FileNotFoundError:
+        print(
+            "Legacy experiment directories are not replayable. "
+            "Use `python -m cli legacy scan` to inventory them, then replay a "
+            "verified artifact-store backtest run."
+        )
+        return 2
+    if manifest.run_type != "backtest":
+        print("Only verified backtest artifacts currently support deterministic replay.")
+        return 2
+    result = replay_backtest_result(store, args.run_id)
+    print(json.dumps(result.artifact.performance, ensure_ascii=False, indent=2, default=str))
     return 0
 
 

@@ -1,0 +1,12 @@
+{
+  "N0": "Frozen R3 reference",
+  "N1": "Rank gap >= 10",
+  "N2": "Maximum 2 discretionary replacements per calendar month",
+  "N3": "Rank gap >= 10 plus maximum 2 replacements per month",
+  "allowed_structures": [
+    "N0_R3_REFERENCE",
+    "N1_RANK_GAP",
+    "N2_REPLACEMENT_BUDGET",
+    "N3_RANK_GAP_PLUS_BUDGET"
+  ]
+}

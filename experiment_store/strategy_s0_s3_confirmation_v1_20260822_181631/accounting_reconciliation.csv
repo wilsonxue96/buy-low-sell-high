@@ -1,0 +1,3 @@
+strategy_id,max_abs_nav_reconciliation_error,mean_abs_nav_reconciliation_error,max_abs_position_value_error,max_abs_cash_equity_error,max_abs_cost_cumulative_error,max_abs_gross_net_error,max_abs_return_reconciliation_error,status
+S0_WEEKLY_TOP5,3.725290298461914e-09,3.037709302288901e-10,1.862645149230957e-09,0.0,3.725290298461914e-09,1.862645149230957e-09,0.0,PASS
+S3_OVERLAPPING_TOP5,3.725290298461914e-09,2.886991322204999e-10,1.862645149230957e-09,0.0,3.725290298461914e-09,3.725290298461914e-09,0.0,PASS

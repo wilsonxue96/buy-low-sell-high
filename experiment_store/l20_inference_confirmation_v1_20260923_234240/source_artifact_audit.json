@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "source_run": "experiment_store/slower_horizon_label_v1_20260922_234123",
+  "source_manifest_hash": "ab8280dc5c9f368abdcb965a20d7cd268baf6179ba1758e680e0d29cc60036da",
+  "common_oof_dates_hash": "323f317a35c54e2fdb8829b9b1882ab6306c394d54ebcb196c9d8b1c333c456b",
+  "n_common_dates": 1192,
+  "expected_common_dates": 1192,
+  "common_date_start": "2021-01-04T00:00:00",
+  "common_date_end": "2025-12-03T00:00:00",
+  "common_date_years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "prediction_hashes": {
+    "L5": "6949d0666f8d31e4cfc876bcf9ffab6e580cb67aa199be3eb97629ebe8362264",
+    "L20": "797dc01bb923ba4f4d9d7ad72dbad9aca6a23ab4ee4054b0920106d3b87f7daa"
+  },
+  "prior_manifest_status": "COMPLETE",
+  "prior_selection": "NO_QUALIFIED_SLOWER_HORIZON",
+  "source_daily_rankic_artifact_present": false,
+  "reproduction_basis": "recomputed from saved OOF predictions and labels; checked against saved common, year, seed, and top-tail summaries",
+  "daily_rankic_reproduction": {
+    "L5": "PASS",
+    "L20": "PASS"
+  },
+  "bootstrap_ci_reproduction": {
+    "L5": "PASS",
+    "L20": "PASS"
+  },
+  "source_artifact_status": "PASS"
+}

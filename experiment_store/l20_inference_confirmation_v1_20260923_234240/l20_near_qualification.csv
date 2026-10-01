@@ -1,0 +1,8 @@
+Metric,Observed,Required,Status
+RankIC,0.028621735,>0,PASS
+Positive years,5/5,>=4/5,PASS
+Positive seeds,3/3,3/3,PASS
+RankIC retention vs L5,2.326800,>=0.70,PASS
+Top-bottom spread,0.023014949; 5/5 years,>0 and >=4/5 years,PASS
+Coverage,1.000000,>=0.99,PASS
+Bootstrap CI lower,-0.000817379177,>0,FAIL

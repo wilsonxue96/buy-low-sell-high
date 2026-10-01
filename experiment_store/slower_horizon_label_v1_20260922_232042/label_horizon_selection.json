@@ -1,0 +1,11 @@
+{
+  "TASK_STATUS": "COMPLETE",
+  "LabelHorizon_v1": "NO_QUALIFIED_SLOWER_HORIZON",
+  "promotion_recommendation": "RETAIN_CURRENT_PRODUCTION",
+  "reason": "Neither L10 nor L20 passed all hard viability gates.",
+  "aligned_control_rank_ic": 0.01230090057898923,
+  "candidate_gate_pass": {
+    "L10": false,
+    "L20": false
+  }
+}

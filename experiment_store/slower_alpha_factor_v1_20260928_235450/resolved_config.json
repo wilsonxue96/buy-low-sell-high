@@ -1,0 +1,54 @@
+{
+  "factor_library": "Alpha158 + AMIHUD20 + IVOL20",
+  "label": "close(t+20) / open(t+1) - 1",
+  "model": "LightGBM Regression",
+  "training_window": "EXPANDING",
+  "parameters": {
+    "objective": "regression",
+    "learning_rate": 0.03,
+    "num_leaves": 31,
+    "max_depth": 6,
+    "min_child_samples": 100,
+    "colsample_bytree": 0.8,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "reg_alpha": 0.1,
+    "reg_lambda": 1.0,
+    "max_estimators": 800,
+    "seeds": [
+      17,
+      42,
+      2026
+    ]
+  },
+  "seeds": [
+    17,
+    42,
+    2026
+  ],
+  "outer_years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "common_oof_dates": 1192,
+  "common_oof_dates_sha256": "323f317a35c54e2fdb8829b9b1882ab6306c394d54ebcb196c9d8b1c333c456b",
+  "preprocessing": "daily median fill -> MAD winsorization -> daily z-score",
+  "neutralization": "frozen prior behavior; disabled",
+  "purge": "last training label_end_date < first validation signal date",
+  "bootstrap": {
+    "block_size": 20,
+    "n_resamples": 2000,
+    "seed": 20260815
+  },
+  "price_lt_100_filter_status": "BLOCKED",
+  "formal_variants": [
+    "B0",
+    "B1 + MOM40_SKIP5",
+    "B2 + ER40",
+    "B3 + HIGH120"
+  ],
+  "candidate_fit_status": "NONE; all canonical candidate implementations unavailable"
+}

@@ -1,0 +1,181 @@
+{
+  "gates": [
+    {
+      "gate_id": "G1",
+      "type": "HARD",
+      "rule": "C1 Net Sharpe > C0 Net Sharpe",
+      "observed": "0.849368 > 0.382553",
+      "result": true,
+      "notes": "delta=0.466816; relative=122.03%"
+    },
+    {
+      "gate_id": "G2",
+      "type": "HARD",
+      "rule": "C1 >= C0 in at least 3/5 years",
+      "observed": "4/5 years; min delta=-0.239566; max delta=0.436746",
+      "result": true,
+      "notes": "mean=0.119255; median=0.065463"
+    },
+    {
+      "gate_id": "G3",
+      "type": "HARD",
+      "rule": "abs(C1 max DD) <= abs(C0 max DD) + 0.02",
+      "observed": "0.400227 <= 0.575086",
+      "result": true,
+      "notes": "magnitude improvement=0.154859"
+    },
+    {
+      "gate_id": "G4",
+      "type": "ADVISORY",
+      "rule": "turnover_ratio C1/C0 < 0.80",
+      "observed": "0.550185",
+      "result": true,
+      "notes": "C0=82.5975; C1=45.4440"
+    },
+    {
+      "gate_id": "G5",
+      "type": "ADVISORY",
+      "rule": "cost_drag_ratio C1/C0 < 1.0",
+      "observed": "0.633849",
+      "result": true,
+      "notes": "C0=1.017309; C1=0.644820"
+    },
+    {
+      "gate_id": "G6",
+      "type": "ADVISORY",
+      "rule": "max positive-year contribution <= 50%",
+      "observed": "52.252235%; dominant_year=2025",
+      "result": false,
+      "notes": "<=50 PASS; 50-70 CAUTION; >70 FAIL/HIGH_CONCENTRATION"
+    },
+    {
+      "gate_id": "G7",
+      "type": "HARD",
+      "rule": "reproduction and NAV/accounting reconciliation pass",
+      "observed": "reproduction=PASS; accounting=PASS,PASS; expiry=PASS; duplicate=True",
+      "result": true,
+      "notes": "trade, holdings, daily returns, NAV and duplicate weights are reconciled"
+    },
+    {
+      "gate_id": "G8",
+      "type": "ADVISORY",
+      "rule": "bootstrap CI lower > 0",
+      "observed": "CI=[-0.00016675, 0.00089706], P(mean>0)=0.9225",
+      "result": false,
+      "notes": "paired 20-day block bootstrap; not converted to HARD"
+    },
+    {
+      "gate_id": "G9",
+      "type": "ADVISORY",
+      "rule": "actual trading activity fits approximately 2-4 trades/month",
+      "observed": "orders/month C0=37.65; C1=52.48",
+      "result": false,
+      "notes": "rebalance events are not counted as trades"
+    },
+    {
+      "gate_id": "H1",
+      "type": "HARD",
+      "rule": "same frozen prediction artifact",
+      "observed": "same_hash=True",
+      "result": true,
+      "notes": "same prediction hash for C0 and C1"
+    },
+    {
+      "gate_id": "H2",
+      "type": "HARD",
+      "rule": "exact S3 definition reproduced",
+      "observed": "two cohorts; 50% current + 50% previous; duplicate weights aggregated",
+      "result": true,
+      "notes": "no cohort-count or weighting search"
+    },
+    {
+      "gate_id": "H3",
+      "type": "HARD",
+      "rule": "accounting reconciliation passes",
+      "observed": "PASS,PASS",
+      "result": true,
+      "notes": "max NAV reconciliation error is reported in accounting_reconciliation.csv"
+    },
+    {
+      "gate_id": "H4",
+      "type": "HARD",
+      "rule": "duplicate/expiry netting passes",
+      "observed": "duplicate=True; expiry=PASS; avoidable_round_trips=0",
+      "result": true,
+      "notes": "no artificial expiry round trips"
+    },
+    {
+      "gate_id": "H5",
+      "type": "HARD",
+      "rule": "no execution/tradability inconsistency",
+      "observed": "PASS,PASS",
+      "result": true,
+      "notes": "constraints are separately reported; executed trades have EXECUTED status"
+    },
+    {
+      "gate_id": "H6",
+      "type": "HARD",
+      "rule": "Net Sharpe > S0",
+      "observed": "0.849368 > 0.382553",
+      "result": true,
+      "notes": "duplicate explicit HARD-gate statement"
+    },
+    {
+      "gate_id": "H7",
+      "type": "HARD",
+      "rule": "at least 3/5 annual net returns >= S0",
+      "observed": "4/5",
+      "result": true,
+      "notes": "duplicate explicit HARD-gate statement"
+    },
+    {
+      "gate_id": "H8",
+      "type": "HARD",
+      "rule": "drawdown magnitude gate passes",
+      "observed": "0.400227 <= 0.575086",
+      "result": true,
+      "notes": "signed drawdown values compared by absolute magnitude"
+    }
+  ],
+  "hard_gates_pass": true,
+  "advisory_flags": {
+    "A1_bootstrap": false,
+    "A2_concentration": false,
+    "A3_lower_turnover": true,
+    "A4_lower_cost_drag": true,
+    "A5_cost_stress": true,
+    "A6_low_frequency_fit": false,
+    "A7_signal_dilution": true,
+    "A8_implementation_complexity": false
+  },
+  "advisory_contradiction": true,
+  "StrategyConfirmation_v1": "INCONCLUSIVE",
+  "promotion_recommendation": "Do not promote S3 or change production aliases; resolve the confirmation uncertainty and rerun this exact task.",
+  "outcome_reason": "All HARD gates pass, but bootstrap certainty, single-year concentration, and operational low-frequency fit are materially contradictory.",
+  "previous_decision_audit": {
+    "PREVIOUS_DRAWDOWN_GATE_BUG": false,
+    "previous_formula": "abs(candidate_max_drawdown) <= abs(baseline_max_drawdown) + 0.02",
+    "unit_test_candidate_-0.40_baseline_-0.55": true,
+    "unit_test_candidate_-0.60_baseline_-0.55": false,
+    "previous_recorded_s3_drawdown_gate": true,
+    "PREVIOUS_DECISION_AUDIT": "INCONSISTENT",
+    "previous_decision_evidence": "S3 passed G1-G3 but was rejected by the recorded concentration gate; the previous prose attributed rejection to G1-G3 without stating that distinction."
+  },
+  "turnover_ratio": 0.5501854932417175,
+  "cost_drag_ratio": 0.6338485300062957,
+  "positive_year_count": 4,
+  "yearly_deltas": {
+    "2021": -0.23956561091969086,
+    "2022": 0.01778790616496806,
+    "2023": 0.31584524806329883,
+    "2024": 0.06546279933909993,
+    "2025": 0.4367462045781063
+  },
+  "max_positive_year_share": 0.5225223450646926,
+  "dominant_year": 2025,
+  "S0_NAV_RECONCILIATION": "PASS",
+  "S3_NAV_RECONCILIATION": "PASS",
+  "S3_DUPLICATE_WEIGHT_NETTING": "PASS",
+  "S3_COHORT_EXPIRY_NETTING": "PASS",
+  "S3_AVOIDABLE_ROUND_TRIPS": 0
+}

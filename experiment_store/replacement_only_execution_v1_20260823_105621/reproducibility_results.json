@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "checks": {
+    "E0_TARGET_WEIGHT_REFERENCE": {
+      "same_orders": true,
+      "same_holdings": true,
+      "same_daily_nav": true,
+      "same_final_nav": true
+    },
+    "E1_REPLACEMENT_ONLY": {
+      "same_orders": true,
+      "same_holdings": true,
+      "same_daily_nav": true,
+      "same_final_nav": true
+    }
+  },
+  "prediction_hash": "f7836e43274d7790f477cf39bd55d38802ad22e33e16a1a3c9cfd976c13daa54"
+}

@@ -1,0 +1,3 @@
+strategy_id,max_abs_reconciliation_error,mean_abs_reconciliation_error,nav_cash_position_cost_return_status,logical_broker_position_status,risk_trim_post_concentration_status
+C0_REPLACEMENT_ONLY_REFERENCE,7.450580596923828e-09,4.2473132425854627e-10,PASS,PASS,PASS
+C1_BREACH_ONLY_GUARD,7.450580596923828e-09,4.454113727646016e-10,PASS,FAIL,FAIL

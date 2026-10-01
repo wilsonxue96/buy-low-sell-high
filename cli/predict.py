@@ -52,6 +52,9 @@ def cmd_signal(args):
 
 
 def main():
+    from trading_system.legacy import print_legacy_notice
+
+    print_legacy_notice()
     parser = argparse.ArgumentParser(
         description="Unified model prediction",
         formatter_class=argparse.RawDescriptionHelpFormatter,

@@ -1,0 +1,7 @@
+scope,year,benchmark_id,rows,valid_returns,coverage
+overall,,CSI300,2430,2429,0.9995884773662551
+year,2021.0,CSI300,243,243,1.0
+year,2022.0,CSI300,242,242,1.0
+year,2023.0,CSI300,242,242,1.0
+year,2024.0,CSI300,242,242,1.0
+year,2025.0,CSI300,243,243,1.0

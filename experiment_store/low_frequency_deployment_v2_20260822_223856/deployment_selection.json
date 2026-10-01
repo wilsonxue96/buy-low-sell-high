@@ -1,0 +1,32 @@
+{
+  "DeploymentStructure_v2": "NO_QUALIFIED_LOW_FREQUENCY_STRUCTURE",
+  "LOW_FREQUENCY_TARGET_INCOMPATIBLE_WITH_CURRENT_SIGNAL_HORIZON": true,
+  "reason": "No deployment-friendly cadence preserved the required economic retention.",
+  "promotion_recommendation": "Do not change production aliases; no cadence is promoted automatically.",
+  "candidate_decisions": [
+    {
+      "strategy_id": "R1_BIWEEKLY_TOP5",
+      "deployment_fit": "FAIL",
+      "return_retention": 1.0640384657168844,
+      "sharpe_retention": 0.9875873114990654,
+      "drawdown_ratio": 1.3179960524886636,
+      "min_alpha_retention_gate": false
+    },
+    {
+      "strategy_id": "R2_FOUR_WEEK_TOP5",
+      "deployment_fit": "FAIL",
+      "return_retention": 0.5774404633283975,
+      "sharpe_retention": 0.49550713148581843,
+      "drawdown_ratio": 1.3529037756130557,
+      "min_alpha_retention_gate": false
+    },
+    {
+      "strategy_id": "R3_BIWEEKLY_OVERLAPPING_TOP5",
+      "deployment_fit": "FAIL",
+      "return_retention": 1.4287525522108397,
+      "sharpe_retention": 1.5161524624245868,
+      "drawdown_ratio": 1.0366199613805078,
+      "min_alpha_retention_gate": true
+    }
+  ]
+}

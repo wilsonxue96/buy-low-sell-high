@@ -1,0 +1,36 @@
+{
+  "C0_Alpha158": {
+    "features": [],
+    "matrix_features": [],
+    "baseline": "Alpha158-only"
+  },
+  "C1_Alpha158_AMIHUD20": {
+    "features": [
+      "AMIHUD20"
+    ],
+    "matrix_features": [
+      "AMIHUD20"
+    ],
+    "baseline": "Alpha158-only"
+  },
+  "C4_Alpha158_LOWRISK": {
+    "features": [
+      "IVOL20"
+    ],
+    "matrix_features": [
+      "IVOL20"
+    ],
+    "baseline": "Alpha158-only"
+  },
+  "C5_Alpha158_AMIHUD20_LOWRISK": {
+    "features": [
+      "AMIHUD20",
+      "IVOL20"
+    ],
+    "matrix_features": [
+      "AMIHUD20",
+      "IVOL20"
+    ],
+    "baseline": "Alpha158-only"
+  }
+}

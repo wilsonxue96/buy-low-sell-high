@@ -1,0 +1,39 @@
+{
+  "TASK_STATUS": "COMPLETE",
+  "TrainingWindow_v3": "EXPANDING",
+  "ConceptDriftEvidence": "NO_CONCEPT_DRIFT_EVIDENCE",
+  "promotion_recommendation": "Do not auto-promote; freeze `EXPANDING` only after governance review.",
+  "reason": "Neither rolling window passed the full paired OOF, bootstrap, cross-year and stability gates.",
+  "gates": {
+    "W1_ROLLING_5Y": {
+      "pooled_increment": false,
+      "bootstrap_lower_gt_zero": false,
+      "positive_years_at_least_4": false,
+      "positive_seeds_at_least_2": false,
+      "worst_year_control": false,
+      "coverage_valid": true,
+      "ranking_stability_control": true,
+      "top_tail_control": true,
+      "positive_year_concentration_at_most_0_5": false,
+      "positive_year_concentration": NaN
+    },
+    "W2_ROLLING_3Y": {
+      "pooled_increment": false,
+      "bootstrap_lower_gt_zero": false,
+      "positive_years_at_least_4": false,
+      "positive_seeds_at_least_2": false,
+      "worst_year_control": false,
+      "coverage_valid": true,
+      "ranking_stability_control": true,
+      "top_tail_control": false,
+      "positive_year_concentration_at_most_0_5": false,
+      "positive_year_concentration": NaN
+    }
+  },
+  "factor_library_frozen": "Alpha158 + AMIHUD20 + IVOL20",
+  "model_family_frozen": "LightGBM Regression",
+  "capacity_frozen": "max_depth=6 / num_leaves=31",
+  "no_dynamic_window": true,
+  "no_production_promotion": true,
+  "next_task": "freeze model training configuration and move to frozen-prediction strategy research"
+}

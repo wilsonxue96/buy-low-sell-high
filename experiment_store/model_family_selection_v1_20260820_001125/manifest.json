@@ -1,0 +1,171 @@
+{
+  "commit": "e99e8b0bdbc38a53f677c38943240eda12bf0d2f",
+  "dirty": true,
+  "schema_version": "model_research_v1",
+  "run_id": "model_family_selection_v1_20260820_001125",
+  "factor_library_run": "experiment_store/factor_library_v2_final_v1_20260819_014306",
+  "factor_library": "Alpha158 + AMIHUD20 + IVOL20",
+  "data_snapshot": {
+    "data_snapshot_id": "snapshot_390b3de97f442212",
+    "spec": {
+      "source": "qlib_csv_data",
+      "start": "2016-01-01",
+      "end": "2025-12-31",
+      "fields": [
+        "open",
+        "close",
+        "high",
+        "low",
+        "volume",
+        "amount",
+        "turnover",
+        "outstanding_share"
+      ],
+      "universe_id": "csi300_static_equity_union",
+      "adjustment": "as_supplied_unverified",
+      "calendar": "cn_stock"
+    },
+    "n_rows": 644196,
+    "n_days": 2430,
+    "n_instruments": 304,
+    "data_hash": "5f28384416e073310dd6ea345fa62ced34c292375566d21769d0ed14d8706305",
+    "universe_hash": "3d6a40b35a586f0b88a6672da7747662257cfecb6650496b125dfc05ca4d70c9",
+    "point_in_time_membership": false,
+    "n_rows_common": 582956,
+    "n_days_common": 2430,
+    "benchmark": {
+      "benchmark_id": "CSI300",
+      "benchmark_name": "CSI 300 Index",
+      "source": "akshare.stock_zh_index_daily_tx",
+      "source_symbol": "sh000300",
+      "price_field": "close",
+      "adjustment": "as_supplied_qfq",
+      "calendar": "cn_stock",
+      "return_formula": "close[t] / close[t-1] - 1",
+      "benchmark_hash": "ab5c408dd1cb2c821bc3e05c07111c91c7accc908437c135c3fdba1c988ec6dd",
+      "benchmark_start": "2016-01-04",
+      "benchmark_end": "2025-12-31",
+      "benchmark_rows": 2430,
+      "benchmark_coverage": 1.0,
+      "first_return_is_nan": true,
+      "missing_dates": 0,
+      "duplicate_dates": 0,
+      "index_hash": "b0b2c07e88758ad26b9cb96cdb0a160916b2a538c73cfb59a13ab4a300bbc210"
+    }
+  },
+  "benchmark": {
+    "benchmark_id": "CSI300",
+    "benchmark_name": "CSI 300 Index",
+    "source": "akshare.stock_zh_index_daily_tx",
+    "source_symbol": "sh000300",
+    "price_field": "close",
+    "adjustment": "as_supplied_qfq",
+    "calendar": "cn_stock",
+    "return_formula": "close[t] / close[t-1] - 1",
+    "benchmark_hash": "ab5c408dd1cb2c821bc3e05c07111c91c7accc908437c135c3fdba1c988ec6dd",
+    "benchmark_start": "2016-01-04",
+    "benchmark_end": "2025-12-31",
+    "benchmark_rows": 2430,
+    "benchmark_coverage": 1.0,
+    "first_return_is_nan": true,
+    "missing_dates": 0,
+    "duplicate_dates": 0,
+    "index_hash": "b0b2c07e88758ad26b9cb96cdb0a160916b2a538c73cfb59a13ab4a300bbc210"
+  },
+  "validation_years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "seeds": [
+    17,
+    42,
+    2026
+  ],
+  "fold_count": 5,
+  "prediction_index_hashes": {
+    "M0_LGBM_Regression": {
+      "2021/17": "001dc9a9c5dd4f72648569a8adfc981105f1bd61ed6c61e53e76a8d4fa3cdd5e",
+      "2021/42": "001dc9a9c5dd4f72648569a8adfc981105f1bd61ed6c61e53e76a8d4fa3cdd5e",
+      "2021/2026": "001dc9a9c5dd4f72648569a8adfc981105f1bd61ed6c61e53e76a8d4fa3cdd5e",
+      "2022/17": "f8811adb3a1a48ece7810af092d5e8c6fee2dfa665e11c96ed59e529168e568e",
+      "2022/42": "f8811adb3a1a48ece7810af092d5e8c6fee2dfa665e11c96ed59e529168e568e",
+      "2022/2026": "f8811adb3a1a48ece7810af092d5e8c6fee2dfa665e11c96ed59e529168e568e",
+      "2023/17": "e1a7130ada34ee40ae3f0471530251abb0d6b1cfe3b75e5a59cab6ff8a9799d7",
+      "2023/42": "e1a7130ada34ee40ae3f0471530251abb0d6b1cfe3b75e5a59cab6ff8a9799d7",
+      "2023/2026": "e1a7130ada34ee40ae3f0471530251abb0d6b1cfe3b75e5a59cab6ff8a9799d7",
+      "2024/17": "77bb2d3c5bd050bc81b5e3b6c3eab2372ce0bebae072524418f3a4cf8fba1c8d",
+      "2024/42": "77bb2d3c5bd050bc81b5e3b6c3eab2372ce0bebae072524418f3a4cf8fba1c8d",
+      "2024/2026": "77bb2d3c5bd050bc81b5e3b6c3eab2372ce0bebae072524418f3a4cf8fba1c8d",
+      "2025/17": "ab3885231263b68b0be317b9e51bcce5424c01c4f3ff0ab055c963c6c52b202f",
+      "2025/42": "ab3885231263b68b0be317b9e51bcce5424c01c4f3ff0ab055c963c6c52b202f",
+      "2025/2026": "ab3885231263b68b0be317b9e51bcce5424c01c4f3ff0ab055c963c6c52b202f"
+    },
+    "M1_Ridge": {
+      "2021/0": "001dc9a9c5dd4f72648569a8adfc981105f1bd61ed6c61e53e76a8d4fa3cdd5e",
+      "2022/0": "f8811adb3a1a48ece7810af092d5e8c6fee2dfa665e11c96ed59e529168e568e",
+      "2023/0": "e1a7130ada34ee40ae3f0471530251abb0d6b1cfe3b75e5a59cab6ff8a9799d7",
+      "2024/0": "77bb2d3c5bd050bc81b5e3b6c3eab2372ce0bebae072524418f3a4cf8fba1c8d",
+      "2025/0": "ab3885231263b68b0be317b9e51bcce5424c01c4f3ff0ab055c963c6c52b202f"
+    },
+    "M2_GAM_Additive": {
+      "2021/0": "001dc9a9c5dd4f72648569a8adfc981105f1bd61ed6c61e53e76a8d4fa3cdd5e",
+      "2022/0": "f8811adb3a1a48ece7810af092d5e8c6fee2dfa665e11c96ed59e529168e568e",
+      "2023/0": "e1a7130ada34ee40ae3f0471530251abb0d6b1cfe3b75e5a59cab6ff8a9799d7",
+      "2024/0": "77bb2d3c5bd050bc81b5e3b6c3eab2372ce0bebae072524418f3a4cf8fba1c8d",
+      "2025/0": "ab3885231263b68b0be317b9e51bcce5424c01c4f3ff0ab055c963c6c52b202f"
+    },
+    "M3_LGBM_LambdaRank": {
+      "2021/17": "001dc9a9c5dd4f72648569a8adfc981105f1bd61ed6c61e53e76a8d4fa3cdd5e",
+      "2021/42": "001dc9a9c5dd4f72648569a8adfc981105f1bd61ed6c61e53e76a8d4fa3cdd5e",
+      "2021/2026": "001dc9a9c5dd4f72648569a8adfc981105f1bd61ed6c61e53e76a8d4fa3cdd5e",
+      "2022/17": "f8811adb3a1a48ece7810af092d5e8c6fee2dfa665e11c96ed59e529168e568e",
+      "2022/42": "f8811adb3a1a48ece7810af092d5e8c6fee2dfa665e11c96ed59e529168e568e",
+      "2022/2026": "f8811adb3a1a48ece7810af092d5e8c6fee2dfa665e11c96ed59e529168e568e",
+      "2023/17": "e1a7130ada34ee40ae3f0471530251abb0d6b1cfe3b75e5a59cab6ff8a9799d7",
+      "2023/42": "e1a7130ada34ee40ae3f0471530251abb0d6b1cfe3b75e5a59cab6ff8a9799d7",
+      "2023/2026": "e1a7130ada34ee40ae3f0471530251abb0d6b1cfe3b75e5a59cab6ff8a9799d7",
+      "2024/17": "77bb2d3c5bd050bc81b5e3b6c3eab2372ce0bebae072524418f3a4cf8fba1c8d",
+      "2024/42": "77bb2d3c5bd050bc81b5e3b6c3eab2372ce0bebae072524418f3a4cf8fba1c8d",
+      "2024/2026": "77bb2d3c5bd050bc81b5e3b6c3eab2372ce0bebae072524418f3a4cf8fba1c8d",
+      "2025/17": "ab3885231263b68b0be317b9e51bcce5424c01c4f3ff0ab055c963c6c52b202f",
+      "2025/42": "ab3885231263b68b0be317b9e51bcce5424c01c4f3ff0ab055c963c6c52b202f",
+      "2025/2026": "ab3885231263b68b0be317b9e51bcce5424c01c4f3ff0ab055c963c6c52b202f"
+    },
+    "M1b_ElasticNet": {
+      "2021/0": "001dc9a9c5dd4f72648569a8adfc981105f1bd61ed6c61e53e76a8d4fa3cdd5e",
+      "2022/0": "f8811adb3a1a48ece7810af092d5e8c6fee2dfa665e11c96ed59e529168e568e",
+      "2023/0": "e1a7130ada34ee40ae3f0471530251abb0d6b1cfe3b75e5a59cab6ff8a9799d7",
+      "2024/0": "77bb2d3c5bd050bc81b5e3b6c3eab2372ce0bebae072524418f3a4cf8fba1c8d",
+      "2025/0": "ab3885231263b68b0be317b9e51bcce5424c01c4f3ff0ab055c963c6c52b202f"
+    }
+  },
+  "task_status": "COMPLETE",
+  "m0_reproduction": {
+    "status": "PASS",
+    "reference_run": "experiment_store/factor_library_v2_final_v1_20260819_014306",
+    "reference_rank_ic": 0.0438049192079533,
+    "reproduced_rank_ic": 0.043804919207953354,
+    "difference": 5.551115123125783e-17,
+    "reference_coverage": 1.0,
+    "reproduced_coverage": 1.0,
+    "checks": {
+      "same_factor_columns_order": true,
+      "same_fold_count": true,
+      "same_seed_count": true,
+      "same_oof_index": true,
+      "prediction_coverage_consistent": true,
+      "rankic_numerically_consistent": true
+    }
+  },
+  "m2_status": "COMPLETED_BINNED_ADDITIVE",
+  "model_family_champion": "M0_LGBM_Regression",
+  "no_factor_change": true,
+  "no_strategy_change": true,
+  "no_production_promotion": true,
+  "query_grouping": "date",
+  "relevance_bins": 5,
+  "missing_value_policy": "native_nan_for_tree; train_only_median_scaling_for_linear_and_additive"
+}

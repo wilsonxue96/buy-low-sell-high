@@ -1,0 +1,61 @@
+{
+  "frozen_prediction": {
+    "source_run": "experiment_store/training_window_concept_drift_v3_20260822_124946",
+    "prediction_hash": "f7836e43274d7790f477cf39bd55d38802ad22e33e16a1a3c9cfd976c13daa54",
+    "prediction_file": "experiment_store/training_window_concept_drift_v3_20260822_124946/prediction_artifacts/W0_EXPANDING.csv.gz",
+    "prediction_file_sha256": "f918857c6856dd6d0235c1a78f9a066d04d0eed6c1df3ab1c07890c19b7904f2"
+  },
+  "T0": {
+    "source_run": "experiment_store/low_frequency_deployment_v2_20260822_224300",
+    "source_manifest_hash": "6ab2c7236423d8b2740b51f858fb8a492a01b3b5a0a578a6b7f9475c8c266522",
+    "prediction_hash": "f7836e43274d7790f477cf39bd55d38802ad22e33e16a1a3c9cfd976c13daa54",
+    "prediction_file_sha256": "f918857c6856dd6d0235c1a78f9a066d04d0eed6c1df3ab1c07890c19b7904f2",
+    "strategy_config_file": "experiment_store/low_frequency_deployment_v2_20260822_224300/resolved_config.json",
+    "strategy_config_hash": "8953a4a24485fe36c7affe240f7a08a2dc2ad26382873ba562efe06f68deea84",
+    "architecture_definition_file": "experiment_store/low_frequency_deployment_v2_20260822_224300/strategy_definitions.json",
+    "architecture_definition_hash": "ee0d74fdf3e885d5d0c49f45d99b898e247606e1b45259a3c82c21ac29402871",
+    "trade_ledger_hash": "fd8d05193a0b645a628835024e39b25c62d1edfe0e89baf854408a760d62d4ba",
+    "daily_nav_hash": "17937eb63c71a565e666e44e0e2987e22ee8e0c6c19a14671afef66d8c8838ba",
+    "daily_returns_hash": "cff8ae429f76d34ec425762cbdb4e4138bd1225ef191047ef94f9e541c01819f"
+  },
+  "T1": {
+    "source_run": "experiment_store/no_trade_zone_budget_v3_20260823_000510",
+    "source_manifest_hash": "354cc31bfb027c965fbda36e9bc7fdef20cb38c0b62d05b71fe4d27261170c2c",
+    "prediction_hash": "f7836e43274d7790f477cf39bd55d38802ad22e33e16a1a3c9cfd976c13daa54",
+    "prediction_file_sha256": "f918857c6856dd6d0235c1a78f9a066d04d0eed6c1df3ab1c07890c19b7904f2",
+    "strategy_config_file": "experiment_store/no_trade_zone_budget_v3_20260823_000510/resolved_config.json",
+    "strategy_config_hash": "9d0b09bcc3327e04db01ccbf2cc04e5de9a3ef4f7c20d1b13d79f2295d0d03cc",
+    "architecture_definition_file": "experiment_store/no_trade_zone_budget_v3_20260823_000510/strategy_definitions.json",
+    "architecture_definition_hash": "16213c0642e606f4155ad3d0356c4792646f0f9af019b86f071ec9c4d5e0e62f",
+    "trade_ledger_hash": "b6bdf5f2331078cde7c6b1d108028f07951c799ceff711e7fea93e8a0e58d036",
+    "daily_nav_hash": "81b77cf81a5c07994a134982152550f6ef572c14a69e28ae6036baa6715773fd",
+    "daily_returns_hash": "069c2e3864a5878c7772ab4dffb1ac81db56a99cf28134ebe22ee8779efa0145"
+  },
+  "T2": {
+    "source_run": "experiment_store/replacement_only_execution_v1_20260823_105621",
+    "source_manifest_hash": "49307a90ad121f28fdc7dbbe29f0e6189d2da548741b7ddb95622a10fed7693a",
+    "prediction_hash": "f7836e43274d7790f477cf39bd55d38802ad22e33e16a1a3c9cfd976c13daa54",
+    "prediction_file_sha256": "f918857c6856dd6d0235c1a78f9a066d04d0eed6c1df3ab1c07890c19b7904f2",
+    "strategy_config_file": "experiment_store/replacement_only_execution_v1_20260823_105621/resolved_config.json",
+    "strategy_config_hash": "b287008bbe3b8ac2995b468e75fcb2dea4dbbaa8c1705ee1a45d2712ad5625f8",
+    "architecture_definition_file": "experiment_store/replacement_only_execution_v1_20260823_105621/execution_definitions.json",
+    "architecture_definition_hash": "85ff1293a21d2536c29eae6be579b13808407c653e30b3fbcee98d1a25069868",
+    "trade_ledger_hash": "6751400cda240c915042a17b342c7f8b1ba396f67e14a36b2c7ac49f22d1f06b",
+    "daily_nav_hash": "7c432882a4361d3dd783734ab9ee9404e1e259dea5f0a7a024ab0f47ce17fcac",
+    "daily_returns_hash": "8def61de247a6e5a49360b49c4ecd1c161ecda3c8083ebdd6e561c40fe77210f"
+  },
+  "T3": {
+    "source_run": "experiment_store/breach_only_concentration_guard_v1_20260903_001814",
+    "source_manifest_hash": "87cdd542e3a2259d235823ef4fc72013c516c2d0318da955069b69b4d7d8ecc1",
+    "prediction_hash": "f7836e43274d7790f477cf39bd55d38802ad22e33e16a1a3c9cfd976c13daa54",
+    "prediction_file_sha256": "f918857c6856dd6d0235c1a78f9a066d04d0eed6c1df3ab1c07890c19b7904f2",
+    "strategy_config_file": "experiment_store/breach_only_concentration_guard_v1_20260903_001814/resolved_config.json",
+    "strategy_config_hash": "6601aa1f7290c0a8c7a0dce9c810a16a6133ccf775d5c0c787ad33392ea8a6bb",
+    "architecture_definition_file": "experiment_store/breach_only_concentration_guard_v1_20260903_001814/execution_definitions.json",
+    "architecture_definition_hash": "da9b88625d97ae6c15df74f7bde5e0a2823fec215cd93d4946c636181064fb31",
+    "trade_ledger_hash": "14233c163e5f6c4011cafab14ec6bffffd8692bde16612bd8c4cb1f14687a869",
+    "daily_nav_hash": "cd7f93813aa039bbbfc8687e03198df6f7544e6603293aaafb3dc76efff6d14c",
+    "daily_returns_hash": "c82b4a5b58705400f82e17aacdd8c2a2bc9228b9473c783a457870399d5a40ee",
+    "risk_trim_ledger_hash": "6344c7e05bcbb0fbe8b72e133f588373fc8593f5e02805b614bb61a6e8943539"
+  }
+}

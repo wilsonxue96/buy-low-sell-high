@@ -1,0 +1,8 @@
+{
+  "C0": "S0_WEEKLY_TOP5: Tuesday-anchor weekly Top5, equal weight, hold until next anchor",
+  "C1": "S3_OVERLAPPING_TOP5: two overlapping Top5 cohorts, 50% current and 50% previous, duplicate weights netted",
+  "allowed_structures": [
+    "S0_WEEKLY_TOP5",
+    "S3_OVERLAPPING_TOP5"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "steady_two_cohort_days": 1200,
+  "steady_start": "2021-01-20T00:00:00",
+  "required_logical_slots_per_cohort": 5,
+  "logical_slot_counts_pass": true,
+  "logical_broker_position_status": "PASS",
+  "checks_pass": true
+}

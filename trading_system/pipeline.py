@@ -11,7 +11,9 @@ Exports:
 from __future__ import annotations
 
 import os
+import re
 import sys
+from dataclasses import asdict
 from datetime import datetime
 from typing import Any, Dict, Optional
 
@@ -24,8 +26,37 @@ if _project_root not in sys.path:
     sys.path.insert(0, _project_root)
 
 from .config import TaskConfig, TaskType, EvalMetric, time_config, resolve_time_config
+from .contracts.artifacts import (
+    DataSnapshotSpec,
+    LabelSpec,
+    ModelRunArtifact,
+    ModelRunSpec,
+    ModelSpec,
+    PredictionSpec,
+    PreprocessSpec,
+    SplitSpec,
+)
+from .contracts.ids import spec_hash
+from .factors.library import (
+    FactorLibraryArtifact,
+    build_library_from_frame,
+    factor_library_from_manifest,
+    load_factor_library,
+    persist_factor_library,
+)
+from .factors.provider import (
+    FactorMatrixResult,
+    FeatureProvider,
+    FeatureProviderDataset,
+    FeatureSelectionDataset,
+    persist_factor_matrix,
+)
+from .factors.registry import FactorRegistry
 from .qlib_setup import init_qlib, create_alpha158_dataset, create_dataset_from_task, create_alpha360_dataset
 from .model_artifact import ModelArtifact, save_artifact, load_model_compat
+from .models.prediction import PredictionResult, build_prediction_result, persist_prediction_result
+from .models.runner import build_model_run_result, persist_model_run, validate_oof_frame
+from .store.artifact_store import ArtifactStore
 from .eval_registry import get_eval_for_task
 from .model_trainer import ic_with_details, rank_ic_with_details  # For dual IC/IR reporting
 
@@ -195,22 +226,52 @@ class TrainPipeline:
         print("=" * 60)
         
         selected_factors = None
+
+        library_override = None
+        if self.task.factor_library_id:
+            artifact_store_path = self.task.metadata.get("artifact_store")
+            if not artifact_store_path:
+                raise RuntimeError(
+                    "factor_library_id requires task.metadata['artifact_store']"
+                )
+            library_override = load_factor_library(
+                ArtifactStore(artifact_store_path),
+                self.task.factor_library_id,
+            )
+            selected_factors = [item.name for item in library_override.definitions]
+            print(
+                f"  [Pipeline] Using immutable factor library: "
+                f"{library_override.library_id} ({len(selected_factors)} factors)"
+            )
         
-        # Check if we have cached selected factors from factor_store
-        if self.task.factor_source is None or self.task.factor_source == "latest":
+        # ``latest`` is retained only for the legacy compatibility path. It
+        # cannot override an explicitly pinned factor-library artifact.
+        if library_override is not None and self.task.factor_source == "latest":
+            raise RuntimeError(
+                "factor_library_id cannot be combined with legacy factor_source='latest'"
+            )
+        if library_override is None and self.task.factor_source == "latest":
             try:
                 selected_factors = _load_selected_factors(self.task)
             except Exception as e:
                 print(f"  Warning: Could not load from factor_store: {e}")
         
-        # Override with explicit selected_factors list if provided
-        if self.task.selected_factors is not None:
+        # Override with an explicit list only when no immutable library was
+        # supplied. A contradictory list must fail rather than silently alter
+        # the pinned library.
+        if self.task.selected_factors is not None and library_override is not None:
+            if tuple(self.task.selected_factors) != tuple(selected_factors or ()):
+                raise RuntimeError(
+                    "selected_factors does not match the pinned factor_library_id"
+                )
+        elif self.task.selected_factors is not None:
             selected_factors = self.task.selected_factors
             print(f"  [Pipeline] Using explicit factor list: {len(selected_factors)} factors")
         
         if selected_factors:
             print(f"  [Pipeline] Training with SELECTED FACTORS: {len(selected_factors)}")
-            print(f"  [Pipeline] Factor source: factor_store (selected)")
+            source = "factor_library_artifact" if library_override else "selected factors"
+            print(f"  [Pipeline] Factor source: {source}")
         else:
             print(f"  [Pipeline] Training with FULL Alpha158 (158 features)")
             print(f"  [Pipeline] Factor source: alpha158_full")
@@ -230,12 +291,46 @@ class TrainPipeline:
         else:
             dataset = create_dataset_from_task(self.task)
 
-        # Log factor source info
-        if selected_factors:
-            print(f"  [Pipeline] Factor source: selected ({len(selected_factors)} factors in factor_store)")
-            print(f"  [Pipeline] Note: Training uses all Alpha158 features; selected factors tracked for reference")
-        else:
-            print(f"  [Pipeline] Factor source: alpha158_full (158 features)")
+        # Resolve a stable library and apply its exact feature ordering. The
+        # current Qlib generator remains the value source; this step only
+        # establishes the contract consumed by model fit/predict.
+        factor_library, factor_matrices = self._resolve_feature_contract(
+            dataset,
+            selected_factors,
+            library_override=library_override,
+        )
+        if factor_library is not None:
+            if not factor_matrices:
+                raise RuntimeError("feature contract did not produce a trainable matrix")
+            data_snapshot_id = next(iter(factor_matrices.values())).artifact.spec.data_snapshot_id
+            dataset = FeatureProviderDataset(
+                dataset,
+                FeatureProvider(),
+                factor_library,
+                data_snapshot_id=data_snapshot_id,
+                preprocessor=_preprocessor_from_spec(factor_library.spec.preprocessing),
+            )
+            print(
+                f"  [Pipeline] Feature contract: {factor_library.library_id} "
+                f"({len(factor_library.definitions)} features)"
+            )
+            artifact_store_path = self.task.metadata.get("artifact_store")
+            if artifact_store_path:
+                contract_store = ArtifactStore(artifact_store_path)
+                snapshot_id = next(
+                    iter(factor_matrices.values())
+                ).artifact.spec.data_snapshot_id
+                persist_factor_library(
+                    factor_library,
+                    contract_store,
+                    data_snapshot_id=snapshot_id,
+                )
+                for matrix in factor_matrices.values():
+                    persist_factor_matrix(
+                        matrix,
+                        contract_store,
+                        parent_artifact_ids=(factor_library.library_id, snapshot_id),
+                    )
 
         # Step 3: Apply preprocessing if enabled
         if self.task.preprocess:
@@ -330,7 +425,7 @@ class TrainPipeline:
             results[best_name]["ls_spread"] = ls_spread
             print(f"    Long-Short Spread: {ls_spread:.4f}")
 
-        if len(model_pool_names) > 1:
+        elif len(model_pool_names) > 1:
             best_name, best_model, results, trained_models = self._train_multi(dataset, eval_func, use_gpu)
             eval_score = results[best_name].get("score") if results[best_name].get("status") == "OK" else None
 
@@ -379,6 +474,62 @@ class TrainPipeline:
         global _last_run_results
         _last_run_results = results.copy()
 
+        model_run_artifact = None
+        if factor_library is not None and factor_matrices:
+            train_matrix = factor_matrices.get("train") or next(iter(factor_matrices.values()))
+            label_spec = LabelSpec(horizon=_label_horizon(self.task))
+            split_spec = SplitSpec(
+                train_start=self.task.train_start,
+                validation_years=(int(self.task.valid_start[:4]),),
+                purge_days=max(5, label_spec.horizon),
+                min_train_days=1,
+            )
+            model_spec = ModelSpec(
+                model_type=str(best_name),
+                objective=str(self.task.objective),
+                parameters={
+                    "model_pool": tuple(self.task.model_pool),
+                    "market": self.task.market,
+                },
+                seeds=(42,),
+                max_estimators=800,
+            )
+            run_spec = ModelRunSpec(
+                factor_matrix_id=train_matrix.artifact.matrix_id,
+                factor_library_id=factor_library.library_id,
+                data_snapshot_id=train_matrix.artifact.spec.data_snapshot_id,
+                label_spec=label_spec,
+                split_spec=split_spec,
+                model_spec=model_spec,
+                feature_names=tuple(definition.name for definition in factor_library.definitions),
+                feature_hash=train_matrix.artifact.spec.columns_hash,
+                preprocessing_hash=spec_hash(factor_library.spec.preprocessing),
+            )
+            oof_predictions = _build_validation_oof(best_model, dataset)
+            oof_index_hash = None
+            if oof_predictions is not None:
+                oof_predictions, oof_index_hash = validate_oof_frame(oof_predictions)
+            model_run_result = build_model_run_result(
+                best_model,
+                run_spec,
+                oof_predictions=oof_predictions,
+                metrics={"validation": results},
+            )
+            model_run_artifact = model_run_result.artifact
+            if oof_index_hash is not None:
+                model_run_artifact = ModelRunArtifact(
+                    spec=model_run_artifact.spec,
+                    outputs=model_run_artifact.outputs,
+                    metrics=model_run_artifact.metrics,
+                    oof_index_hash=oof_index_hash,
+                )
+            artifact_store_path = self.task.metadata.get("artifact_store")
+            if artifact_store_path:
+                model_run_artifact = persist_model_run(
+                    model_run_result,
+                    ArtifactStore(artifact_store_path),
+                )
+
         artifact = ModelArtifact(
             model=best_model,
             model_name=best_name,
@@ -402,10 +553,22 @@ class TrainPipeline:
             metadata={
                 "results": {k: v.get("score") for k, v in results.items()},
                 "model_details": results,
+                "factor_library": factor_library.to_manifest() if factor_library else None,
+                "factor_matrices": {
+                    segment: result.artifact.to_manifest()
+                    for segment, result in factor_matrices.items()
+                },
+                "model_run": asdict(model_run_artifact) if model_run_artifact else None,
             },
+            feature_names=(
+                [definition.name for definition in factor_library.definitions]
+                if factor_library
+                else None
+            ),
+            model_run_id=model_run_artifact.model_run_id if model_run_artifact else None,
         )
 
-        output_path = self.task.output_path or "./model.pkl"
+        output_path = self.task.output_path or "./artifact_store/legacy/model.pkl"
         if self.task.save_artifact:
             save_artifact(artifact, output_path)
             print(f"\n  Model artifact saved: {output_path}")
@@ -417,6 +580,84 @@ class TrainPipeline:
         print(f"  {'=' * 60}")
 
         return artifact
+
+    def _resolve_feature_contract(
+        self,
+        dataset: object,
+        selected_factors: Optional[list[str]],
+        *,
+        library_override: FactorLibraryArtifact | None = None,
+    ) -> tuple[FactorLibraryArtifact | None, dict[str, FactorMatrixResult]]:
+        """Build the P3 feature contract for a tabular Qlib dataset."""
+        if self.task.dataset_type == "alpha360":
+            if selected_factors:
+                raise RuntimeError(
+                    "selected factor libraries are not yet supported for alpha360 sequence data"
+                )
+            print("  [Pipeline] Feature contract deferred for alpha360 sequence dataset")
+            return None, {}
+
+        train_features = dataset.prepare("train", col_set="feature")
+        if not isinstance(train_features, pd.DataFrame):
+            raise RuntimeError("tabular feature contract requires a DataFrame from Qlib")
+        available = {str(column): column for column in train_features.columns}
+        names = tuple(selected_factors or [str(column) for column in train_features.columns])
+        missing = [name for name in names if name not in available]
+        if missing:
+            raise RuntimeError(
+                "selected factors are not present in the dataset feature frame: "
+                f"{missing[:10]}" + (" ..." if len(missing) > 10 else "")
+            )
+
+        selected_frame = train_features.loc[:, [available[name] for name in names]].copy()
+        selected_frame.columns = list(names)
+        if library_override is not None:
+            library = library_override
+            expected_names = tuple(item.name for item in library.definitions)
+            if expected_names != names:
+                raise RuntimeError(
+                    "factor library definition order does not match the selected feature names"
+                )
+        else:
+            registry = FactorRegistry()
+            library = build_library_from_frame(
+                "alpha158_selected" if selected_factors else "alpha158_full",
+                selected_frame,
+                registry,
+                source="alpha158",
+                formula_version="qlib_alpha158_v1",
+                required_fields=("qlib_feature_panel",),
+                preprocessing=PreprocessSpec(
+                    winsorize=self.task.winsorize,
+                    zscore=self.task.zscore,
+                    neutralize_market_cap=self.task.neutralize_market_cap,
+                    neutralize_industry=self.task.neutralize_industry,
+                    missing_policy="median_fill" if self.task.preprocess else "native_missing",
+                ),
+            )
+        snapshot = DataSnapshotSpec(
+            source="qlib",
+            start=self.task.train_start,
+            end=self.task.test_end,
+            fields=("feature_panel",),
+            universe_id=self.task.market,
+            adjustment="qlib_default",
+        )
+        provider = FeatureProvider()
+        matrices: dict[str, FactorMatrixResult] = {}
+        for segment in ("train", "valid", "test"):
+            try:
+                segment_features = dataset.prepare(segment, col_set="feature")
+            except Exception as exc:
+                print(f"  [Pipeline] Skipping unavailable {segment} matrix: {exc}")
+                continue
+            if isinstance(segment_features, pd.DataFrame):
+                matrices[segment] = provider.build_matrix(
+                    segment_features,
+                    library,
+                    data_snapshot_id=snapshot.snapshot_id,
+                )
+        return library, matrices
 
     def _train_multi(self, dataset, eval_func, use_gpu: bool):
         full_pool = get_model_pool(use_gpu=use_gpu, dataset=dataset)
@@ -553,19 +794,16 @@ class TrainPipeline:
 
         label_df = _extract_label(dataset, "valid")
 
-        ensemble_pred = None
-        for name, model, w in ensemble_models:
-            pred = model.predict(dataset, segment="valid")
-            if ensemble_pred is None:
-                ensemble_pred = pred * w
-            else:
-                ensemble_pred = ensemble_pred.add(pred * w, fill_value=0)
+        from .models.ensemble import WeightedEnsembleModel
+
+        ensemble_model = WeightedEnsembleModel(ensemble_models)
+        ensemble_pred = ensemble_model.predict(dataset, segment="valid")
 
         ensemble_score = eval_func(ensemble_pred, label_df)
         names_str = "+".join(f"{n}({w:.2f})" for n, _, w in ensemble_models)
         print(f"  >> Ensemble: {names_str} (score={ensemble_score:.6f})")
 
-        return ensemble_pred, ensemble_score
+        return ensemble_model, ensemble_score
 
 
 # ============================================================================
@@ -581,6 +819,7 @@ class PredictPipeline:
         self.model = None
         self.artifact: Optional[ModelArtifact] = None
         self.predictions: Optional[pd.Series] = None
+        self.prediction_result: Optional[PredictionResult] = None
 
     def run(self) -> pd.Series:
         self.model, self.artifact = load_model_compat(self.model_path)
@@ -602,10 +841,59 @@ class PredictPipeline:
             )
             dataset = create_dataset_from_task(task)
 
+        library = _library_from_model_artifact(self.artifact)
+        if library is not None:
+            matrix_manifests = (self.artifact.metadata if self.artifact else {}).get(
+                "factor_matrices", {}
+            )
+            snapshot_id = _snapshot_id_from_matrix_manifests(matrix_manifests)
+            dataset = FeatureProviderDataset(
+                dataset,
+                FeatureProvider(),
+                library,
+                data_snapshot_id=snapshot_id,
+                expected_feature_hash=_feature_hash_from_artifact(self.artifact),
+                expected_preprocessing_hash=_preprocessing_hash_from_artifact(self.artifact),
+                preprocessor=_preprocessor_from_spec(library.spec.preprocessing),
+            )
+        elif self.artifact and self.artifact.feature_names:
+            # Legacy-compatible fallback for artifacts created before the
+            # factor-library manifest was added.
+            dataset = FeatureSelectionDataset(dataset, self.artifact.feature_names)
+
         result = self.model.predict(dataset, segment="test")
         if result is None:
             raise RuntimeError("Model returned None predictions")
         self.predictions = result
+        return result
+
+    def run_prediction_artifact(
+        self,
+        store: ArtifactStore | None = None,
+    ) -> PredictionResult:
+        """Materialize the model output at the stable PredictionArtifact boundary."""
+        predictions = self.run()
+        if self.artifact is None or not self.artifact.model_run_id:
+            raise RuntimeError("model artifact has no model_run_id; legacy models cannot materialize predictions")
+        matrix_manifests = (self.artifact.metadata or {}).get("factor_matrices", {})
+        snapshot_id = _snapshot_id_from_matrix_manifests(matrix_manifests)
+        feature_hash = _feature_hash_from_artifact(self.artifact)
+        if not feature_hash:
+            raise RuntimeError("model artifact has no feature hash")
+        dates = pd.DatetimeIndex(predictions.index.get_level_values("datetime"))
+        spec = PredictionSpec(
+            model_run_id=self.artifact.model_run_id,
+            data_snapshot_id=snapshot_id,
+            segment="test",
+            start=str(dates.min().date()),
+            end=str(dates.max().date()),
+            feature_hash=feature_hash,
+        )
+        result = build_prediction_result(predictions, spec)
+        if store is not None:
+            persisted = persist_prediction_result(result, store)
+            result = PredictionResult(panel=result.panel, artifact=persisted)
+        self.prediction_result = result
         return result
 
     def get_latest_rank(self, top_n: int = 50) -> pd.DataFrame:
@@ -630,6 +918,34 @@ class PredictPipeline:
 # ============================================================================
 # 信号生成与回测
 # ============================================================================
+
+
+def _build_validation_oof(model: object, dataset: object) -> pd.DataFrame | None:
+    """Build a compact validation OOF table when a Qlib model exposes panels."""
+    try:
+        predictions = model.predict(dataset, segment="valid")
+        labels = _extract_label(dataset, "valid")
+        if not isinstance(predictions, pd.Series) or not isinstance(labels, pd.Series):
+            return None
+        common = predictions.index.intersection(labels.index)
+        prediction = predictions.reindex(common).astype(float)
+        label = labels.reindex(common).astype(float)
+        valid = prediction.notna() & label.notna()
+        common = common[valid.to_numpy()]
+        if not len(common) or not isinstance(common, pd.MultiIndex):
+            return None
+        return pd.DataFrame(
+            {
+                "fold": "valid",
+                "seed": 42,
+                "date": common.get_level_values(0),
+                "instrument": common.get_level_values(1).astype(str),
+                "prediction": prediction.loc[common].to_numpy(),
+                "label": label.loc[common].to_numpy(),
+            }
+        )
+    except (AttributeError, KeyError, TypeError, ValueError, RuntimeError):
+        return None
 
 def generate_signals(
     factor_names: list[str],
@@ -678,6 +994,23 @@ def generate_signals(
             segments={"test": (start_date or "2023-01-01", end_date or "2024-12-31")},
         )
 
+        library = _library_from_model_artifact(artifact)
+        if library is not None:
+            matrix_manifests = (artifact.metadata if artifact else {}).get(
+                "factor_matrices", {}
+            )
+            dataset = FeatureProviderDataset(
+                dataset,
+                FeatureProvider(),
+                library,
+                data_snapshot_id=_snapshot_id_from_matrix_manifests(matrix_manifests),
+                expected_feature_hash=_feature_hash_from_artifact(artifact),
+                expected_preprocessing_hash=_preprocessing_hash_from_artifact(artifact),
+                preprocessor=_preprocessor_from_spec(library.spec.preprocessing),
+            )
+        elif artifact and artifact.feature_names:
+            dataset = FeatureSelectionDataset(dataset, artifact.feature_names)
+
         # 生成预测
         predictions = model.predict(dataset, segment="test")
         return predictions
@@ -688,6 +1021,69 @@ def generate_signals(
         traceback.print_exc()
 
     return pd.DataFrame()
+
+
+def _library_from_model_artifact(
+    artifact: Optional[ModelArtifact],
+) -> FactorLibraryArtifact | None:
+    if artifact is None:
+        return None
+    manifest = artifact.metadata.get("factor_library") if artifact.metadata else None
+    if not isinstance(manifest, dict):
+        return None
+    try:
+        return factor_library_from_manifest(manifest)
+    except ValueError as exc:
+        raise RuntimeError(f"invalid model factor-library contract: {exc}") from exc
+
+
+def _feature_hash_from_artifact(artifact: Optional[ModelArtifact]) -> str | None:
+    if artifact is None or not artifact.metadata:
+        return None
+    model_run = artifact.metadata.get("model_run")
+    if isinstance(model_run, dict):
+        return str(model_run.get("spec", {}).get("feature_hash") or "") or None
+    return None
+
+
+def _preprocessing_hash_from_artifact(artifact: Optional[ModelArtifact]) -> str | None:
+    if artifact is None or not artifact.metadata:
+        return None
+    model_run = artifact.metadata.get("model_run")
+    if isinstance(model_run, dict):
+        value = model_run.get("spec", {}).get("preprocessing_hash")
+        return str(value) if value else None
+    return None
+
+
+def _snapshot_id_from_matrix_manifests(manifests: object) -> str:
+    if isinstance(manifests, dict):
+        for manifest in manifests.values():
+            if isinstance(manifest, dict):
+                spec = manifest.get("spec")
+                if isinstance(spec, dict) and spec.get("data_snapshot_id"):
+                    return str(spec["data_snapshot_id"])
+    return "unknown"
+
+
+def _label_horizon(task: TaskConfig) -> int:
+    """Infer the configured forward horizon for model lineage."""
+    if not task.label_expr:
+        return 1
+    matches = re.findall(r"-([0-9]+)", str(task.label_expr))
+    return int(matches[0]) if matches else 1
+
+
+def _preprocessor_from_spec(spec: PreprocessSpec) -> object:
+    from .factors.preprocess import FactorPreprocessor
+
+    return FactorPreprocessor(
+        winsorize=spec.winsorize,
+        zscore=spec.zscore,
+        median_fill=spec.missing_policy == "median_fill",
+        neutralize_market_cap=spec.neutralize_market_cap,
+        neutralize_industry=spec.neutralize_industry,
+    )
 
 
 def run_backtest(

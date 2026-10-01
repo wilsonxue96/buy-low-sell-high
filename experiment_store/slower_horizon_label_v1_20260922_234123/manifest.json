@@ -1,0 +1,41 @@
+{
+  "experiment": "slower_horizon_label_qualification_v1",
+  "created_at": "2026-09-22T23:56:09.770460",
+  "git": {
+    "commit": "e99e8b0bdbc38a53f677c38943240eda12bf0d2f",
+    "dirty": true
+  },
+  "task_status": "COMPLETE",
+  "selection": "NO_QUALIFIED_SLOWER_HORIZON",
+  "artifact_files": [
+    "best_iterations.csv",
+    "bootstrap_rankic.csv",
+    "common_oof_dates.csv",
+    "data_snapshot_manifest.json",
+    "feature_importance.csv",
+    "label_audit.csv",
+    "label_definitions.json",
+    "label_horizon_selection.json",
+    "legacy_vs_aligned_l5.csv",
+    "metrics_summary.csv",
+    "model_complexity.csv",
+    "prediction_overlap.csv",
+    "prediction_persistence.csv",
+    "predictions_L10.csv.gz",
+    "predictions_L20.csv.gz",
+    "predictions_L5.csv.gz",
+    "purge_audit.csv",
+    "qualification_gate_matrix.csv",
+    "report.md",
+    "resolved_config.json",
+    "seed_metrics.csv",
+    "seed_summary.csv",
+    "top_tail_diagnostics.csv",
+    "year_metrics.csv"
+  ],
+  "feature_count": 159,
+  "feature_order_sha256": "b0f7c22b05396dc68a2ad29442d77b8f95c3a61a5e78ddb1befab660be0b7760",
+  "raw_snapshot_hash": "e372ef7321ca696d8c61bc6f1b8c0a0a4358aa79280b9808d7a2575c57fee198",
+  "common_oof_date_count": 1192,
+  "price_lt_100_filter_status": "BLOCKED"
+}

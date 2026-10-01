@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "reference_run": "experiment_store/lgbm_capacity_qualification_v2_20260820_233516",
+  "reference_rank_ic": 0.0438049192079533,
+  "reproduced_rank_ic": 0.043804919207953354,
+  "difference": 5.551115123125783e-17,
+  "reference_coverage": 1.0,
+  "reproduced_coverage": 1.0,
+  "checks": {
+    "same_factor_columns_order": true,
+    "same_outer_oof_index": true,
+    "same_seed_set": true,
+    "same_best_iterations": true,
+    "prediction_coverage_consistent": true,
+    "rankic_numerically_consistent": true,
+    "same_window_oof_index": true
+  }
+}

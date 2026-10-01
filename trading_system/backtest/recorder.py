@@ -29,6 +29,7 @@ class BacktestRecorder:
     equity_curve: List[Dict] = field(default_factory=list)
     positions_history: List[Dict] = field(default_factory=list)
     trades: List[Dict] = field(default_factory=list)
+    constraint_events: List[Dict] = field(default_factory=list)
 
     def record_equity(
         self,
@@ -79,6 +80,7 @@ class BacktestRecorder:
         volume: int,
         amount: float,
         cost: float,
+        realized_pnl: float = 0.0,
     ) -> None:
         """记录交易
 
@@ -100,8 +102,24 @@ class BacktestRecorder:
                 "volume": volume,
                 "amount": amount,
                 "cost": cost,
+                "realized_pnl": realized_pnl,
             }
         )
+
+    def record_constraint(
+        self,
+        date: str,
+        instrument: str,
+        action: str,
+        reason: str,
+    ) -> None:
+        """Record a rejected or constrained order for auditability."""
+        self.constraint_events.append({
+            "date": date,
+            "instrument": instrument,
+            "action": action,
+            "reason": reason,
+        })
 
     def to_dataframes(self) -> Dict[str, pd.DataFrame]:
         """转换为 pandas DataFrame
@@ -135,6 +153,7 @@ class BacktestRecorder:
                     "volume",
                     "amount",
                     "cost",
+                    "realized_pnl",
                 ]
             )
 
@@ -148,6 +167,11 @@ class BacktestRecorder:
         else:
             result["positions"] = pd.DataFrame()
 
+        result["constraint_events"] = pd.DataFrame(
+            self.constraint_events,
+            columns=["date", "instrument", "action", "reason"],
+        )
+
         return result
 
     def clear(self) -> None:
@@ -155,3 +179,4 @@ class BacktestRecorder:
         self.equity_curve.clear()
         self.positions_history.clear()
         self.trades.clear()
+        self.constraint_events.clear()

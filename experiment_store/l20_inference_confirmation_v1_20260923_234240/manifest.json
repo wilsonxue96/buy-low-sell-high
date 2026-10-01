@@ -1,0 +1,32 @@
+{
+  "experiment": "l20_inference_confirmation_v1",
+  "run_id": "l20_inference_confirmation_v1_20260923_234240",
+  "created_at": "2026-09-23T23:42:40",
+  "git": {
+    "commit": "e99e8b0bdbc38a53f677c38943240eda12bf0d2f",
+    "dirty": true
+  },
+  "task_status": "COMPLETE",
+  "selection": "NOT_QUALIFIED",
+  "source_run": "experiment_store/slower_horizon_label_v1_20260922_234123",
+  "source_manifest_hash": "ab8280dc5c9f368abdcb965a20d7cd268baf6179ba1758e680e0d29cc60036da",
+  "common_oof_date_count": 1192,
+  "artifact_files": [
+    "bootstrap_ci_reproduction.json",
+    "bootstrap_probability_audit.json",
+    "bootstrap_sample_means.csv",
+    "bootstrap_summary.csv",
+    "common_oof_dates.csv",
+    "daily_rankic_L20.csv",
+    "daily_rankic_L5.csv",
+    "daily_rankic_hashes.json",
+    "l20_inference_decision.json",
+    "l20_near_qualification.csv",
+    "prior_gate_reproduction.csv",
+    "report.md",
+    "resolved_config.json",
+    "source_artifact_audit.json",
+    "three_round_closure_plan.json"
+  ],
+  "promotion_recommendation": "RETAIN_CURRENT_PRODUCTION"
+}

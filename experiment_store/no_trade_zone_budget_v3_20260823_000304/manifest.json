@@ -1,0 +1,59 @@
+{
+  "commit": "e99e8b0bdbc38a53f677c38943240eda12bf0d2f",
+  "dirty": true,
+  "schema_version": "no_trade_zone_budget_v3",
+  "run_id": "no_trade_zone_budget_v3_20260823_000304",
+  "task_status": "COMPLETE",
+  "prediction_hash": "f7836e43274d7790f477cf39bd55d38802ad22e33e16a1a3c9cfd976c13daa54",
+  "allowed_structures": [
+    "N0_R3_REFERENCE",
+    "N1_RANK_GAP",
+    "N2_REPLACEMENT_BUDGET",
+    "N3_RANK_GAP_PLUS_BUDGET"
+  ],
+  "r3_reproduction_status": "PASS",
+  "reproducibility_status": "PASS",
+  "accounting_status": {
+    "N0_R3_REFERENCE": "PASS",
+    "N1_RANK_GAP": "PASS",
+    "N2_REPLACEMENT_BUDGET": "PASS",
+    "N3_RANK_GAP_PLUS_BUDGET": "PASS"
+  },
+  "cohort_expiry_status": {
+    "N0_R3_REFERENCE": true,
+    "N1_RANK_GAP": true,
+    "N2_REPLACEMENT_BUDGET": true,
+    "N3_RANK_GAP_PLUS_BUDGET": true
+  },
+  "PRICE_LT_100_FILTER_STATUS": "BLOCKED",
+  "NoTradeStructure_v3": "NO_QUALIFIED_NO_TRADE_STRUCTURE",
+  "reason": "No fixed rank-gap/budget structure achieved deployment fit with the preregistered economic gates.",
+  "promotion_recommendation": "Close the strategy-level trade-suppression search; run a separately preregistered slower-horizon alpha/label study.",
+  "candidate_decisions": [
+    {
+      "strategy_id": "N1_RANK_GAP",
+      "deployment_fit": "FAIL",
+      "return_retention": 0.9664420476112539,
+      "sharpe_retention": 0.9638640917176214,
+      "drawdown_ratio": 0.9294251417353061,
+      "hard_economic_retention_gate": true
+    },
+    {
+      "strategy_id": "N2_REPLACEMENT_BUDGET",
+      "deployment_fit": "FAIL",
+      "return_retention": 1.0859119772671313,
+      "sharpe_retention": 1.1517958739091227,
+      "drawdown_ratio": 0.7039942686466236,
+      "hard_economic_retention_gate": true
+    },
+    {
+      "strategy_id": "N3_RANK_GAP_PLUS_BUDGET",
+      "deployment_fit": "FAIL",
+      "return_retention": 1.0859119772671313,
+      "sharpe_retention": 1.1517958739091227,
+      "drawdown_ratio": 0.7039942686466236,
+      "hard_economic_retention_gate": true
+    }
+  ],
+  "no_production_alias_change": true
+}

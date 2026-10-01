@@ -1,0 +1,5 @@
+candidate,source_status,prediction_hash_match,saved_deterministic_reproduction,daily_nav_return_integrity,accounting_reconciliation,daily_nav_rows,daily_nav_unique_dates,trade_count,result
+T0_R3_BIWEEKLY_OVERLAPPING_TOP5,COMPLETE,True,True,True,PASS,1212,1212,1659,PASS
+T1_N2_REPLACEMENT_BUDGET_TARGET_WEIGHT,COMPLETE,True,True,True,PASS,1212,1212,1231,PASS
+T2_E1_REPLACEMENT_ONLY,COMPLETE,True,True,True,FAIL,1212,1212,246,PASS
+T3_C1_BREACH_ONLY_CONCENTRATION_GUARD,COMPLETE,True,True,True,FAIL,1212,1212,326,PASS

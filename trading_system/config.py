@@ -20,7 +20,8 @@ class DataConfig:
     QLIB_DIR: str = os.path.expanduser("~/.qlib/qlib_data/cn_data")
     RAW_DIR: str = "./raw_stock_data"
     CSV_DIR: str = "./qlib_csv_data"
-    MODEL_PATH: str = "./model.pkl"
+    # Compatibility model path; new model runs live under artifact_store/runs.
+    MODEL_PATH: str = "./artifact_store/legacy/model.pkl"
     SIGNALS_OUTPUT: str = "./signals_output.csv"
 
 
@@ -111,6 +112,8 @@ class TaskConfig:
     # Factor selection (NEW)
     factor_source: Optional[str] = None  # "latest", "selected", "custom", or None (use all)
     selected_factors: Optional[list[str]] = None  # Custom factor list
+    # Explicit immutable factor-library artifact for formal training runs.
+    factor_library_id: Optional[str] = None
     
     # Preprocessing options (NEW)
     preprocess: bool = True

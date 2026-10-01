@@ -1,0 +1,5 @@
+strategy_id,average_orders_per_month,median_orders_per_month,months_le_4_orders,average_unique_names_per_month,median_unique_names_per_month,average_notional_turnover_per_month,average_full_exit_entry_events_per_month,months_orders_0_2,months_orders_3_4,months_orders_5_8,months_orders_9_12,months_orders_gt12,months_unique_0_2,months_unique_3_4,months_unique_5_8,months_unique_gt8
+R0_WEEKLY_S3,52.483333333333334,53.0,0,23.616666666666667,25.0,59719536.341818966,4.25,0,0,0,0,60,0,0,0,60
+R1_BIWEEKLY_TOP5,19.366666666666667,18.5,0,13.55,13.0,51520007.98252225,2.1166666666666667,0,0,0,1,59,0,0,0,60
+R2_FOUR_WEEK_TOP5,9.8,9.0,1,9.316666666666666,9.0,20377260.70323507,1.05,1,0,14,40,5,1,0,14,45
+R3_BIWEEKLY_OVERLAPPING_TOP5,27.65,26.5,0,17.35,17.0,44126159.93098378,2.1166666666666667,0,0,0,0,60,0,0,0,60

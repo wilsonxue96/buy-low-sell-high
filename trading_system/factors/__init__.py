@@ -9,6 +9,12 @@ from .preprocess import FactorPreprocessor
 
 # AlphaPulse (formerly CustomFactors) - First wave of proprietary A-share factors
 from .alpha_pulse import AlphaPulseGenerator
+from .challenger import (
+    ChallengerConfig,
+    ChallengerFactorGenerator,
+    FAMILY_FEATURES,
+    factor_definitions,
+)
 # QuantEdge (formerly NewFactorGroups) - Second wave of proprietary A-share factors
 from .quant_edge import QuantEdgeGenerator
 
@@ -27,8 +33,46 @@ __all__ = [
     "FactorPreprocessor",
     # New names
     "AlphaPulseGenerator",
+    "ChallengerConfig",
+    "ChallengerFactorGenerator",
+    "FAMILY_FEATURES",
+    "factor_definitions",
     "QuantEdgeGenerator",
     # Backward compatibility
     "CustomFactorGenerator",
     "NewFactorGenerator",
+]
+from .library import (
+    FactorLibraryArtifact,
+    build_factor_library,
+    build_library_from_frame,
+    factor_library_from_manifest,
+    load_factor_library,
+    persist_factor_library,
+)
+from .provider import (
+    FactorMatrixResult,
+    FeatureProvider,
+    FeatureProviderDataset,
+    FeatureProviderError,
+    FeatureMatrixCache,
+    FeatureSelectionDataset,
+)
+from .registry import FactorRegistry, FactorRegistryError
+
+__all__ = [
+    "FactorLibraryArtifact",
+    "FactorMatrixResult",
+    "FactorRegistry",
+    "FactorRegistryError",
+    "FeatureProvider",
+    "FeatureProviderDataset",
+    "FeatureProviderError",
+    "FeatureMatrixCache",
+    "FeatureSelectionDataset",
+    "build_factor_library",
+    "build_library_from_frame",
+    "factor_library_from_manifest",
+    "load_factor_library",
+    "persist_factor_library",
 ]

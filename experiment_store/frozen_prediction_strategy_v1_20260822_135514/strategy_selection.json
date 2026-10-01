@@ -1,0 +1,37 @@
+{
+  "TASK_STATUS": "COMPLETE",
+  "StrategyStructure_v1": "S0_WEEKLY_TOP5",
+  "gates": {
+    "S1_WEEKLY_TOP10": {
+      "net_sharpe_ge_s0": false,
+      "at_least_3_of_5_years_net_return_ge_s0": false,
+      "max_drawdown_within_2pp": true,
+      "no_single_year_explains_most_advantage": false,
+      "positive_year_advantage_concentration": 1.0,
+      "positive_years": 1,
+      "qualifies": false
+    },
+    "S2_BUFFERED_TOP5": {
+      "net_sharpe_ge_s0": false,
+      "at_least_3_of_5_years_net_return_ge_s0": true,
+      "max_drawdown_within_2pp": false,
+      "no_single_year_explains_most_advantage": false,
+      "positive_year_advantage_concentration": 0.8395511493719842,
+      "positive_years": 3,
+      "qualifies": false
+    },
+    "S3_OVERLAPPING_TOP5": {
+      "net_sharpe_ge_s0": true,
+      "at_least_3_of_5_years_net_return_ge_s0": true,
+      "max_drawdown_within_2pp": true,
+      "no_single_year_explains_most_advantage": false,
+      "positive_year_advantage_concentration": 0.5225223450646926,
+      "positive_years": 4,
+      "qualifies": false
+    }
+  },
+  "reason": "No challenger passed all preregistered net Sharpe, cross-year and drawdown gates; retain the simplest reference structure.",
+  "promotion_recommendation": "Do not auto-promote; freeze `S0_WEEKLY_TOP5` only after governance review.",
+  "no_production_alias_change": true,
+  "next_task": "run one controlled rebalance-frequency / execution-cost sensitivity task"
+}
