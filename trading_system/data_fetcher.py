@@ -72,7 +72,7 @@ def parse_pool(pool_spec: str) -> List[str]:
             all_codes.extend(pool_name.split(","))
 
     # 去重
-    return list(set(all_codes))
+    return sorted(set(all_codes))
 
 
 def _download_single_stock(
@@ -80,7 +80,8 @@ def _download_single_stock(
     raw_dir: str,
     start_date: str,
     end_date: str,
-    max_retry: int = 3
+    max_retry: int = 3,
+    incremental: bool = False,
 ) -> bool:
     """
     下载单只股票数据（内部函数）
@@ -123,7 +124,15 @@ def _download_single_stock(
                 )
 
             if df is not None and not df.empty:
-                df.to_csv(out_path, index=False)
+                if incremental and os.path.exists(out_path):
+                    historical = pd.read_csv(out_path)
+                    df = pd.concat([historical, df], ignore_index=True)
+                    df["date"] = pd.to_datetime(df["date"])
+                    df = df.drop_duplicates("date", keep="last").sort_values("date")
+                    df["date"] = df["date"].dt.strftime("%Y-%m-%d")
+                temporary = out_path + ".tmp"
+                df.to_csv(temporary, index=False)
+                os.replace(temporary, out_path)
                 return True
 
             return False
@@ -171,34 +180,30 @@ def download_all(
 
     for i, code in enumerate(codes):
         out_path = os.path.join(raw_dir, f"{code}.csv")
+        existed = os.path.exists(out_path)
 
         # 增量模式：跳过已存在且最新的文件
-        if incremental and os.path.exists(out_path):
+        if incremental and existed:
             try:
                 existing = pd.read_csv(out_path)
                 if not existing.empty and "date" in existing.columns:
                     last_date = pd.to_datetime(existing["date"]).max()
-                    days_old = (pd.Timestamp.now() - last_date).days
-                    if days_old <= 2:
+                    if last_date >= pd.Timestamp(end_date):
                         skipped_count += 1
                         if (i + 1) % 50 == 0:
                             print(f"  [{i+1}/{total}] new={new_count} updated={updated_count} skipped={skipped_count}")
                         continue
-                    # 增量下载：从last_date+1开始
-                    start_date = (last_date + pd.Timedelta(days=1)).strftime("%Y%m%d")
-                else:
-                    # 文件为空或格式错误，重新下载
-                    start_date = time_config.DEFAULT_START
+                    # QFQ corporate actions can rebase historical prices, so
+                    # refresh the full configured history for each stale name.
             except Exception:
-                # 读取失败，重新下载
-                start_date = time_config.DEFAULT_START
-        else:
-            start_date = time_config.DEFAULT_START
+                pass
 
         # 执行下载
-        success = _download_single_stock(code, raw_dir, start_date, end_date)
+        success = _download_single_stock(
+            code, raw_dir, start_date, end_date, incremental=incremental,
+        )
         if success:
-            if incremental and os.path.exists(out_path):
+            if incremental and existed:
                 # 增量模式下，文件已存在且成功下载新数据 → 算作更新
                 updated_count += 1
             else:
@@ -490,6 +495,4 @@ def update_data(
         print("\n[3/3] Skipped binary conversion")
 
     print("\nDone.")
-    print("Next steps:")
-    print("  - Run 'python -m cli.model_cli train' to train model")
-    print("  - Or run 'python -m cli.stock pick' to generate predictions")
+    print("For the selected T3 workflow: python -m cli.t3 score --help")

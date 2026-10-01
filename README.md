@@ -1,91 +1,36 @@
-# A股量化信号平台 v4.2
+# T3 A 股每日选股与交易计划
 
-基于 Qlib 的 A 股横截面股票排序系统，支持因子选择、模型训练、回测的完整流程。
+本项目最终选择 T3：CSI300 股票池，`Alpha158 + AMIHUD20 + IVOL20`，LightGBM 回归三种子评分，双周周二刷新两个重叠的 Top5 cohort，每自然月最多两次自主替换。持仓自然漂移；单股超过 25% 或前三大合计超过 50% 时，仅生成减仓指令。
 
-## 快速开始
+**日常入口：`python -m cli.t3`。** 它更新数据、生成排名、判断买卖、记录成交；不连接券商，也不提交订单。收盘后形成的指令标记为 `NEXT_TRADING_OPEN`。历史 T3 回测的同收盘风险成交存在 S8 时序缺陷，不能把其收益直接视作当前日常流程的收益。
 
-**[QUICK_START.md](QUICK_START.md)** — 5分钟上手指南，按操作顺序介绍。
+## 首次准备
 
 ```bash
-# 1. 环境检查
 conda activate trade
-python -m cli.env
-
-# 2. 统一产物与运行入口
-python -m cli --help
-
-# 3. 查看新 artifact 运行
-python -m cli run list --status completed
-
-# 4. 需要回放时使用固定 backtest artifact ID
-python -m cli run replay <backtest_run_id>
+python -m cli.t3 update-data --date <首次运行交易日>
+python -m cli.t3 init --date <前一交易日> --cash 10000000
 ```
 
-## 系统架构
+已交付的 `model_store/t3_final/` 可直接评分。重训命令 `python -m cli.t3 train` 使用冻结因子矩阵、标签、参数与最后一轮 W0 选树数；重训需要本地保留历史 `frozen_factor_matrix.pkl` 与 `frozen_labels.pkl`。首次建账日必须是第一次收盘计划之前的交易日，建账时从已更新的 Qlib 日历恢复冻结双周周期。首次更新已完成时，无需当日再重复更新。
 
-```
-数据层 → 因子层 → 模型层 → 策略层 → 回测层 → 报告层
-```
+## 每个交易日
 
-| 组件 | 说明 |
-|------|------|
-| **因子** | Alpha158 / AlphaPulse / QuantEdge / 组合（以正式实验报告为准） |
-| **模型** | LGBM 回归 |
-| **最终选定策略** | T3 `C1_BREACH_ONLY_GUARD`（E1 replacement-only + breach-only 集中度减仓） |
-| **回测** | T+1、涨跌停、滑点、手续费 |
-
-### 当前策略决策（2026-10-01）
-
-项目负责人选择 T3 作为最终策略架构。该选择不代表它已通过全部实盘门槛：Round 3 的 S8 因“收盘确认超限后按同一收盘价成交”而失败，生产 alias 未变，实盘启用仍受 S8 阻塞。T3 的严格 2–4 单/月目标为 FAIL；已记录 Stage-1 风险控制活动例外。详情见[最终策略选择记录](docs/strategy/final-stage-selection.md)。
-
-## 常用命令
-
-| 场景 | 命令 |
-|------|------|
-| 统一运行/产物查询 | `python -m cli run list` |
-| alias 解析为固定 artifact ID | `python -m cli artifact resolve <alias>` |
-| 分数生成策略目标权重 | `python -m cli pipeline strategy --prediction-run-id <id>` |
-| 目标权重执行回测 | `python -m cli pipeline backtest --strategy-run-id <id> --prices prices.pkl` |
-| 校验产物 | `python -m cli artifact verify <run_id>` |
-| 回放回测 | `python -m cli run replay <run_id>` |
-| 旧链路回测（兼容验证） | `python run_backtest.py` |
-| 旧实验查询（兼容层） | `python -m cli.experiment list` |
-
-## 历史回测结果（待按正式协议复核）
-
-| 配置 | 年化收益 | Sharpe | 最大回撤 |
-|------|----------|--------|----------|
-| custom | 历史结果待复核 | 历史结果待复核 | 历史结果待复核 |
-
-当前正式因子有效性结论是 `Alpha158-only` 作为默认研究基线；Pulse、QuantEdge 和全量自定义组合暂列 research。旧 `run_backtest.py` 和 `cli.factor/pipeline/train` 仅保留用于兼容验证，不能据此更新生产默认。
-
-## 文档目录
-
-| 文档 | 说明 |
-|------|------|
-| [QUICK_START.md](QUICK_START.md) | **5分钟快速启动** |
-| [docs/index.md](docs/index.md) | 完整文档索引 |
-| [docs/strategy/final-stage-selection.md](docs/strategy/final-stage-selection.md) | **最终策略选择、门槛与启用状态** |
-| [docs/pipeline/overview.md](docs/pipeline/overview.md) | Pipeline 流程详解 |
-| [docs/cli/index.md](docs/cli/index.md) | CLI 命令参考 |
-
-## 版本历史
-
-| 版本 | 说明 |
-|------|------|
-| 1.x-3.x | 初始版本，模型池 |
-| 4.0 | 精简截面模型，数据扩展 |
-| 4.1 | 全链路打通 |
-| **4.2** | 参数化配置，实验统一存储 |
-
-## 工作目录
-
-```
-E:\CODE\trading\
-├── run_backtest.py          # 核心回测入口
-├── configs/best.json        # 默认配置
-├── experiment_store/         # 实验结果存储
-└── docs/                    # 完整文档
+```bash
+python -m cli.t3 update-data --date <YYYY-MM-DD>
+python -m cli.t3 score --date <YYYY-MM-DD> --output runtime/t3/scores.csv
+python -m cli.t3 plan --date <YYYY-MM-DD> --scores runtime/t3/scores.csv --output runtime/t3/plan.json
+python -m cli.t3 status
 ```
 
-数据路径：`C:\Users\Wilson\.qlib\qlib_data\cn_data`
+`plan` 输出 JSON 和同名 CSV。无交易日会生成空订单。若前一日有待执行单，先按 [日常操作手册](docs/cli/t3.md) 回填成交或撤单，再生成新的收盘计划。订单里的 `reference_close` 仅用于事前估算，不能当成实际成交价。
+
+下一交易日开盘可用 `python -m cli.t3 check-open --date <YYYY-MM-DD> --quotes <open_quotes.csv> --output <checked.csv>` 检查停牌、涨跌停、T+1 和现金。
+
+## 改变因子、模型或策略
+
+- 因子：`score --features <factor-panel.pkl>` 接收索引为 `(date,symbol)` 的因子面板；默认调用原有 Alpha158 和 Challenger 因子接口。
+- 模型：`score --model <model-dir>` 接收含 `metadata.json` 和 LightGBM 模型文件的目录；`train --source <frozen-run>` 可生成另一版本。
+- 策略：T3 参数集中在 `trading_system.t3_daily.T3Policy`。通用研究策略注册表仍在 `trading_system/strategies/`，通过 `python -m cli pipeline strategy --strategy ...` 使用。研究替代方案不会自动改变 T3 日常入口。
+
+详细命令、成交 CSV 格式、停牌与异常处理见 [T3 操作手册](docs/cli/t3.md)。研究与历史审计见 [最终策略选择记录](docs/strategy/final-stage-selection.md)。

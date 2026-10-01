@@ -1,62 +1,21 @@
 # 常见问题
 
-## 数据相关
+## 每天用哪个入口？
 
-### Q: 数据下载失败怎么办？
+`python -m cli.t3`。按 [T3 操作手册](../cli/t3.md) 更新数据、生成评分与计划，下一交易日检查开盘约束并回填成交。
 
-```bash
-python -m cli.data update --pool csi300
-```
+## 旧 `cli.predict` 排名能用于 T3 吗？
 
-### Q: 如何重新下载数据？
+不能。它读取旧模型与旧因子配置。T3 使用 `python -m cli.t3 score` 和 `plan`。
 
-```bash
-# 删除现有数据
-rm -rf C:/Users/Wilson/.qlib/qlib_data/cn_data
+## 为什么收盘后生成的是下一开盘指令？
 
-# 重新下载
-python -m cli.data full --pool csi300
-```
+官方收盘价确认风险超限时，无法再按同一收盘价成交。历史 T3 因这一点未通过 S8。当前操作流程只在随后可执行的交易时段处理指令，详见 [最终策略选择](../strategy/final-stage-selection.md)。
 
-### Q: 数据更新频率？
+## 开盘停牌、涨跌停或卖出股数不足怎么办？
 
-建议每日收盘后运行一次：
-```bash
-python -m cli.data update --pool csi300
-```
+用 `check-open` 检查订单；阻塞单在成交回填中标为 `CANCELLED`。账本会暂停后续计划，按真实持仓和 cohort 快照恢复。详见 [操作手册](../cli/t3.md)。
 
-## 训练相关
+## 环境是什么？
 
-### Q: 训练时间过长？
-
-减少数据范围：
-```bash
-python run_backtest.py --train-start 2022-01-01
-```
-
-## 因子相关
-
-### Q: 如何选择因子配置？
-
-| 场景 | 推荐 |
-|------|------|
-| 快速测试 | `alpha158` |
-| 日常使用 | `custom`（默认） |
-| 最高收益 | `custom_combo` |
-
-### Q: 因子评估在哪里查看？
-
-评估报告输出到 `experiment_store/latest/report.md`。
-
-## 环境相关
-
-### Q: Conda 环境名称？
-
-```bash
-conda activate trade
-```
-
-## 更多信息
-
-- 快速开始：[QUICK_START.md](../QUICK_START.md)
-- 文档索引：[../index.md](../index.md)
+运行 `conda activate trade`，再执行 `python -m cli.t3 --help`。Qlib 默认数据目录由 `trading_system.config.data_config.QLIB_DIR` 指定。

@@ -2,6 +2,8 @@
 
 Python quantitative trading system using Qlib + LightGBM for A-share cross-sectional ranking.
 
+Current daily default: T3 via `python -m cli.t3`. Read `docs/cli/t3.md` before changing operational decisions. Historical `run_backtest.py`, `cli.train`, and `cli.predict` are research compatibility paths. The frozen same-close C1 backtest failed S8; the daily workflow emits next-open instructions and has no broker connector.
+
 ---
 
 ## 1. Build / Test Commands
@@ -212,3 +214,4 @@ from trading_system.factors.new_factor_groups import NewFactorGenerator
 - `STAGE1_RISK_CONTROL_ACTIVITY_EXCEPTION = TRUE`; the strict 2–4 actual-orders/month target remains FAIL.
 - Do not infer production promotion from this selection. Production aliases remain unchanged; the research program is closed with no Round 4.
 - The older factor-performance table above is historical and does not define the current strategy stack.
+- Operational code is `cli/t3.py`, `trading_system/t3_model.py`, and `trading_system/t3_daily.py`. It emits next-open instructions and records fills; it does not place broker orders. The historical S8 gate and new operational timing must not be conflated.

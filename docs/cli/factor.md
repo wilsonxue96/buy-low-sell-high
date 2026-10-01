@@ -1,4 +1,6 @@
-# factor - 因子操作
+# factor - 研究因子接口
+
+当前 T3 默认因子为 Alpha158 + AMIHUD20 + IVOL20。日常更换因子输入使用 `python -m cli.t3 score --features <factor-panel.pkl>`；下文旧因子评估命令保留作研究接口，参见 [操作手册](t3.md)。
 
 因子评估、筛选、去重和挖掘工具，支持 Alpha158 因子库的全流程管理。
 
