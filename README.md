@@ -4,6 +4,8 @@
 
 **日常入口：`python -m cli.t3`。** 它更新数据、生成排名、判断买卖、记录成交；不连接券商，也不提交订单。收盘后形成的指令标记为 `NEXT_TRADING_OPEN`。历史 T3 回测的同收盘风险成交存在 S8 时序缺陷，不能把其收益直接视作当前日常流程的收益。
 
+实际日常场景的分步指南见 [QUICK_START.md](QUICK_START.md)；`scripts/t3/quick.py close` 可一条命令完成收盘后更新、评分与计划，`open-check` 可检查开盘行情并生成成交回填模板。
+
 ## 首次准备
 
 ```bash
